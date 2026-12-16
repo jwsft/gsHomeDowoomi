@@ -453,7 +453,7 @@ AWAY (60초 연속 미확인)
 | `/screen` | 화면만 즉시 캡처·전송 |
 | `/photo` | 카메라만 즉시 캡처·전송 |
 | `/pause`, `/resume` | 이미지 전송 중단(저장은 계속) / 재개 |
-| `/status` | 상태 |
+| `/status` | 상태 (가동 시간, 간격, 이미지 전송, 카메라, 침입 탐지, 마지막 캡처) + **컴퓨터 이름, 로그인 ID(도메인\사용자), 현재 폴더, 홈 폴더, IP 주소 전부**(동작 중인 어댑터의 IPv4·IPv6. Tailscale 주소 `100.64.0.0/10`·`fd7a:115c:a1e0::/48` 은 ★ 로 맨 앞에 표시, 없으면 "Tailscale 주소 없음". `169.254.x.x`·`fe80::` 은 "링크 로컬"(임시 주소)로 표시) |
 | `/detectOn`, `/detectOff` | 침입 탐지 켜기 / 끄기 |
 | `/playon` | 카메라가 준비되어 있으면 [원격 영상 송신](#원격-영상-송신-웹캠) 창의 `원격 송신 켜기` → `키 새로 만들기` → `브라우저로 열기` 를 확인창 없이 차례로 수행하고, 새 시청 주소를 텔레그램으로 보냄 (아래 참고) |
 | `/playoff` | 원격 영상 송신 끄기. 꺼짐을 ini 에 저장하고, 보던 시청자는 끊김 (`/playon` 이전 상태로) |
@@ -461,6 +461,11 @@ AWAY (60초 연속 미확인)
 | `/version` | 프로그램 버전과 빌드 시각 |
 | `/log [n\|all]` | 실행 로그(`Telegram.Log`) 전송. 인자 없으면 최근 50줄, `/log n` 은 최근 n줄(1~2000), `/log all` 은 전체. 4096자를 넘거나 `all` 이면 .txt 문서로 전송. `Telegram.Log.old` 는 보지 않음 |
 | `/CMD 명령` | `/CMD` 뒤 문자열 전체를 다시 보여 주며 Yes/No 로 확인한 뒤, PC 의 `cmd.exe /c` 에서 실행하고 결과(표준 출력+오류)를 `cmd_YYYYMMDD_HHMMSS.txt` 로 전송 |
+| `/tailscale` | (Tailscale 명령은 모두 받자마자 "실행 중..." 을 먼저 보냄) Tailscale 설치 폴더(`Program Files\Tailscale` 등, 없으면 PATH)에서 `tailscale-ipn.exe` 를 찾아 cmd 에서 실행(`start`)하고, 찾은 과정·실행 전후 상태·`tailscale status` 를 `tailscale_YYYYMMDD_HHMMSS.txt` 로 전송 |
+| `/tailscaleUp` | cmd 에서 `tailscale up --timeout=15s` 실행 후 `tailscale status` 와 함께 `tailscale_up_....txt` 로 전송. 로그인이 필요하면 `https://login.tailscale.com/...` 주소를 **눌러서 열 수 있는 메시지로 따로** 보냄 (브라우저에서 열어 로그인) |
+| `/tailscaleDown` | **Yes/No 확인** 후 cmd 에서 `tailscale down` 실행, 결과를 `tailscale_down_....txt` 로 전송 (Tailscale 로 원격 접속 중이면 끊김, `/tailscaleUp` 으로 다시 연결) |
+| `/tailscaleLogin` | cmd 에서 `tailscale login --timeout=15s` 실행, 결과를 `tailscale_login_....txt` 로 전송하고 로그인 주소는 메시지로 따로 보냄 |
+| `/tailscaleLogout` | **Yes/No 확인** 후 cmd 에서 `tailscale logout` 실행, 결과를 `tailscale_logout_....txt` 로 전송 (다시 쓰려면 `/tailscaleLogin`) |
 | `/download` | PC 화면에 파일 선택 창을 띄워 고른 파일들을 전송 |
 | `/down 옵션` | 폴더의 파일을 모두 전송 (하위 폴더 제외). 옵션: `사진` / `동영상` / `음악` / `문서` / `폴더_full_path` |
 | `/ini 키=값` | `[Telegram]` 섹션 끝에 새 키 추가 |
@@ -512,7 +517,7 @@ AWAY (60초 연속 미확인)
 - 사진/동영상/음악은 사용자 계정의 기본 사진/동영상/음악 폴더에서 해당 종류의 확장자 파일만, 문서 폴더와 폴더 경로는 모든 파일을 이름순으로 전송. 하위 폴더는 제외
 - 파일 1개당 49MB 까지, 한 번에 최대 200개(`kDownMaxFiles`, 넘으면 나머지는 건너뜀). 초과/빈 파일/열 수 없는 파일은 건너뛰고 완료 메시지에 사유를 표시. 전송이 끝날 때까지 명령 수신 스레드가 대기하므로 다른 명령은 끝난 뒤 처리됨
 
-**텔레그램 명령 메뉴**: 시작할 때 `setMyCommands` 로 봇 채팅 입력창의 "메뉴" 버튼(`/` 명령 목록)에 명령과 설명을 등록합니다. 메뉴 이름은 소문자만 허용되어 `/shot /screen /photo /pause /resume /status /detecton /detectoff /playon /playoff /interval /ini /log /cmd /download /down /github /homeback /nothome /version /restart /stop /help` 로 등록되며 명령은 대소문자를 구분하지 않으므로 동일하게 동작합니다. 인자가 필요한 `/ini` `/cmd` 는 인자 없이 눌리면 사용법만 안내합니다 (`/cmd` 는 인자가 있어도 Yes/No 확인 뒤 실행). 시작할 때마다 등록하므로 BotFather 에서 직접 만든 목록은 덮어써집니다 (직접 관리하려면 `TELEGRAM_MENU=FALSE`). 새 목록이 앱에 바로 안 보이면 채팅방을 나갔다 다시 들어오거나 텔레그램 앱을 다시 시작하세요.
+**텔레그램 명령 메뉴**: 시작할 때 `setMyCommands` 로 봇 채팅 입력창의 "메뉴" 버튼(`/` 명령 목록)에 명령과 설명을 등록합니다. 메뉴 이름은 소문자만 허용되어 `/shot /screen /photo /pause /resume /status /detecton /detectoff /playon /playoff /interval /ini /log /cmd /tailscale /tailscaleup /tailscaledown /tailscalelogin /tailscalelogout /download /down /github /homeback /nothome /version /restart /stop /help` 로 등록되며 명령은 대소문자를 구분하지 않으므로 동일하게 동작합니다. 인자가 필요한 `/ini` `/cmd` 는 인자 없이 눌리면 사용법만 안내합니다 (`/cmd` 는 인자가 있어도 Yes/No 확인 뒤 실행). 시작할 때마다 등록하므로 BotFather 에서 직접 만든 목록은 덮어써집니다 (직접 관리하려면 `TELEGRAM_MENU=FALSE`). 새 목록이 앱에 바로 안 보이면 채팅방을 나갔다 다시 들어오거나 텔레그램 앱을 다시 시작하세요.
 
 ### 로컬 트리거 (WiFiScan 감시 → Telegram)
 
