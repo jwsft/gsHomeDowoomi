@@ -808,7 +808,10 @@ Telegram 모듈은 exe 폴더의 `log\Telegram.Log` 에 직접 기록합니다 (
   - **내가 보여 줄 때만** 됩니다. 상대가 내 화면을 마음대로 열어 볼 수는 없고, 상대는 보기만 합니다(조작은 원격 접속을 쓰세요)
   - 보여 주는 동안 그 모니터 위쪽에 빨간 `보여 주는 중 [그만]` 표시가 떠 있습니다. 누르면 끝납니다
   - 같은 공유기면 선명하게, 원격지 / Tailscale 이면 인터넷 속도에 맞춰 화질과 크기를 저절로 낮추고, 화면이 멈추면 선명하게 다시 보냅니다
-  - 화면만 보냅니다. PC 의 소리는 가지 않습니다. 영화처럼 빠르게 움직이는 것은 동영상 파일로 보내는 편이 낫습니다
+  - **소리**: 그 PC 의 스피커로 나오는 소리도 함께 갑니다(유튜브, 음악 등). 마이크는 쓰지 않습니다. 메신저 알림음처럼 그때 나는 다른 소리도 들리니, 원하지 않으면 `[보내기]` 메뉴에서 `모니터 복제에 이 PC 의 소리도 함께 보내기` 를 끄세요(보여 주는 중에도 됨). 보는 쪽은 `[소리 끄기]` 로 끌 수 있습니다
+  - 소리는 끊기지 않게 0.1초쯤 모았다가 나오고, 인터넷이 들쭉날쭉하면 최대 1초까지 저절로 늘립니다. 화면이 잠기면 소리도 보내지 않습니다
+  - 두 PC 모두 v1.0.0.28 이상이어야 소리가 갑니다(상대가 v1.0.0.27 이면 화면만)
+  - 영화처럼 빠르게 움직이는 것은 동영상 파일로 보내는 편이 낫습니다
 - 보내는 중에 `[보내는 중]` 을 누르면 취소할 수 있습니다
 
 ### 보기
@@ -971,7 +974,7 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 | `[WiFiScan]` | `ScanBluetooth`, `ScanWifi`, `HomeBluetooth`, `HomeMac`, `HomeIp`, `WiFiScanWatchInterval`(0=15초, 최소 5), `NotHome`(0=300초), `NotHomeFails`(0=5회), `NotHomeRule`(내부 표식), `ScanUse`(기본 1), `ScanAlways`(기본 1, 단 `ScanOnTime` 이 이미 있으면 0), `ScanOnUse`/`ScanOnTime`/`ScanOnFile`/`ScanOnMemo`/`ScanOnClose`/`ScanOnCloseSec` 와 `ScanOff...` 같은 키 (scan 예약), `HomeBackProgOn`/`HomeBackProgFile`/`HomeBackProgMemo`, `NotHomeProgOn`/`NotHomeProgFile`/`NotHomeProgMemo` |
 | `[IPCam]` | `Host` (IP address), `Port` (기본 4747). 카메라 영상 창의 IP Cam 용 (WebCam1/2 는 설정 없음) |
 | `[PhoneFtp]` | `Host`, `Port`, `User` (폰 탐색기. 비밀번호는 저장하지 않음) |
-| `[CoupleLook]` | `AutoReceive`(0/1), `Phones`(상대 PC / 폰의 주소, 쉼표로 구분, 최대 5대), `Interval`(넘김 간격 초, 5), `Effect`(0 없음 / 1 서서히 / 2 밀기) (CoupleLook Player) |
+| `[CoupleLook]` | `AutoReceive`(0/1), `Phones`(상대 PC / 폰의 주소, 쉼표로 구분, 최대 5대), `Interval`(넘김 간격 초, 5), `Effect`(0 없음 / 1 서서히 / 2 밀기), `MirrorSound`(모니터 복제에 소리도 보냄, 1) (CoupleLook Player) |
 | `[RdpServer]` | `port`(7071), `password`(암호화), `allowed_ip`(`any`), `accept`(`once` / `auto` / `always`), `autostart`(0/1), `osk`(0/1) (원격 접속(서버)) |
 | `[RdpClient]` | `ip`, `port`(7071), `password`(암호화), `memo` (원격 접속(클라이언트)) |
 | `[RdpClientHistory]` | `Count`, `Ip1`/`Port1`/`Pass1` ... (연결에 성공한 서버 기록, 최근 순 최대 10개. 비밀번호는 암호화) |
