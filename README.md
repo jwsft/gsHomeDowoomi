@@ -100,7 +100,7 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 | F6 | 작동시간 및 알람 설정 | 알람1 ~ 알람10, 시스템 재시작, 다른 앱 호출, 침입 탐지 시간, 시보 설정 (아래 참고) |
 | F7 | 보안/Wifi | 침입탐지 개시 > `all`(모든 카메라) / `USB1`(web cam1) / `USB2`(web cam2) / `ip1` ~ `ip10`: 고른 카메라의 창을 열고 감시를 시작 (감시 중이면 체크, 연결·등록되지 않은 카메라는 흐리게). 침입탐지 종료: Yes/No 확인 뒤 모든 카메라의 감시를 종료. `all` 과 종료는 텔레그램 `/detectOn` / `/detectOff` 와 똑같이 처리 (결과는 모든 채널로. 아래 [침입 탐지](#침입-탐지-cameratrue-필요) 참고). 침입이 탐지되면 제1모니터 가운데에 큰 경고문이 15초 동안 깜빡임 - 누르면 닫힘, WifiScan모니터링(설정/진행 상황 대화상자), HomeBack / NotHome 탐지 시간 및 프로그램 설정 (아래 참고) |
 | F8 | IP cam / 폰 연결 | IP cam 등록(최대 10대, ini 에 저장), 카메라 영상(영상 창 열기 → WebCam1 / WebCam2 / IP Cam 선택 후 [실행]), 영상 외부 송출, ─, 폰 탐색기, 텔레그램/클라이언트 송수신 뷰어(텔레그램으로 받은 파일을 이미지 창으로 탐색), ─, CoupleLook Player, CoupleLook 받기 설정(받기가 켜져 있으면 체크), ─, 원격 접속(서버), 원격 접속(클라이언트) |
-| F9 | Help | About(프로그램 이름 "홈도우미 (gsHomeDowoomi)" 과 홈페이지 https://jwsft.github.io/gshomedowoomi.html, 개발자 "정우소프트웨어 ( JungWoo Software )" 와 https://jwsft.github.io/ - 주소를 누르면 기본 브라우저로 열림), ReadMe.MD(기본 브라우저로 열기), 최신 버전 다운로드(아래 참고), 로그 보기(로그 파일 5종을 Notepad 로 열기). 개발자 인증서가 있는 개발자 PC 에서만 최신 버전 다운로드 아래에 구분선과 `음력 API 키값 등록 (개발자 전용)` 이 보임 |
+| F9 | Help | About(프로그램 이름 "홈도우미 (gsHomeDowoomi)" 과 홈페이지 https://jwsft.github.io/gshomedowoomi.html, 개발자 "정우소프트웨어 ( JungWoo Software )" 와 https://jwsft.github.io/ - 주소를 누르면 기본 브라우저로 열림), ReadMe.MD(기본 브라우저로 열기), 최신 버전 다운로드(아래 참고), 로그 보기(로그 보기 창에서 열기, 찾기와 오류만 보기). 개발자 인증서가 있는 개발자 PC 에서만 최신 버전 다운로드 아래에 구분선과 `음력 API 키값 등록 (개발자 전용)` 이 보임 |
 
 **F2) 앱 동작 설정** 의 설정 초기화 메뉴는 4개이며, 각각 대화상자 하나를 엽니다.
 
@@ -943,7 +943,7 @@ Telegram 모듈은 exe 폴더의 `log\Telegram.Log` 에 직접 기록합니다 (
 
 ### 참고
 
-- 로그: `log\RemoteSender.log` (중계 서버 연결, 시청자 연결/인증/종료, 카메라 상태. 2MB 를 넘으면 `.old` 로 넘김). F9 로그 보기 메뉴에는 없으므로 Notepad 로 직접 엽니다.
+- 로그: `log\RemoteSender.log` (중계 서버 연결, 시청자 연결/인증/종료, 카메라 상태. 2MB 를 넘으면 `.old` 로 넘김). F9 로그 보기 창의 위쪽 목록에서 고릅니다.
 - 알려진 제한: 인터넷 송신에 쓰는 라이브러리(libdatachannel 0.24)는 Windows 에서 중계 서버(wss)의 인증서를 검증하지 않습니다 (통신은 암호화됨). 신뢰할 수 없는 네트워크(공용 와이파이 등)에서는 인터넷 송신을 켜지 않는 것이 안전합니다.
 
 ## 설정 파일 (`gsHomeDowoomi.ini`)
@@ -1003,7 +1003,12 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 - `RemoteSender.log` (`RemoteSender.log.old`): 영상 외부 송출 로그 (위 영상 외부 송출 참고)
 - `gsHomeDowoomiLauncher.log`: 런처 로그 (시작, 서버 버전 확인과 갱신 과정, 본 프로세스 실행/감시/재시작 기록). 위치는 런처 ini 의 `LogFile` 로 바꿀 수 있고 (바꾸면 메뉴의 로그 보기는 기본 위치 `log\gsHomeDowoomiLauncher.log` 를 엽니다), 256KB 를 넘으면 새로 시작합니다 (`LogMaxKB`)
   - 부팅 직후 네트워크가 없어 서버 확인에 실패하면 런처 ini 의 `NetWaitSec`(기본 60초) 동안 3초 간격으로 다시 시도한 뒤 갱신 여부를 정합니다 (0 이면 다시 시도 안 함)
-- 각 로그 파일은 메뉴 **F9) Help > 로그 보기** 의 하위 메뉴(`gsHomeDowoomi.log` / `Telegram.Log` / `WiFiScan_watch.log` / `ipcam.log` / `gsHomeDowoomiLauncher.log`)로 Notepad.exe 에서 열 수 있습니다. 파일이 아직 없으면 안내창이 뜹니다.
+- 각 로그 파일은 메뉴 **F9) Help > 로그 보기** 의 하위 메뉴(`gsHomeDowoomi.log` / `Telegram.Log` / `WiFiScan_watch.log` / `ipcam.log` / `gsHomeDowoomiLauncher.log`)로 **로그 보기 창**에서 열립니다. 파일이 아직 없으면 창에 안내가 나오고, 기록이 생기면 바로 나타납니다.
+- **로그 보기 창**: 큰 파일도 바로 열립니다(1GB 가 넘으면 뒤쪽 1GB 만). 읽기만 하고 고치지 않습니다
+  - 위쪽 목록에서 다른 로그(`RemoteSender.log`, 그 전의 기록 `.old` 포함)로 바꾸고, `[다른 파일...]` 이나 파일 끌어다 놓기로 아무 글 파일이나 엽니다. `[메모장으로 열기]` 도 있습니다
+  - 맨 끝을 보고 있으면 새 기록이 생길 때마다 바로 따라갑니다. 위로 올리면 그 자리에 머뭅니다
+  - `찾기`: 치는 대로 찾아 노랗게 칠합니다. `[▲ 이전]` / `[▼ 다음]`, `찾은 줄만 보기`. `오류만 보기` 는 실패 / 오류 / 경고가 적힌 줄만 보여 줍니다(빨간 글자)
+  - 단축키: `Ctrl+F` 찾기, `F3` / `Shift+F3` 다음 / 이전, `Ctrl+휠` 글자 크기, `Shift+휠` 좌우, `Home` / `End`, 줄을 끌어 고른 뒤 `Ctrl+C` 복사, `Esc` 찾기 지우기 / 닫기
 
 ## 알아두기
 
