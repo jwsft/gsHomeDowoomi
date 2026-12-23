@@ -151,7 +151,7 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 
 - **시계 보이기**: 해제하면 창을 숨기고 시스템 트레이 아이콘만 남습니다. 트레이 아이콘을 누르면 다시 보이고, 우클릭하면 `시계 보이기` / `프로그램 재시작` / `프로그램 종료` 메뉴가 나옵니다. 이 값은 ini 의 `tray_start` 에도 반영됩니다 (숨긴 채 종료하면 다음에도 트레이로 시작).
 - **부팅(또는 로그온) 자동실행 on/off**: 기본은 off. 켜면 "부팅 (또는 로그온)하면서 자동 실행 합니까? (Yes/No)", 끄면 해제 확인창을 거친 뒤 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 에 등록/삭제합니다.
-- **동반 실행 앱 등록**: BAT / CMD / EXE / LNK 를 최대 5개까지 등록하면 앱을 시작할 때 `start ""` 로 순서대로 함께 실행합니다 (`companion_app1` ~ `5`). 이미 등록된 값은 전체 경로로 미리 보여주며, `찾기` 버튼은 시작 메뉴 폴더(모든 사용자 / 내 계정)를 기본으로 엽니다. `관리자 권한 요청 무시 (RunAsInvoker)` 를 체크하면 권한 확인창 없이 일반 권한으로 실행합니다 (`companion_run_as_invoker`). 같은 봇 토큰을 쓰는 다른 텔레그램 프로그램은 등록하지 마세요 (getUpdates 409 충돌).
+- **동반 실행 앱 등록**: BAT / CMD / EXE / LNK 를 최대 5개까지 등록하면 앱을 시작할 때 `start ""` 로 순서대로 함께 실행합니다 (`companion_app1` ~ `5`). 이미 등록된 값은 전체 경로로 미리 보여주며, `찾기` 버튼은 시작 메뉴 폴더(모든 사용자 / 내 계정)를 기본으로 엽니다. 동반 실행 앱은 **항상 일반 권한으로만** 실행합니다: 관리자 권한을 요구하는 앱도 권한 확인창 없이 일반 권한으로 실행하고(관리자 전용 기능은 동작하지 않을 수 있음), 이 앱이 관리자 권한으로 실행 중이어도 동반 앱은 바탕화면과 같은 일반 권한으로 실행합니다. 일반 권한으로 실행할 수 없으면 실행하지 않고 로그에 남깁니다 (관리자 권한으로는 실행하지 않음, v1.0.0.49 부터. 예전의 `관리자 권한 요청 무시` 체크와 ini `companion_run_as_invoker` 는 없어짐). 같은 봇 토큰을 쓰는 다른 텔레그램 프로그램은 등록하지 마세요 (getUpdates 409 충돌).
 - **위치 이동 간격 변경**: 0(이동 안 함) / 3초 / 5초 / 10초 / 15초 / 20초 / 30초 / 1분 / 3분 / 5분 / 10분 / 15분 / 30분. 아나로그 모양에서도 동작하며, 아나로그 전체화면 중에는 이동하지 않습니다. 이동은 창이 현재 있는 모니터의 작업영역 안에서만 일어납니다(모니터 경계를 넘지 않고, 마우스로 다른 모니터에 옮겨 놓으면 그 모니터에 머묾). 마우스 버튼을 누르고 끌고 있는 동안에는 이동하지 않습니다.
 - **tray_start**: `tray_start=TRUE` 이면 시작할 때 화면에 보이지 않고 바로 트레이로 가며, "gsHomeDowoomi 를 트레이로 보냅니다" 팝업을 5초 동안 표시합니다. 그 외에는 항상 화면에 보이는 상태로 시작합니다.
 
@@ -992,7 +992,7 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 |---|---|
 | `[Timer]` | `MoveMs` (0 = 이동 안 함), `TimeScrollMs`, `DateScrollMs` |
 | `[Style]` | `BackColor`, `BackFollowDesktop`, `Opacity`, `TimeFont`, `TimeSize`, `TimeColor`, `DateFont`, `DateSize`, `DateColor` |
-| `[Option]` | `AlwaysOnTop`, `AllMonitors`, `AllDesktops`, `TimeFormat`(0~9), `DateFormat`(0~9), `ShowClock`, `ShowDate`, `ShowLunar`, `ClockMode`(0=타이틀 & 디지탈, 1=디지탈, 2=아나로그), `tray_start`(TRUE/FALSE), `companion_app1` ~ `companion_app5`, `companion_run_as_invoker` |
+| `[Option]` | `AlwaysOnTop`, `AllMonitors`, `AllDesktops`, `TimeFormat`(0~9), `DateFormat`(0~9), `ShowClock`, `ShowDate`, `ShowLunar`, `ClockMode`(0=타이틀 & 디지탈, 1=디지탈, 2=아나로그), `tray_start`(TRUE/FALSE), `companion_app1` ~ `companion_app5` |
 | `[Analog]` | `Theme`(0~10), `Neon`, `Full`, `BgMode`(0~13), `BgColor`, `BgAlpha`(10~100), `HourColor`/`MinColor`/`SecColor`/`TickColor`/`BorderColor`, `Animate`(0~9), `Size`(60 ~ 모니터 높이, 기본 200), `HideSecond` |
 | `[Lunar]` | `ApiUrl`, `ApiKey` (음력 조회용 공공API 주소/인증키. 둘 다 있어야 '음력 보이기' 사용 가능) |
 | `[Global]` | `BaseCity`, `Cities` |
