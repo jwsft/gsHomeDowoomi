@@ -270,8 +270,15 @@ WiFiScan 메뉴의 한 항목으로 열리는 하나의 대화상자입니다.
 - **HomeBack / NotHome 탐지 사용**: 끄면 시작할 때 scan 을 켜지 않고 개시/종료 시각도 무시합니다 (`ScanUse`, 기본 사용). 저장하면 바로 현재 상태에 맞게 scan 을 켜거나 끕니다.
 - **항상**: 켜면 프로그램을 시작할 때부터 계속 scan 합니다 (`ScanAlways`). 끄면 **개시 시각** 에 scan 을 켜고 **종료 시각** 에 끄며, 시작했을 때 이미 그 시간대 안이면 바로 켭니다. 종료가 개시보다 이르면 자정을 넘깁니다. 시각은 `[WiFiScan]` 의 `ScanOnTime` / `ScanOffTime` 에 저장되며 매일 반복됩니다.
 - **실행될 프로그램 지정**: HomeBack / NotHome 줄마다 `사용`(체크), 파일(`...` 로 BAT / CMD / EXE 선택), `테스트`(현재 입력값으로 1회 실행, 저장하지 않음), `삭제`(사용·파일·메모를 비움) 가 있고, `저장` 을 눌러야 반영됩니다. `/HomeBack` 또는 `/NotHome` 판정이 날 때마다 해당 프로그램을 실행합니다. 앱이 시작될 때의 첫 판정은 마지막으로 저장된 상태(`home.state`)와 다를 때만 전달·실행합니다 (아래 WiFiScan > 판정 조건 참고). 메모(`...ProgMemo`)가 ini 에 있으면 모니터 중앙에 30초 표시합니다 (이 대화상자에서는 바꾸지 않고 그대로 보존).
+- **실행될 인터넷 주소** (v1.0.0.59 부터, WebView 창은 v1.0.0.60 부터): HomeBack / NotHome 줄마다 `사용`(체크), 주소 입력 칸, `테스트`(입력한 주소를 저장하지 않고 1회 열기), `삭제`(사용·주소를 비움) 가 있고, `저장` 을 눌러야 반영됩니다. `/HomeBack` 또는 `/NotHome` 판정이 나면 그 주소를 **이 프로그램 안의 WebView 창**으로 엽니다 (프로그램 실행과 따로 켜고 끔. 침입 탐지 직후 집에 있다고 확인되어 `/HomeBack` 을 처리할 때도 엶).
+  - `http://` 또는 `https://` 주소만 엽니다. 앞에 없으면 `https://` 를 붙입니다 (예: `naver.com` → `https://naver.com`). 다른 형식은 열지 않으므로 이 칸으로 파일이나 프로그램이 실행되지 않습니다.
+  - `사용` 을 켜고 주소를 비워 두면 저장되지 않고 안내가 나옵니다. 빈 칸으로 `테스트` 를 누르면 "인터넷 주소를 입력하세요." 가 나옵니다.
+  - **WebView 창**: 주 모니터 가운데에 화면의 80% 크기로 뜨고, 크기를 바꿀 수 있으며 X 로 닫습니다. 창 제목은 `HomeBack 인터넷 주소 - (페이지 제목)` 처럼 나옵니다. 여러 번 판정이 나면 창이 하나씩 더 뜹니다.
+  - PC 에 설치된 **Microsoft Edge WebView2 런타임**을 씁니다 (Windows 10/11 에 보통 설치되어 있음, 따로 받을 파일 없음). 런타임이 없거나 창을 만들지 못하면 시스템 기본 브라우저로 대신 엽니다.
+  - 쿠키 / 로그인 정보 / 캐시는 exe 폴더의 `webview` 폴더에 남습니다. 한 번 로그인한 사이트는 다음에도 로그인된 상태로 열립니다. 지우려면 앱을 끈 뒤 이 폴더를 지우면 됩니다.
+  - 연 결과는 `log\gsHomeDowoomi.log` 에 `WebView 창: 열기 성공 (… ms) 주소` / `WebView 창 닫힘` 으로 남습니다.
 - **NotHome 판정 기준**: 대화상자 맨 아래의 목록(1, 2, 3, 5, 10, 15, 30분)에서 선택합니다. 이 시간 동안 사용자 폰이 응답하지 않으면 NotHome 으로 판정합니다. `저장` 시 ini `[WiFiScan]` 의 `NotHome`(초)에 기록되고 실행 중인 감시에 바로 반영됩니다. 시간이 짧은 경우(예: 1분)에는 연속 실패 횟수(`NotHomeFails`)가 그 시간 안에 들어가는 확인 주기 수를 넘지 않도록 자동 조정됩니다. ini 에 목록에 없는 초 값이 있으면 가장 가까운 칸이 표시되며, 이 항목을 바꾸지 않고 저장하면 원래 값이 보존됩니다.
-- ini 키: `[WiFiScan]` 의 `ScanUse`, `ScanAlways`, `ScanOnTime`, `ScanOffTime`, `HomeBackProgOn/File/Memo`, `NotHomeProgOn/File/Memo`.
+- ini 키: `[WiFiScan]` 의 `ScanUse`, `ScanAlways`, `ScanOnTime`, `ScanOffTime`, `HomeBackProgOn/File/Memo`, `NotHomeProgOn/File/Memo`, `HomeBackUrlOn`, `HomeBackUrl`, `NotHomeUrlOn`, `NotHomeUrl`.
 
 ### 상태줄과 명령 전달 팝업
 
@@ -1066,7 +1073,7 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 | `[Lunar]` | `ApiUrl`, `ApiKey` (음력 조회용 공공API 주소/인증키. 둘 다 있어야 '음력 보이기' 사용 가능) |
 | `[Global]` | `BaseCity`, `Cities` |
 | `[Alarm]` | `AlarmNOn`, `AlarmNTime`, `AlarmNFile`, `AlarmNMemo`, `AlarmNClose` (0/1/2), `AlarmNCloseSec`, `ProgOn`/`ProgTime`/`ProgFile`/`ProgMemo` (다른 앱 호출), `RebootOn`/`RebootTime` (시스템 재시작), `DetectUse`/`DetectAlways`/`DetectStart`/`DetectEnd` (침입 탐지 시간), `DetectOffAt` (끈 때. 자동으로 적힘), `ChimeOn`/`ChimeFile`/`ChimeMinute`/`ChimeSkipStart`/`ChimeSkipEnd` (시보, 시보 제외 시간) |
-| `[WiFiScan]` | `ScanBluetooth`, `ScanWifi`, `HomeBluetooth`, `HomeMac`, `HomeIp`, `WiFiScanWatchInterval`(0=15초, 최소 5), `NotHome`(0=300초), `NotHomeFails`(0=5회), `NotHomeRule`(내부 표식), `ScanUse`(기본 1), `ScanAlways`(기본 1, 단 `ScanOnTime` 이 이미 있으면 0), `ScanOnUse`/`ScanOnTime`/`ScanOnFile`/`ScanOnMemo`/`ScanOnClose`/`ScanOnCloseSec` 와 `ScanOff...` 같은 키 (scan 예약), `HomeBackProgOn`/`HomeBackProgFile`/`HomeBackProgMemo`, `NotHomeProgOn`/`NotHomeProgFile`/`NotHomeProgMemo` |
+| `[WiFiScan]` | `ScanBluetooth`, `ScanWifi`, `HomeBluetooth`, `HomeMac`, `HomeIp`, `WiFiScanWatchInterval`(0=15초, 최소 5), `NotHome`(0=300초), `NotHomeFails`(0=5회), `NotHomeRule`(내부 표식), `ScanUse`(기본 1), `ScanAlways`(기본 1, 단 `ScanOnTime` 이 이미 있으면 0), `ScanOnUse`/`ScanOnTime`/`ScanOnFile`/`ScanOnMemo`/`ScanOnClose`/`ScanOnCloseSec` 와 `ScanOff...` 같은 키 (scan 예약), `HomeBackProgOn`/`HomeBackProgFile`/`HomeBackProgMemo`, `NotHomeProgOn`/`NotHomeProgFile`/`NotHomeProgMemo`, `HomeBackUrlOn`/`HomeBackUrl`, `NotHomeUrlOn`/`NotHomeUrl`(판정 때 WebView 창으로 열 인터넷 주소) |
 | `[IPCam]` | `Host` (IP address), `Port` (기본 4747). 카메라 영상 창의 IP Cam 용 (WebCam1/2 는 설정 없음) |
 | `[PhoneFtp]` | `Host`, `Port`, `User` (폰 탐색기. 비밀번호는 저장하지 않음) |
 | `[AddressBook]` | `Count`, `Ip1` / `Memo1` ... : 원격 접속과 CoupleLook 이 함께 쓰는 주소와 메모 (최근 순, 최대 30개) |
