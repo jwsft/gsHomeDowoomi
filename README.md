@@ -899,6 +899,31 @@ Telegram 모듈은 exe 폴더의 `log\Telegram.Log` 에 직접 기록합니다 (
 - **화면은 나오는데 마우스 / 키보드가 안 먹을 때**: 서버 PC 의 맨 앞에 관리자 권한 창(작업 관리자, 설치 프로그램 등)이 있으면 Windows 가 원격 입력을 받지 않습니다. 이때 서버 화면 맨 위에 빨간 띠로 그 프로그램 이름을 알려 줍니다. 서버 PC 에서 그 창을 닫거나 내리면 다시 되고, 안 되면 `서버 reboot` 을 누르세요. 서버 로그에는 연결이 끝날 때 받은 신호와 안 먹은 신호의 수를 적습니다
 - 클라이언트 창은 앱의 다른 기능과 독립된 스레드에서 동작하므로 시계/WiFiScan/텔레그램에 영향을 주지 않습니다.
 
+### 원격 관리용 서버 PC: 관리자 권한으로 자동 실행 (작업 스케줄러)
+
+F2 의 **부팅 자동실행** 은 로그온한 뒤 **그 사용자 권한(보통 일반 권한)** 으로 프로그램을 띄웁니다. 그래서 원격으로 작업 관리자, 레지스트리 편집기, 설치 프로그램 같은 **관리자 권한 창** 을 조작하면 마우스 / 키보드가 막힙니다. 원격으로 관리할 서버 PC 는 **처음 한 번만 그 PC 앞에서** 작업 스케줄러에 등록해 두면, 로그온할 때마다 UAC 확인 창 없이 **관리자 권한** 으로 뜹니다.
+
+1. 서버 PC 에서 **관리자 PowerShell** 을 엽니다 (시작 버튼 오른쪽 클릭 > `터미널(관리자)` 또는 `Windows PowerShell(관리자)`).
+2. 아래를 붙여 넣고 Enter 를 누릅니다. 첫 줄의 경로는 **그 PC 에 설치한 위치** 로 바꾸세요.
+
+   ```powershell
+   $exe = "C:\tools\gsHomeDowoomi\gsHomeDowoomi.exe"
+   $a = New-ScheduledTaskAction -Execute $exe -WorkingDirectory (Split-Path $exe)
+   $t = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
+   $p = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Highest
+   $s = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+   Register-ScheduledTask -TaskName "gsHomeDowoomi" -Action $a -Trigger $t -Principal $p -Settings $s -Force
+   ```
+
+3. 메뉴 **F2) 앱 동작 설정 > 부팅(또는 로그온) 자동실행** 을 **끕니다**. 켜 두면 로그온할 때 일반 권한으로 하나 더 뜨고, 나중에 뜬 쪽이 먼저 뜬 쪽을 끄고 대신 돌기 때문에 관리자 권한이 아닌 쪽이 남을 수 있습니다.
+4. 로그오프했다가 다시 로그온해서 확인합니다. 작업 관리자 > 세부 정보 탭에서 `gsHomeDowoomi.exe` 의 `권한 상승` 열이 `예` 이면 됩니다 (열이 없으면 열 제목을 오른쪽 클릭 > 열 선택 > 권한 상승).
+
+- `-ExecutionTimeLimit 0` 은 꼭 넣으세요. 작업 스케줄러는 기본값이 "3일이 지나면 강제로 끔" 입니다.
+- 감시 프로그램이 다시 띄울 때, 새 버전으로 바꾼 뒤 재시작할 때, 텔레그램 `/restart` 때도 관리자 권한이 그대로 이어집니다.
+- 동반 실행 앱은 UAC 가 켜진 PC 에서는 계속 일반 권한으로 실행합니다. UAC 를 꺼 둔 PC 에서는 실행하지 않고 로그에만 남깁니다.
+- 지우려면 관리자 PowerShell 에서 `Unregister-ScheduledTask -TaskName "gsHomeDowoomi" -Confirm:$false` 를 실행합니다 (작업 스케줄러 창의 `작업 스케줄러 라이브러리` 에서 지워도 됨).
+- 관리자 권한이어도 **잠금 화면, Ctrl+Alt+Del, UAC 확인 창, 증권 / 은행 프로그램의 키보드 보안** 은 원격으로 조작할 수 없습니다.
+
 ## 영상 외부 송출
 
 이 PC 의 웹캠 영상을 다른 기기의 브라우저로 보냅니다. 받는 쪽은 카메라 플레이어 웹앱(https://jwsft.github.io/camera/) 입니다. 메뉴 **F8) IP cam / 폰 연결 > 영상 외부 송출** (카메라 영상 바로 아래) 으로 창을 엽니다 (창은 하나만 열리며, 닫아도 켜 둔 송신은 계속 동작).
