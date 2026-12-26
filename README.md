@@ -57,7 +57,7 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
   설치 폴더\                       (예: C:\tools\gsHomeDowoomi)
   ├─ gsHomeDowoomi.exe              프로그램
   ├─ gsHomeDowoomi.exe.new.날짜_시각 (+ .sig)   뒤에서 받아 둔 새 버전 (다음에 시작할 때 gsHomeDowoomi.exe 로 바뀜)
-  ├─ gsHomeDowoomi.exe.old.날짜_시각            새 버전으로 바꾸기 전의 exe (지우지 않음)
+  ├─ gsHomeDowoomi.exe.old.날짜_시각            새 버전으로 바꾸기 전의 exe (다음 새 버전을 받을 때 오래된 것은 지움)
   ├─ gsHomeDowoomi.ini              설정 (처음 실행할 때 만들어짐, 비밀값은 암호화)
   ├─ version.txt                    현재 버전
   ├─ home.state, detect.state, pinned.id, WiFiScan_result.txt, oui.txt   집 감시 / 텔레그램 상태 파일
@@ -84,7 +84,8 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 2. **다음에 시작할 때 (맨 먼저)**: 받아 둔 파일이 있으면 인터넷 없이 서명과 버전을 다시 확인한 뒤, 지금 exe 이름을 `gsHomeDowoomi.exe.old.날짜_시각` 으로, 받아 둔 파일 이름을 `gsHomeDowoomi.exe` 로 바꾸고 새 버전으로 다시 시작합니다. 1초도 걸리지 않습니다.
    - 이름 바꾸기에 실패하면 원래대로 되돌리고 지금 버전으로 시작합니다. 서명이 맞지 않거나 버전이 높지 않은 파일은 지웁니다.
    - 알림, 텔레그램, 원격 서버가 시작하기 전이라 시작 / 종료 알림이 두 번 나가지 않습니다.
-- `.old.날짜_시각` 파일은 지우지 않으므로 버전이 바뀔 때마다 하나씩 남습니다. 필요 없으면 직접 지우세요.
+- 새 버전을 받으면 ini `[Version]` 의 `RenameTime` (마지막으로 새 버전으로 바꾼 시각) 과 파일 이름의 날짜_시각을 견주어, 그보다 오래된 `.old.날짜_시각` 파일을 **모두 지웁니다**. 바로 전 버전 하나는 되돌릴 수 있게 남깁니다 (기록이 없으면 가장 새것 하나만 남김).
+- ini `[Version]` 에 지금 버전(`Current`), 새 버전을 받은 시각(`DownloadTime`), 새 버전으로 바꾼 시각(`RenameTime`)을 적고, **F7) 도움말 > About** 창에 보여 줍니다. 받아 둔 새 버전이 있으면 그 버전도 함께 보입니다.
 - 모든 단계(주소, 결과, 크기, 걸린 시간, 버전 비교, 서명, 저장, 이름 바꾸기, 되돌림, 삭제)는 `log\gsHomeDowoomi.log` 에 `[버전업]` 을 붙여 남습니다.
 
 ### 감시 프로그램 (v1.0.0.50 부터)
