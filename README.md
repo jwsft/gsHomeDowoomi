@@ -999,6 +999,7 @@ Telegram 모듈은 exe 폴더의 `log\Telegram.Log` 에 직접 기록합니다 (
 - **FTP 서버** (v1.0.0.132 부터, F5 메뉴 > `FTP 서버`): 폰 탐색기와 반대로, 이 PC 의 폴더 하나를 다른 PC 나 폰에 열어 줍니다. 표준 FTP 라서 Windows 파일 탐색기, CX파일 탐색기, FileZilla 같은 FTP 프로그램으로 접속할 수 있습니다.
   - 켜기: `FTP 서버 켜기` 를 체크하고 폴더를 정한 뒤 `저장`. 창 아래쪽에 접속할 주소(`ftp://192.168...`)가 나옵니다. 켜 두면 프로그램을 시작할 때마다 함께 켜지고, 메뉴에 체크가 붙습니다.
   - 폴더는 `찾기...` 로 바꿉니다. 처음 값은 받은 파일이 모이는 `up_down` 폴더이고, 고른 폴더 밖은 상대에게 보이지 않습니다.
+  - **모든 폴더 열기** (v1.0.0.134 부터): 체크하면 폴더 하나 대신 이 PC 의 모든 드라이브(C:, D: 등)가 `C`, `D` 폴더로 보입니다. 비밀번호를 확인하지 않으므로 같은 공유기나 Tailscale 의 누구나 개인 파일까지 받아 갈 수 있고 아무 폴더에나 파일을 올릴 수 있습니다. 필요할 때만 켜세요. 숨김 / 시스템 파일과 네트워크 드라이브는 보이지 않고, Windows 가 막는 폴더는 열리지 않습니다.
   - 되는 것: 보기, 받기(이어받기 포함), 올리기, 새 폴더 만들기. **삭제 / 이름 변경 / 덮어쓰기는 안 됩니다.** 같은 이름을 올리면 `이름_1` 로 따로 저장하고, 올리다 끊긴 파일은 남기지 않습니다.
   - **사용자 이름과 비밀번호를 확인하지 않습니다** (v1.0.0.133 부터. v1.0.0.132 에서 정한 비밀번호도 쓰지 않음). 같은 공유기나 Tailscale 에 있는 **누구나** 이 폴더를 보고, 받고, 올릴 수 있으니 믿을 수 있는 곳에서만 켜고, 남이 보면 안 되는 폴더는 고르지 마세요.
   - PC 에서 접속: 파일 탐색기의 주소 칸에 창에 나온 주소(`ftp://192.168...`)를 그대로 넣습니다. 폰에서 접속: CX파일 탐색기 > 네트워크 > 새 위치 > 원격 > FTP 에서 호스트(숫자 주소)와 포트를 넣습니다. 이름을 꼭 넣어야 하는 프로그램에는 아무 이름이나 넣어도 됩니다.
@@ -1372,7 +1373,7 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 | `[WiFiScan]` | `ScanBluetooth`, `ScanWifi`, `HomeBluetooth`, `HomeMac`, `HomeIp`, `WiFiScanWatchInterval`(0=15초, 최소 5), `NotHome`(0=300초), `NotHomeFails`(0=5회), `NotHomeRule`(내부 표식), `ScanUse`(기본 1), `ScanAlways`(기본 1, 단 `ScanOnTime` 이 이미 있으면 0), `ScanOnUse`/`ScanOnTime`/`ScanOnFile`/`ScanOnMemo`/`ScanOnClose`/`ScanOnCloseSec` 와 `ScanOff...` 같은 키 (scan 예약), `HomeBackProgOn`/`HomeBackProgFile`/`HomeBackProgMemo`, `NotHomeProgOn`/`NotHomeProgFile`/`NotHomeProgMemo`, `HomeBackUrlOn`/`HomeBackUrl`, `NotHomeUrlOn`/`NotHomeUrl`(판정 때 WebView 창으로 열 인터넷 주소) |
 | `[IPCam]` | `Host` (IP address), `Port` (기본 4747). 카메라 영상 창의 IP Cam 용 (WebCam1/2 는 설정 없음) |
 | `[PhoneFtp]` | `Host`, `Port`, `User` (폰 탐색기. 비밀번호는 저장하지 않음) |
-| `[FtpServer]` | `On`(0/1), `Folder`(열어 줄 폴더, 비우면 `up_down`), `Port`(처음 값 21) |
+| `[FtpServer]` | `On`(0/1), `Folder`(열어 줄 폴더, 비우면 `up_down`), `All`(1 = 모든 드라이브), `Port`(처음 값 21) |
 | `[AddressBook]` | `Count`, `Ip1` / `Memo1` ... : 원격 접속과 CoupleLook 이 함께 쓰는 주소와 메모 (최근 순, 최대 30개) |
 | `[CoupleLook]` | `AutoReceive`(0/1), `Phones`(상대 PC / 폰의 주소, 쉼표로 구분, 최대 5대), `IdOn`(ID 방식으로 받기 0/1), `MyId` / `MyIdPw`(내 ID / 비밀번호, 암호화), `IdPeer1`~`5` / `IdPeerPw1`~`5` / `IdPeerMemo1`~`5`(ID 방식으로 보낼 상대, 비밀번호는 암호화), `Interval`(넘김 간격 초, 5), `Effect`(0 없음 / 1 서서히 / 2 밀기), `MirrorSound`(모니터 복제에 소리도 보냄, 1) (CoupleLook Player), `LastUrl`(인터넷 주소 보내기에서 마지막에 보낸 주소) |
 | `[RdpServer]` | IP 방식: `port`(7071), `password`(암호화), `allowed_ip`(`any`), `autostart`(0/1), `accept`(`once` / `auto` / `always`, 연결 요청 확인) / ID 방식: `relay_id`, `relay_password`(암호화), `relay_autostart`(0/1) / 공통: `osk`(0/1) (원격 접속(서버)) |
