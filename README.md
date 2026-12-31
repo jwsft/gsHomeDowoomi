@@ -1592,9 +1592,9 @@ Copyright (C) 2026 JungWoo Software. 이 프로그램은 기업이나 단체가 
 
 ## English guide
 
-**gsHomeDowoomi** ("home helper") is a home utility for Windows 11 by JungWoo Software. **The app's screens are in Korean only**, so this guide gives the Korean label next to its meaning. It covers installation, remote access and ID FTP in full; the other features are only listed. The complete manual above is in Korean.
+**gsHomeDowoomi** ("home helper") is a home utility for Windows 11 by JungWoo Software. **The app's screens are in Korean only**, so this guide gives the Korean label next to its meaning. It covers every chapter of the Korean manual above, in a shorter form. The Korean manual has more detail, such as every setting key and the version in which each feature was added.
 
-**Contents**: [Features](#features) · [Install](#install) · [Remote access](#remote-access) · [ID FTP in English](#id-ftp-in-english) · [Privacy and license](#privacy-and-license)
+**Contents**: [Features](#features) · [Install](#install) · [Updates and watchdog](#updates-and-watchdog) · [Remote access](#remote-access) · [ID FTP in English](#id-ftp-in-english) · [Mouse, keyboard and menus](#mouse-keyboard-and-menus) · [Clocks](#clocks) · [Alarms and schedule](#alarms-and-schedule) · [Presence detection (WiFiScan)](#presence-detection-wifiscan) · [Notifications](#notifications) · [Telegram](#telegram) · [Intrusion detection](#intrusion-detection) · [Send and receive window](#send-and-receive-window) · [Cameras](#cameras) · [CoupleLook sharing](#couplelook-sharing) · [Remote access details](#remote-access-details) · [Photo studio](#photo-studio) · [Camera broadcast](#camera-broadcast) · [Settings file](#settings-file) · [Logs](#logs) · [Good to know](#good-to-know) · [Privacy and license](#privacy-and-license)
 
 ### Features
 
@@ -1619,6 +1619,47 @@ Copyright (C) 2026 JungWoo Software. 이 프로그램은 기업이나 단체가 
 **Updates**: the app checks GitHub for a new release after it starts, verifies the file's digital signature, and switches to the new version the next time it starts.
 
 **Your settings** are in `gsHomeDowoomi.ini` in the same folder. Passwords and tokens are encrypted for your Windows account, but do not share this file.
+
+### Updates and watchdog
+
+**Automatic updates**
+
+1. About 30 seconds after it starts, the app checks the latest GitHub release. If there is no internet, it retries every 60 seconds, up to 30 times. It checks once per run.
+2. If there is a newer version, it downloads the file, checks its **digital signature**, and keeps it as `gsHomeDowoomi.exe.new.<date_time>`. A message appears for 3 minutes.
+3. The next time the app starts, it checks the signature and version again, renames the current file to `gsHomeDowoomi.exe.old.<date_time>`, and starts the new version. If the rename fails, it goes back to the current version.
+
+The previous version is kept so that you can go back. Older ones are deleted. Every step is logged with the tag `[버전업]`.
+
+To update right away, choose **F8 도움말 (Help) > 최신 버전 다운로드** (download latest version). The app asks before it restarts.
+
+**Watchdog**: a second, windowless copy of the app restarts the main one, so Task Manager shows **two** `gsHomeDowoomi` processes.
+
+| How the main app ended | What the watchdog does |
+|---|---|
+| Exit from the menu, or Telegram `/stop` | Restarts it after 15 seconds |
+| Crash, or ended in Task Manager | Restarts it after 5 seconds |
+| `/restart`, or an update | Keeps watching the new process |
+| Windows shutdown, restart or sign-out | Does not restart it |
+
+It gives up after more than 5 restarts in 10 minutes. To stop everything, end both processes.
+
+**Files in the install folder** (some appear only when you use the feature)
+
+| File or folder | Contents |
+|---|---|
+| `gsHomeDowoomi.ini` | Settings. Secret values are encrypted |
+| `version.txt` | Current version |
+| `WAV\WAVPlayer.exe` | Plays the hourly chime. Downloaded automatically if missing |
+| `log\` | Log files |
+| `image\` | Screenshots and photos sent by Telegram |
+| `Calendar\` | Downloaded calendar data, encrypted for this Windows account |
+| `face\` | Photos of registered family faces |
+| `up_down\` | Files received by Telegram or remote access |
+| `CoupleLook\` | Photos, videos and music received through CoupleLook. The app never deletes them |
+| `IPCam\` | Photos and videos from the camera window, and intrusion images and videos |
+| `home.state`, `detect.state`, `pinned.id`, `WiFiScan_result.txt`, `oui.txt` | State files for presence detection and Telegram |
+
+Starting the app again while it is running closes the old copy and starts a new one.
 
 ### Remote access
 
@@ -1712,6 +1753,485 @@ If you connected by IP instead of ID, FTP works the same way but is **not encryp
 **Tested**: on December 31, 2026, with v1.0.0.136 on two PCs over the internet, a video of about 1 GB was uploaded and downloaded again successfully. The download averaged at least 3 MB/s.
 
 **Related work**: the building blocks are not new. [rtc2tcp](https://pkg.go.dev/github.com/haltman-io/rtc2tcp) and [rport](https://github.com/restsend/rport) carry TCP over WebRTC, and [RustDesk](https://deepwiki.com/rustdesk/rustdesk) offers ID-based remote access with file transfer and tunneling. ID FTP puts these ideas behind one button that ends in File Explorer.
+
+### Mouse, keyboard and menus
+
+| Action | Result |
+|---|---|
+| Click the clock | Opens the menu |
+| Double-click the clock | Changes the style: title and digital → digital → analog |
+| Right-click the clock | Opens the settings of that clock |
+| Drag | Moves the window |
+| Mouse wheel on the analog clock | Resizes it |
+| **F1** | Opens the whole menu |
+| **F2** to **F8** | Opens each group directly |
+| **Ctrl+Alt+F1** to **F8** | The same from any program. Off at first: turn it on with **F2 > 전역 단축키** (global hotkeys) |
+| **Alt+F4** or the X button | Asks whether to exit |
+
+| Key | Menu | What it contains |
+|---|---|---|
+| F2 | **앱 동작 설정** (App settings) | Register email, KakaoTalk, Telegram and text messages; register your phone; show the clock; always on top; all monitors; all virtual desktops; position change interval; start with Windows; companion apps; global hotkeys; restart; exit |
+| F3 | **작동 시간 및 알람 설정** (Schedule and alarms) | Alarms 1 to 10, system restart time, run another app, hourly chime, medicine reminders, calendars, anniversaries |
+| F4 | **카메라 / 보안** (Camera and security) | CamMaster, camera window, camera broadcast, start and stop intrusion detection, intrusion settings, presence detection |
+| F5 | **연결** (Connect) | Phone explorer, FTP server, Telegram settings, CoupleLook settings (address or ID), send and receive window, remote access server and client |
+| F6 | **시계** (Clock) | Digital or analog clock, their settings, world clocks |
+| F7 | **뷰티 캠** (Beauty cam) | Photo studio, send and receive window |
+| F8 | **도움말** (Help) | About, manual, download latest version, log viewer |
+
+A ✓ marks an item that is on. A ● marks the selected item in a list. Buttons that cannot be used now are gray.
+
+**Other settings in F2**
+
+- **시계 보이기** (show clock): when off, only the tray icon remains. Click the icon to bring the clock back.
+- **부팅(또는 로그온) 때 자동 실행** (start with Windows): off at first.
+- **동반 실행 앱 등록** (companion apps): up to 5 BAT, CMD, EXE or LNK files that start with the app. They always run without administrator rights. **프로그램 재시작(동반 앱 무시)** restarts the app without them, once.
+- **위치 이동 간격 변경** (position change interval): moves the clock to a random place every 3 seconds to 30 minutes. 0 keeps it still.
+
+**When a notification channel changes**: if anyone registers, changes or deletes an email, KakaoTalk, Telegram or phone number, every channel registered before the change gets a warning with the time, the PC and what changed. This does not block the change, so lock the PC with Win+L when you leave.
+
+### Clocks
+
+**Digital clock settings** (**F6 > 디지털 시계 설정**). Changes apply and are saved immediately.
+
+- Show the date and the Korean lunar date. The lunar date needs an API address and key.
+- Transparency from 10% to 100%
+- Background color, or match a single-color desktop
+- 10 time formats and 10 date formats
+- Font, style, size, effects and color for the time and the date
+
+**Analog clock settings** (**F6 > 아날로그 시계 설정**)
+
+- **Second hand**: moves every 1, 0.5, 0.2, 0.1 or 0.05 seconds
+- **11 themes**: black, white, blue, red, rainbow, green, gold, purple, pink, teal, sepia
+- **9 animations**: lights running around the edge, breathing brightness, rainbow, radar, heartbeat and more
+- **Full screen** and **neon**. Press Esc to leave full screen
+- Background color and transparency, and separate colors for each hand, the border and the marks
+- Size with the mouse wheel, from 80 pixels up to the height of the monitor
+
+**초기화** (reset) returns the settings in that window to their defaults and switches to the analog clock.
+
+**World clocks** (**F6 > 세계 시계**): each city opens its own clock window. The list is restored at the next start.
+
+### Alarms and schedule
+
+**Alarms 1 to 10** (**F3**) repeat every day. Each has a time to the second, an optional video or music file, and an optional note of up to 100 characters that appears for 30 seconds. The file opens in the default player, which can be closed automatically when playback ends or after a set time. This may fail if the player reuses a window that was already open.
+
+- **시스템 재시작** (system restart): at the set time, asks for 300 seconds. If you answer Yes or do not answer, the PC **restarts**.
+- **다른 앱 호출** (run another app): runs a BAT, CMD or EXE file at the set time.
+- **시보 설정** (hourly chime): plays a WAV file at a chosen minute of every hour. You can set quiet hours, such as 23:00 to 07:00.
+
+**Medicine reminders** (**약 먹는 시간 알람**)
+
+- You must first agree to the handling of health information.
+- Set how many days the medicine lasts (7 at first, up to 365), the first day, and the times: morning 7:30, noon 12:30, evening 6:00 and late night 11:00 (off at first).
+- A window and a repeating sound remind you 0 to 180 minutes before (10 at first). If you have not ticked the dose 30 minutes after its time, it reminds you again.
+- The app can also ask you on Telegram. **Yes** records the dose, and **No** stops asking about it.
+- Sending reminders to your registered channels is off at first. Text messages cost money.
+- Nothing rings while the app is closed or the PC is asleep. If it is back within 10 minutes, the reminder comes late.
+- The records and notes are stored in the ini file **without encryption**. **기록 초기화** deletes the records and **동의 철회** deletes everything.
+
+**Calendars** (**일정표**): shows events from Naver, Google, Kakao and Microsoft Outlook in four tabs. It only reads them. To add or change events, use the original calendar.
+
+1. Press **다운로드 동기화** (download and sync) and enter the login information.
+   - Naver: your ID and an **app password** from two-step verification, not your normal password
+   - Google: the **secret address in iCal format**, from the calendar's settings
+   - Kakao: the iCal address, from the Talk Calendar settings
+   - Outlook: the **ICS link**, from Settings > Calendar > Shared calendars > Publish a calendar
+2. The window first shows 9 days, starting from yesterday. **◀** adds the week before and **▶** adds the week after.
+
+- **Anyone who has a calendar address can read your events.** Treat it like a password.
+- Automatic sync: off, or every 15 minutes to 24 hours.
+- **알림 방식** (alerts): 0 to 180 minutes before an event (30 at first), or at 9 a.m. for all-day events. It uses a taskbar notification, a popup, a sound, and any channels you tick.
+- **보내기...** sends the list to your own Telegram, KakaoTalk or email. **텍스트 복사** copies it.
+- Times written in another time zone are treated as Korean time, except UTC times, which are converted. Complex repeat rules may be wrong.
+
+**Anniversaries** (**기념일**): birthdays, the day you met and other yearly days, shown in a small window under the clock as days passed (D+) and days left (D-). You can drag it, and set its transparency (0 to 90%) and background color. An alert at 9 a.m. on the day is optional. Only solar dates work.
+
+### Presence detection (WiFiScan)
+
+The app checks whether **your phone** is at home over Bluetooth and Wi-Fi. When this changes, it handles **HomeBack** (you came home) or **NotHome** (you went out).
+
+**Register your phone**: open **F2 > 내 폰 등록** (register my phone), tick your phone in the list and press **저장** (Save).
+
+**How it decides**
+
+- At each interval (15 seconds at first) it checks Bluetooth, and then Wi-Fi if Bluetooth does not answer. One answer is enough to count as home.
+- **NotHome** needs both enough failed checks in a row (5 at first) and enough time without an answer (5 minutes at first). A phone that sleeps for a moment does not trigger it.
+- While you are out, it checks the phone's last address continuously, so it usually notices your return 1 to 3 seconds after the phone rejoins Wi-Fi. Give the phone a fixed address in your router. Otherwise a full search can take about a minute.
+- If the PC itself has no network, or was asleep, that time is not counted as you being out.
+- VPN networks such as Tailscale are not scanned.
+
+**Settings** (**F4 > HomeBack / NotHome 탐지 시간 및 프로그램 설정**)
+
+- Detect always, or only between two times
+- A program (BAT, CMD or EXE) to run on HomeBack and on NotHome
+- A web address to open on each, in a window inside the app. Videos and music on the page start by themselves where possible. This needs the Microsoft Edge WebView2 Runtime. Without it, your browser opens the page
+- How long without an answer counts as NotHome: 1, 2, 3, 5, 10, 15 or 30 minutes
+
+The reason for every decision is written to `WiFiScan_watch.log`.
+
+### Notifications
+
+**Common notifications** are written once and sent at the same time to every registered channel. Text messages contain no images.
+
+| Notification | Contents |
+|---|---|
+| App started or exited | Time, PC name, user, IP address, version, Telegram status, screenshots and camera photos |
+| Watching started | Camera name, sensitivity, siren setting and one photo |
+| Intrusion | Time, size of the change and camera photos. It goes to the channels chosen in the intrusion settings |
+| Periodic monitoring | Screenshots and camera photos |
+| `/status`, `/log`, `/version` | The answer to the command |
+| Changed channels | What was changed, and when |
+
+- KakaoTalk gets a short summary if an email or Telegram is also registered.
+- **Limits**: email, KakaoTalk and text notifications together stop at 40 an hour and 300 a day. Text messages stop at 10 an hour and 30 a day. Telegram has no limit.
+- **Text messages cost money, and periodic monitoring and intrusions also send them.**
+- Calendar and anniversary alerts go only to the channels you tick. If you use the app on several PCs, tick them on one PC only.
+- An exit notification cannot be sent if the app is ended in Task Manager, crashes, or the power fails.
+
+**Email** (**F2 > 설정 초기화 - 이메일**): up to 5 addresses at nate.com, gmail.com, naver.com, daum.net or kakao.com. Each account sends the mail to itself.
+
+1. Choose the domain, then enter the ID and password.
+2. Press **테스트** (Test). A 6-digit code arrives by email.
+3. Enter the code and press **확인** (OK). It is valid for 10 minutes and for 5 tries.
+
+Gmail needs two-step verification and a 16-character **app password**. The others need IMAP/SMTP turned on in their mail settings, and an app password if you use two-step verification. Kakao always needs an app password.
+
+**Commands by email**: tick **이메일로 명령 받기** (accept commands by email) to get a 6-digit command code. Then send a mail between your registered addresses with a subject such as `gsdw 123456 /shot`. The app checks every 30 seconds.
+
+| Command | Result |
+|---|---|
+| `/help` | Usage |
+| `/status`, `/version`, `/log` | Status, version or recent log, sent to all channels |
+| `/shot`, `/photo` | Screenshots or a webcam photo |
+| `/detectOn`, `/detectOff` | Turns intrusion detection on or off |
+| `/restart`, `/stop` | Restarts or exits the app |
+
+Only registered senders with the right code are accepted, up to 20 commands an hour. Press **새 코드** (new code) if the code leaks.
+
+**KakaoTalk** (**F2 > 설정 초기화 - 카카오톡**): sends messages to your own "chat with myself". Press **카카오 로그인 + 테스트**, sign in in the browser, tick the permission to send messages, and enter the 6-digit code. If no notification is sent for about 2 months, the login can expire and you must register again.
+
+**Text messages** (**F2 > 설정 초기화 - 문자**): uses the Korean service [SOLAPI](https://solapi.com), and the fees are charged to your SOLAPI account. You need an API key, its secret, and a sender number registered with SOLAPI. Enter them with the receiving number, press **테스트**, and enter the 6-digit code.
+
+Email passwords, tokens and API keys are kept in **Windows Credential Manager**, not in the ini file.
+
+### Telegram
+
+The app can send screenshots and webcam photos to Telegram at intervals, and you can control the PC by sending commands to your own bot. If no bot is registered, only this feature is off.
+
+**Register** (**F2 > 설정 초기화 - 텔레그램**, or **F5 > 텔레그램 설정**)
+
+1. In Telegram, create a bot with `@BotFather` and copy its **token**. Get your **user number** from `@userinfobot`.
+2. Send `/start` to your new bot, because a bot cannot write to you first.
+3. Enter the token and the user number, and press **저장** (Save).
+4. The bot asks whether to register. Press **Yes** in Telegram. The app saves the values and restarts.
+
+To change a registered bot, you must press Yes in the old chat and then in the new one, within 5 minutes each. **삭제** (Delete) also needs a Yes in Telegram. Use a bot only for this app, because two programs cannot share one bot. If a token leaks, revoke it with BotFather.
+
+**Commands**
+
+| Command | Result |
+|---|---|
+| `/shot`, `/screen`, `/photo` | Screens and camera, screens only, or camera only |
+| `/pause`, `/resume` | Stops or resumes sending images. They are still saved |
+| `/INTERVAL=nnn` | Sends images every nnn seconds (5 to 86400) |
+| `/status` | Status, PC name, user, folders and all IP addresses |
+| `/log`, `/log n`, `/log all` | The last 50 lines, the last n lines, or the whole log |
+| `/version` | Version and build time |
+| `/detectOn`, `/detectOff` | Turns intrusion detection on or off |
+| `/face name` | Registers a family face from your phone |
+| `/download` | Opens a file window **on the PC**, and sends the files chosen there |
+| `/down option` | Sends all files in a folder: `photo`, `video`, `music`, `document`, or a full folder path. Subfolders are not included |
+| `/HomeBack`, `/NotHome` | Handles coming home or going out, as if it had been detected |
+| `/tailscale`, `/tailscaleUp`, `/tailscaleDown`, `/tailscaleLogin`, `/tailscaleLogout` | Controls Tailscale on the PC |
+| `/ini KEY=value` | Adds a new setting. It applies after a restart |
+| `/github` | Opens the manual in the PC's browser |
+| `/restart`, `/stop` | Restarts or exits the app, after a Yes. After `/stop`, the watchdog starts it again in 15 seconds |
+| `/help` | Lists the commands |
+
+- Only the registered chat is accepted. For a group chat, you must also set `TELEGRAM_ALLOWED_USER_IDS`.
+- The PC can send files of up to 49 MB each, and up to 200 at a time.
+- **Phone to PC**: send a file to the bot, up to 20 MB, and it is saved in `up_down\<date>`. Existing files are never overwritten. Photos and videos open in the send and receive window. Program files are only saved, never run.
+- The message pinned at the top of the chat shows whether intrusion detection is on.
+- Screens cannot be captured while the PC is locked.
+
+**Main settings** in the `[Telegram]` section of the ini file. They are read when the app starts.
+
+| Key | Meaning (default) |
+|---|---|
+| `TELEGRAM_ALLOWED_USER_IDS` | Users who may send commands. Required for groups |
+| `TELEGRAM_INTERVAL` | Seconds between captures (60) |
+| `MONITOR1`, `MONITOR2`, ... | Whether to capture each monitor (TRUE) |
+| `CAMERA` | Use the webcam. Intrusion detection needs it (FALSE) |
+| `CAMERA_INDEX` | Which webcam, from 0 (0) |
+| `CAMERA_KEEP_OPEN` | Keep the webcam open (FALSE) |
+| `SAVE_ONLY` | Save images without sending them. Only `/shot` sends (FALSE) |
+| `MAX_LOOP` | Stop after this many captures. 0 means no limit (0) |
+| `TELEGRAM_COMMANDS` | Accept commands (TRUE) |
+| `TELEGRAM_MENU` | Register the command menu in Telegram (TRUE) |
+| `TELEGRAM_GREETING` | Send start and exit messages (TRUE) |
+| `KEEP_DAYS`, `KEEP_MAX_FILES` | Delete older or extra images (7 and 5000 in a new file; 0 means never) |
+| `PREVIOUS_SESSION_CLEAR` | At every start, delete `Telegram.Log` and **all files in `image`** (FALSE) |
+| `UPLOAD_DIR` | Folder for received files (`up_down`) |
+| `UPLOAD_SHOW_IMAGE`, `UPLOAD_PLAY_MEDIA` | Show received photos, and play received media (TRUE) |
+| `LOCAL_TRIGGER` | Let presence detection, the watch schedule and the send button use Telegram (TRUE) |
+| `INTRUSION_PIXEL_THRESHOLD` | Brightness change that counts, 1 to 255 (25) |
+| `INTRUSION_AREA_PERCENT` | Changed area that counts, in percent (1.0) |
+| `INTRUSION_CONFIRM_FRAMES` | Frames in a row needed (2) |
+| `INTRUSION_COOLDOWN` | Seconds before the next alert (60) |
+| `INTRUSION_CHECK_MS` | Milliseconds between checks, 200 to 10000 (1000) |
+
+### Intrusion detection
+
+The app watches each camera for movement: the PC's webcams and every registered IP camera. It needs Telegram and `CAMERA=TRUE`.
+
+**Start and stop**: choose **F4 > 침입 탐지 개시** (start) for all cameras or one camera, and **침입 탐지 종료** (stop). `/detectOn` and `/detectOff` do the same for all cameras.
+
+**When it runs by itself** (**F4 > 침입 탐지 설정**, intrusion settings)
+
+| Setting | Meaning |
+|---|---|
+| **침입 탐지 사용** | Use automatic detection. Off at first |
+| **항상** | Watch from the moment the app starts |
+| **매일 ... 부터 ... 까지** | Watch only between two times each day |
+| **외출(NotHome)할 때만 감시 작동** | Within the choice above, watch only while you are out. You must register your phone |
+
+To have it start when you go out and stop when you come home, turn on **사용**, **항상** and **외출할 때만**. Changing whether detection is used asks for confirmation and notifies every channel.
+
+**What happens on an intrusion**
+
+1. Recording and the siren countdown begin.
+2. A large warning appears on the main monitor, and that camera's window turns red.
+3. Photos are saved and notifications are sent.
+4. The app checks whether your phone is at home.
+5. The siren sounds, unless it was canceled. Click the warning, or press **종료** (Stop) in the alarm window, to stop it.
+
+| Setting | Choices (**default in bold**) |
+|---|---|
+| Send to | **Telegram, email, KakaoTalk and text messages** |
+| If sending fails | Do not retry / **3 more tries** / 10 more tries |
+| Also send the video by Telegram | **Off** / On. Videos over 50 MB are compressed further |
+| Show the warning for | **15 seconds** / 30 seconds / 1 minute / until the siren |
+| Keep images and videos | Forever / **1 day** / 2 / 3 / 5 / 7 / 15 / 30 / 60 / 90 days |
+| If your phone is at home | Always sound / **stay quiet if you just came home** / stay quiet |
+| Always sound at night | **On, 23:00 to 06:00**, by the time of the intrusion |
+| Siren length | 30 seconds / **1 minute** / 3 minutes / 5 minutes |
+
+**By default, intrusion images and videos are deleted after 1 day.** Choose a longer time if you need them. If you leave your phone at home and choose "stay quiet", the siren will not sound for a real intruder.
+
+**Each camera's window** sets that camera's sensitivity (5 levels), the delay before watching (60 seconds at first), the siren delay (300 seconds at first, or off) and the recording time (15 to 600 seconds, 30 at first). You can also turn or mirror the picture, record, save a photo, and look through the last 30 intrusion images.
+
+- After it starts, the app waits until the scene is quiet for 3 seconds. After 30 seconds it starts anyway.
+- When a light goes on or off and most of the picture changes, it is ignored.
+- For too many false alarms, raise `INTRUSION_AREA_PERCENT` or `INTRUSION_PIXEL_THRESHOLD`. If it misses movement, lower them.
+- While watching, other programs may not be able to use the webcam.
+
+**Family faces**: if a camera recognizes a registered face, the siren is canceled. This is off at first.
+
+- **Register on the PC**: in the intrusion settings, press **가족 얼굴 등록...**, enter a name, and use a photo file, a camera or a photo sent by Telegram.
+- **Register from your phone**: send `/face name` to the bot, and then one photo of the face within 5 minutes.
+- Use a bright photo of one person looking straight ahead. You can keep up to 20 photos. Ask each person for permission first.
+- You can choose to cancel only the siren (the default), or to check the face for 5 or 10 seconds first and send no alert at all. **The second choice delays the first alert of a real intrusion by that time.**
+- At night, faces are not checked unless you turn on **밤에도 적용**.
+- **It can be fooled by a photo of a family member, and it can mistake a similar face.** Small, dark or turned faces and masks are not recognized.
+- Everything is computed on this PC. The face data is encrypted, but the photos in the `face` folder are not. This needs Windows 10 version 1903 or later. It uses the YuNet (MIT) and SFace (Apache 2.0) models.
+
+### Send and receive window
+
+**F5 > 텔레그램 / CoupleLook 주고받기** shows everything received by Telegram, remote access and CoupleLook, together with files you add. The window opens by itself when something arrives, without taking the keyboard focus. The list is remembered, up to 1000 items.
+
+| Button | Result |
+|---|---|
+| **탐색기...** (Explorer) | Opens the folder of the current file, the `up_down` folder, or the file in its default program |
+| **파일/목록...** (File/List) | Clear the list, add files, **delete the current file from the PC**, or only remove it from the list |
+| **좌회전**, **우회전** | Turns the photo. The file does not change |
+| **◀◀**, **▶▶** | Slideshow backward or forward. Press again to stop |
+| **◀**, **▶** | Previous or next. The arrow keys also work |
+| **▶ 재생**, **❚❚ 멈춤** | Plays or pauses a video or music. Space also works |
+| **○초마다** and effects | Slideshow interval (1 second to 30 minutes) and transition effect |
+| **전체화면** | Full screen. Right-click or press Esc to leave |
+| **텔레그램 보내기** | Sends to Telegram. **If the list has only one file, it is sent without asking** |
+| **커플 보내기** | Sends through CoupleLook |
+| **업/다운...** | Uploads or downloads over remote access |
+
+In File Explorer you can also right-click a photo or video and choose **홈도우미 송수신 뷰어로 열기**. HEIC photos and HEVC videos need Microsoft's extensions from the Store.
+
+### Cameras
+
+**Camera window** (**F4 > 카메라 영상**): choose **WebCam1**, **WebCam2** or **IP Cam**, and press **실행** (Run). If one webcam is the only camera, it starts by itself. You can open several windows.
+
+- **사진 저장** saves a photo and **동영상 촬영** records a video without sound. Recording stops at about 1.9 GB.
+- **더 보기** (More) shows mirror, turn, open folder, broadcast, and repeated photos every 1 second to 1 hour.
+- Everything is saved in `IPCam\`.
+- Many webcams can be used in only one place at a time. If the picture does not appear, stop intrusion detection or the other program first.
+
+**Use a phone as a camera** (**F4 > CamMaster**, up to 10 cameras)
+
+- **CamMaster**: install the [CamMaster app](https://play.google.com/store/apps/details?id=com.jwsft.cammaster) on the phone, or open https://jwsft.github.io/IPcam/ in its browser. Set a camera ID and a password there, and enter the same ones on the PC, or scan the QR code with the PC's webcam. The phone and PC can be on different networks. It uses about 2.3 GB an hour, so be careful on mobile data.
+- **DroidCam** (port 4747) and **IP Webcam** (port 8080): enter the phone's IP address and port. Both must be on the same Wi-Fi, or on Tailscale.
+- To see a phone in VLC, OBS or a browser on this PC, use `http://127.0.0.1:4747/video`.
+
+**Phone explorer** (**F5 > 폰 탐색기**): opens the phone's files in File Explorer. First start the FTP server in a phone app such as CX File Explorer. The password is not saved.
+
+**FTP server** (**F5 > FTP 서버**): opens a folder of this PC to other PCs and phones.
+
+- Tick **FTP 서버 켜기**, choose a folder and press **저장**. The address appears at the bottom of the window.
+- Others can view, download, upload and create folders. They cannot delete, rename or overwrite.
+- **It does not check a user name or password.** Anyone on the same router or your Tailscale network can use it. With **모든 폴더 열기**, they can reach every drive. Turn it on only where you trust everyone.
+- Connections from the internet are refused. Do not open the port on your router.
+- If port 21 is in use, try 2121. If others cannot connect, allow the app on private networks in Windows Firewall.
+
+This setting is separate from [ID FTP](#id-ftp-in-english), which works even when it is off.
+
+### CoupleLook sharing
+
+Two PCs can send each other photos, slideshows, videos, music and web addresses, and show each other their screens. The Android app **CoupleLook** can also send to the PC. There are two ways to connect.
+
+| | Address method | ID method |
+|---|---|---|
+| Settings | **F5 > CoupleLook설정 (인터넷 주소 방식)** | **F5 > CoupleLook설정 (ID 비밀번호 방식)** |
+| Where it works | Same router, or Tailscale | Over the internet |
+| Who can send | Only the addresses you register, up to 5 | Anyone who knows your ID and password |
+| Encrypted | No | Yes |
+| Phone app | Yes | No |
+
+- **Address method**: turn on receiving on both PCs, press **더 보기**, and enter each other's address. It uses TCP port 47321, or 47322 if that is in use. In that case, add `:47322` to the address on the phone.
+- **ID method**: the receiving PC sets an ID and a password of at least 6 characters. The sending PC enters them. Ten wrong passwords in a row block it for 1 minute.
+
+**Send** (**커플 보내기**): the current item, everything of the same kind in the list, chosen files, a web address, or your screen. Photos sent together play as a slideshow, and music sent with them plays in the background. A **web address** opens on both PCs at about the same time.
+
+**Show your screen** (**모니터 복제**)
+
+- Only you can start it. The other person can watch but not control anything.
+- A red sign stays on that monitor. Click it to stop.
+- **Everything on that monitor is visible to the other person, including notifications and banking pages.** The PC's sound is also sent, unless you turn it off. The microphone is not used.
+- Paid services such as Netflix appear black, because they block copying.
+
+Received files stay in `CoupleLook\<date_time>` until you delete them.
+
+### Remote access details
+
+**Server window**: the IP and ID methods are turned on separately, and each has its own password and automatic start. For the IP method you can also limit which address may connect, and choose whether to ask on the server's screen every time, once per client, or never. The default is once. A wrong password is refused after 1 second.
+
+**Buttons in the remote window**
+
+| Button | Result |
+|---|---|
+| **다운로드** | Opens a file window on the server's screen, and downloads the files you choose there |
+| **파일 업로드** | Uploads files. You can also drop files or folders on the window. Press again to cancel |
+| **서버의 로그 파일 가져오기** | Downloads the server's log files |
+| **서버 reboot** | Restarts the server PC, after a confirmation. **Unsaved work there is lost** |
+| **전체 화면** | Full screen. Move the mouse to the top edge to leave |
+| **브라우저 닫기** | Closes all browsers on the server **without asking** |
+| **재시작(동반앱 무시)** | Restarts the app on the server without its companion apps |
+| **FTP 접속** | Opens [ID FTP](#id-ftp-in-english) |
+| **종료** | Ends the connection. It does not turn off the server PC |
+| Second row | Sends keys such as Ctrl, Alt, Win, Esc and F1 to F12. Ctrl, Alt, Shift and Win stay pressed until the next key |
+
+- Files are saved in `up_down\<date>` on the other PC. There is no size limit, and nothing is overwritten.
+- You can connect to several servers at the same time.
+- On the same router the picture is sharp. Over the internet it uses less data.
+- If the server does not answer for 15 seconds, the window closes.
+
+**If something does not work**
+
+- **The ID method fails but the IP method works**: allow the app for private and public networks in Windows Firewall on the server PC, and check your antivirus. If both logs have external addresses but no connection, the routers block direct connections. Use Tailscale and the IP method. The log lines contain `진단`.
+- **No picture**: the server may be locked or running a screen saver. For a remote PC, turn off the screen saver and set Windows not to require sign-in after sleep. Anyone in front of that PC can then use it.
+- **The mouse and keyboard do nothing**: a window with administrator rights is in front on the server. Run the app as administrator, as described below.
+
+**Run as administrator on a server PC**: do this once, at that PC. Open PowerShell as administrator and change the path in the first line to yours.
+
+```powershell
+$exe = "C:\tools\gsHomeDowoomi\gsHomeDowoomi.exe"
+$a = New-ScheduledTaskAction -Execute $exe -WorkingDirectory (Split-Path $exe)
+$t = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
+$p = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Highest
+$s = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+Register-ScheduledTask -TaskName "gsHomeDowoomi" -Action $a -Trigger $t -Principal $p -Settings $s -Force
+```
+
+Then turn **off** **F2 > 부팅(또는 로그온) 때 자동 실행**, and sign out and in again. To undo it, run `Unregister-ScheduledTask -TaskName "gsHomeDowoomi" -Confirm:$false`. Even as administrator, you cannot control the lock screen, Ctrl+Alt+Del or UAC prompts remotely.
+
+### Photo studio
+
+**F7 > 이쁘게 사진 찍기** takes a photo with a camera, or opens one from the PC or Telegram, and retouches it.
+
+- **Retouch**: smoother skin (**피부 부드럽게**), brighter face (**화사하게**), makeup look (**인형처럼**) and blurred background (**배경 흐리게**). The shape of the face does not change.
+- **배경 바꾸기** (change background): cuts out the person and places them on another photo. Drag to move, and use the wheel to resize.
+- **Text and hearts**: add text of up to 100 characters, the date, or hearts. Right-click one to change or delete it.
+- **Mirror and turn** the photo.
+- **저장** (Save): saves in `up_down\<date>`. An opened photo is saved as `name-1.jpg`, and the original does not change.
+- **Send**: to your Telegram, to your own KakaoTalk chat, or by email to up to 10 people. The limit is 30 an hour.
+
+The retouching is done on this PC. Photos leave it only when you press a send button. Changing the background needs Windows 10 version 1903 or later. It uses the MODNet model (Apache 2.0), and the handwriting font is Nanum Pen Script (SIL Open Font License 1.1).
+
+### Camera broadcast
+
+**F4 > 영상 외부 송출** lets others watch this PC's camera. While it is on, a red **송출 진행중** (broadcasting) blinks in the window.
+
+| Method | Where it can be watched | Protection |
+|---|---|---|
+| JungWoo Software web page | Anywhere on the internet | Camera ID and password |
+| MJPEG | This PC, or the same Wi-Fi | **None** |
+
+**Web page**
+
+1. Enter a **camera ID** (8 to 20 lowercase letters and digits, with both) and a **password** (6 to 32 characters), and press **▶ 켜기** (turn on).
+2. The viewer opens https://jwsft.github.io/IPcam/watch.html or the CamMaster app, and enters the same ID and password. They can also scan the QR code. **The QR code contains the password.**
+3. Press **■ 끄기** to stop. If you exit the app while it is on, it turns on again at the next start.
+
+Up to 4 people can watch at a time. Five wrong passwords block further tries for 1 to 30 minutes. If the password has leaked, turn the broadcast off, change the password, and turn it on again. The video goes directly between the PCs, encrypted, so some networks block it. It needs the WebView2 Runtime.
+
+**MJPEG**: press **더 보기** and turn it on, then open `http://127.0.0.1:8090/video`. To watch from other devices, turn on **같은 와이파이 허용** (allow same Wi-Fi). There is no password, so use this only on your home Wi-Fi.
+
+**Watermarks**: the company name and time, your own text of up to 40 characters, and the **number of viewers**. If you are watching alone and it shows 2, someone else may know your password. **워터마크 전체 제거** removes the PC's watermarks, but not those added by a phone.
+
+**Known limit**: the library used for internet connections does not verify the signaling server's certificate on Windows, although the traffic is encrypted. Do not broadcast from networks you do not trust, such as public Wi-Fi.
+
+### Settings file
+
+`gsHomeDowoomi.ini` is in the same folder as the app. Most values are saved when you change them in a window, so you rarely need to edit it. Values are read when the app starts.
+
+- Passwords in the file are encrypted with Windows DPAPI for **this Windows account on this PC**. They begin with `dpapi:`. If you move the file to another PC, enter them again.
+- The Telegram token, email passwords, KakaoTalk token and SOLAPI keys are not in this file. They are in Windows Credential Manager, separately for each install folder.
+- Other programs running under the same Windows account could decrypt them, so protect your Windows account.
+
+| Section | Contents |
+|---|---|
+| `[Timer]`, `[Style]`, `[Option]`, `[Window]` | Clock movement, colors, fonts, formats, window position, companion apps |
+| `[Analog]`, `[Global]`, `[Lunar]` | Analog clock, world clocks, lunar calendar API |
+| `[Alarm]`, `[Medicine]`, `[Calendar]`, `[Anniversary]` | Alarms, chime, watch schedule, medicine, calendars, anniversaries |
+| `[WiFiScan]` | Presence detection |
+| `[Telegram]` | Telegram and motion detection |
+| `[DetectCam]`, `[DetectView]`, `[DetectRule]`, `[FaceId]` | Each camera's settings, picture direction, actions after an intrusion, family faces |
+| `[IPCam]`, `[RemoteSender]` | Phone and IP cameras, camera broadcast |
+| `[PhoneFtp]`, `[FtpServer]` | Phone explorer, FTP server |
+| `[RdpServer]`, `[RdpClient]`, `[RdpClientHistory]`, `[AddressBook]` | Remote access and the shared address book |
+| `[CoupleLook]` | CoupleLook |
+
+The [Korean table](#설정-파일-gshomedowoomiini) lists every key.
+
+### Logs
+
+All logs are in the `log\` folder. Open them with **F8 > 로그 보기** (log viewer).
+
+| File | Contents |
+|---|---|
+| `gsHomeDowoomi.log` | The app, menus, remote access, FTP, updates, notifications |
+| `Telegram.Log` | Telegram and intrusion detection |
+| `WiFiScan_watch.log` | Presence decisions and their reasons |
+| `ipcam.log` | Camera window |
+| `RemoteSender.log` | Camera broadcast |
+| `RemoteRelay_detail.log` | Details of ID connections |
+
+Passwords, tokens and verification codes are not logged. Large logs are moved to a `.old` file. In the viewer, **찾기** searches and **오류만 보기** shows only errors. You can also right-click a text file in File Explorer and choose **홈도우미 로그 보기로 열기**.
+
+### Good to know
+
+- Showing the clock on all virtual desktops relies on a private Windows interface, so it may not work in some versions.
+- Do not run another program that uses the same Telegram bot token.
+- The app replaces the older gsHomeManager, gsClock, WiFiScan, screen_telegram and rdp_mini. Do not run them together. To keep the settings of gsHomeManager, exit it and copy `gsHomeManager.ini` to the new folder as `gsHomeDowoomi.ini` before the first start.
+- **Requirements**: Windows 11. Bluetooth detection needs a Bluetooth adapter. Webcam photos and intrusion detection need a camera.
 
 ### Privacy and license
 
