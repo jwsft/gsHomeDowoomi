@@ -1,8 +1,10 @@
 # gsHomeDowoomi 사용 설명서
 
+**English**: [English guide](#english-guide) · [ID FTP in English](#id-ftp-in-english)
+
 gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 알람, 집에 있는지 감시(WiFiScan), 텔레그램 원격 제어(화면/웹캠 캡처, 침입 탐지, 파일 주고받기), 카메라 영상, 다른 PC 원격 접속, 웹캠 외부 송출을 한 프로그램에서 제공합니다. 이 프로그램은 화면 · 웹캠 사진을 텔레그램으로 보낼 수 있으므로 [개인정보처리방침](https://jwsft.github.io/gshomedowoomi_privacy.html)을 함께 읽어 주세요.
 
-**목차**: [주요 기능](#주요-기능) · [설치와 실행](#설치와-실행) · [기본 조작과 메뉴](#기본-조작과-메뉴) · [시계](#시계) · [알람과 예약](#알람과-예약) · [집 감시 (WiFiScan)](#집-감시-wifiscan) · [시작·종료 알림](#시작종료-알림) · [알림 이메일](#알림-이메일) · [알림 전화번호](#알림-전화번호) · [카카오톡 알림](#카카오톡-알림) · [텔레그램](#텔레그램) · [송수신 뷰어](#송수신-뷰어) · [카메라 영상](#카메라-영상--ip-cam--폰-연결) · [CoupleLook Player](#couplelook-player) · [원격 접속](#원격-접속) · [이쁘게 사진 찍기](#이쁘게-사진-찍기) · [영상 외부 송출](#영상-외부-송출) · [설정 파일](#설정-파일-gshomedowoomiini) · [로그](#로그) · [알아두기](#알아두기)
+**목차**: [주요 기능](#주요-기능) · [설치와 실행](#설치와-실행) · [기본 조작과 메뉴](#기본-조작과-메뉴) · [시계](#시계) · [알람과 예약](#알람과-예약) · [집 감시 (WiFiScan)](#집-감시-wifiscan) · [시작·종료 알림](#시작종료-알림) · [알림 이메일](#알림-이메일) · [알림 전화번호](#알림-전화번호) · [카카오톡 알림](#카카오톡-알림) · [텔레그램](#텔레그램) · [송수신 뷰어](#송수신-뷰어) · [카메라 영상](#카메라-영상--ip-cam--폰-연결) · [CoupleLook Player](#couplelook-player) · [원격 접속](#원격-접속) · [ID FTP](#id-ftp) · [이쁘게 사진 찍기](#이쁘게-사진-찍기) · [영상 외부 송출](#영상-외부-송출) · [설정 파일](#설정-파일-gshomedowoomiini) · [로그](#로그) · [알아두기](#알아두기)
 
 ## 주요 기능
 
@@ -1587,3 +1589,132 @@ Copyright (C) 2026 JungWoo Software. 이 프로그램은 기업이나 단체가 
 
 - 개인정보처리방침: https://jwsft.github.io/gshomedowoomi_privacy.html
 - 제품 소개 · 문의: https://jwsft.github.io/gshomedowoomi.html
+
+## English guide
+
+**gsHomeDowoomi** ("home helper") is a home utility for Windows 11 by JungWoo Software. **The app's screens are in Korean only**, so this guide gives the Korean label next to its meaning. It covers installation, remote access and ID FTP in full; the other features are only listed. The complete manual above is in Korean.
+
+**Contents**: [Features](#features) · [Install](#install) · [Remote access](#remote-access) · [ID FTP in English](#id-ftp-in-english) · [Privacy and license](#privacy-and-license)
+
+### Features
+
+- **Remote access**: see and control another PC over the local network or the internet
+- **ID FTP**: open the remote PC's folders in Windows File Explorer
+- **Desktop clock**: digital, analog and world clocks, Korean lunar date
+- **Alarms and calendar**: alarms, hourly chime, medicine reminders, anniversaries, and calendars from Naver, Google, Kakao and Outlook
+- **Cameras**: webcams, phone cameras and IP cameras, with photo and video recording
+- **Intrusion detection**: watches the cameras while you are away, sounds a siren and sends photos. It can recognize registered family faces
+- **Presence detection**: checks whether your phone is at home over Wi-Fi or Bluetooth
+- **Telegram control**: take screenshots, exchange files and run commands from your phone
+- **Notifications**: by email, KakaoTalk, Telegram and text message
+
+### Install
+
+1. Download `gsHomeDowoomi.exe` from the [latest release](https://github.com/jwsft/gsHomeDowoomi/releases/latest) and put it in an empty folder, such as `C:\tools\gsHomeDowoomi`.
+2. Run it. Press **F1** to open the main menu. **F2** to **F8** open each group.
+3. To exit completely, end **both** `gsHomeDowoomi` processes in Task Manager. The second one is a watchdog that restarts the app, even after you exit from the menu.
+
+**If Windows warns you**: the app is not widely known yet, so Windows may say it does not recognize it. Only if you downloaded it from the release page above, choose **More info → Run anyway**. If your antivirus names a specific virus, do not run it. If Smart App Control is on, Windows may block the app with no way to continue.
+
+**Updates**: the app checks GitHub for a new release after it starts, verifies the file's digital signature, and switches to the new version the next time it starts.
+
+**Your settings** are in `gsHomeDowoomi.ini` in the same folder. Passwords and tokens are encrypted for your Windows account, but do not share this file.
+
+### Remote access
+
+The **server PC** is the one being controlled. The **client PC** is the one you are sitting at. Run the app on both. There are two ways to connect.
+
+| Method | What you enter | Where it works | Encrypted |
+|---|---|---|---|
+| **IP** | The server's IP address and port | Same router, or Tailscale | **No**: trusted networks only |
+| **Server ID** | An ID you choose, such as `hong-home` | Over the internet, with no router setup | Yes (WebRTC, DTLS) |
+
+**On the server PC (once)**
+
+1. Open **F5 연결 (Connect) > 원격 접속(서버) (Remote access, server)** and choose the **ID 방식 (인터넷)** (ID method, internet) tab.
+2. Enter a **서버 ID** (server ID): 4 to 20 lowercase letters, digits or `-`, with at least one letter. Press **중복 확인** to check that it is free.
+3. Enter a **비밀번호** (password). **Anyone on the internet who knows the ID and password can control this PC**, without any confirmation on its screen, so make the password long and hard to guess.
+4. Tick **프로그램을 시작할 때 ID 방식 서버를 자동으로 시작** (start automatically with the app) if you want it always ready.
+5. Press **시작** (Start). The status changes to **켜짐** (on).
+
+The server PC must be on, awake and signed in to Windows. The Windows lock screen cannot be seen or unlocked remotely.
+
+**On the client PC**
+
+1. Open **F5 연결 > 원격 접속(클라이언트) (Remote access, client)**.
+2. Enter the server ID in **서버 IP 또는 ID** (server IP or ID), and the password. You do not need a port number.
+3. Press **연결** (Connect). It can take up to 30 seconds.
+4. One window opens for each monitor of the server PC. Use your mouse and keyboard in it as usual.
+
+Only one client can be connected to a server at a time.
+
+### ID FTP in English
+
+**ID FTP** opens a distant PC's folders in Windows File Explorer using only its server ID: no IP address, no router setup and no Tailscale. It is not a separate connection. It travels inside the remote access connection above, so you always connect first and then open FTP. Use v1.0.0.137 or later on both PCs.
+
+**On the server PC (once)**
+
+1. Open **F5 연결 > FTP 서버 (FTP server)**.
+2. Leave **FTP 서버 켜기** (turn on FTP server) **unticked**. The client's button starts it when needed.
+3. Choose a folder with **찾기...** (Browse), or tick **모든 폴더 열기** (open all folders) to show every drive.
+4. Press **저장** (Save).
+
+**On the client PC**
+
+1. Connect by remote access.
+2. In the button row of the remote window, press **FTP 접속** (Connect FTP), just left of **종료** (Exit).
+3. File Explorer opens `ftp://127.0.0.1:2121/`. That address is the entrance on your own PC, but **the folders you see are on the server PC**. The number differs if 2121 is in use.
+4. Copy and paste, or drag, to download and upload. You can also create folders.
+
+You **cannot delete, rename or overwrite** files on the server. If a file with the same name exists, the upload is saved as `name_1`. Do not close the remote window while files are being copied, because FTP stops with it.
+
+**How it works**
+
+```
+[Client PC]                                                  [Server PC]
+
+ Remote window ───┐                                      ┌─── Screen / mouse / keyboard
+                  ├─ app ═══ one encrypted connection ═══ app ─┤
+ File Explorer ───┘        (directly between the PCs)    └─── FTP server ─ folders
+ ftp://127.0.0.1:2121/
+
+                   Only to find each other: signaling server (PeerJS)
+```
+
+1. The server PC registers its ID with the public PeerJS signaling server (`0.peerjs.com`).
+2. The client asks for that ID, and the signaling server passes connection details between the two PCs.
+3. Both PCs learn their public addresses from STUN servers (Google, Cloudflare) and open a direct path through their routers.
+4. A WebRTC data channel carries everything from then on. The server checks the password before it sends anything from the PC.
+5. When you press **FTP 접속**, the server starts an FTP server that only accepts connections from its own PC (127.0.0.1).
+6. The client opens a local port and starts File Explorer. Each FTP connection becomes a separate stream inside the remote access connection.
+7. Passive FTP uses a new port for every listing and file. The client reads the server's 227 and 229 replies, replaces the port with a local one, and adds a stream for it.
+8. Each stream may have at most 256 KB on the way, and screen and input data go first, so a large copy does not block remote control.
+
+If you connected by IP instead of ID, FTP works the same way but is **not encrypted**.
+
+**Security**
+
+- FTP itself has no password. The remote access password is the only gate, so protect it.
+- The tunnel reaches only the app's own FTP server, not other ports or programs.
+- If you tick **FTP 서버 켜기**, anyone on the same router or your Tailscale network can open the folder without a password. ID FTP does not need it.
+- While FTP is open, other programs on the client PC can use the same local address.
+- PeerJS is a public service run by others. Your screen and files do not pass through it, but it can see the IDs, the connection times and the PCs' internet addresses. It also passes on the information used to set up encryption, so you have to trust it.
+- The server's log records the name, size and result of each file transferred.
+
+**Limits**
+
+- There is no relay (TURN) server. If a network blocks direct connections, as some company, school and mobile networks do, the ID method fails. Use Tailscale and the IP method instead.
+- If PeerJS is down, you cannot make new ID connections.
+- Speed is limited by the sender's upload speed, and the remote screen may slow down during a large copy.
+- Only passive FTP works. File Explorer uses it by default.
+- Hidden files, system files and network drives are not shown.
+
+**Tested**: on December 31, 2026, with v1.0.0.136 on two PCs over the internet, a video of about 1 GB was uploaded and downloaded again successfully. The download averaged at least 3 MB/s.
+
+**Related work**: the building blocks are not new. [rtc2tcp](https://pkg.go.dev/github.com/haltman-io/rtc2tcp) and [rport](https://github.com/restsend/rport) carry TCP over WebRTC, and [RustDesk](https://deepwiki.com/rustdesk/rustdesk) offers ID-based remote access with file transfer and tunneling. ID FTP puts these ideas behind one button that ends in File Explorer.
+
+### Privacy and license
+
+This app can send screenshots and webcam photos through Telegram if you set that up. Please read the [privacy policy](https://jwsft.github.io/gshomedowoomi_privacy.html) (in Korean).
+
+Copyright (C) 2026 JungWoo Software. Individuals may use this program freely for non-commercial purposes. Companies and organizations need a separate agreement with JungWoo Software. The source code is not public.
