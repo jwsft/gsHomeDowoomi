@@ -124,6 +124,7 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 | 클릭한 채 끌기 | 창 이동 (타이틀바 유무와 무관. 전체화면에서는 이동 안 됨) |
 | 마우스 휠 (아날로그) | 시계 크기 확대/축소 (전체화면 제외) |
 | F1 | 팝업 메뉴 전체 표시 |
+| 전체 메뉴 맨 윗줄 오른쪽의 `KOR` / `ENG` 버튼 | 누를 때마다 메뉴와 창의 글자가 한글과 영어로 바뀝니다 (v1.0.1.1 부터). 처음에는 한글이고, 고른 언어는 저장됩니다. 이미 열려 있던 창은 닫았다가 다시 열면 바뀝니다. 텔레그램 / 이메일 / 카카오톡 / 문자로 보내는 글과 로그는 한글 그대로입니다 |
 | F2 ~ F8 | 최상위 메뉴를 순서대로 바로 열기 (메뉴 이름 앞의 `F2)` ~ `F8)` 표시. 이쁘게 사진 찍기가 F7) 뷰티 캠으로 나뉘어 7개). v1.0.0.126 부터 **메뉴가 떠 있을 때도** 됩니다: 최상위 메뉴에서 누르면 그 하위 메뉴가 옆에 열리고, 다른 하위 메뉴가 열려 있으면 그 메뉴로 바뀝니다 |
 | Ctrl+Alt+F1 ~ F8 | **전역 단축키** (v1.0.0.127 부터): 다른 프로그램을 쓰는 중에도 마우스가 있는 자리에 메뉴를 엽니다. F1 은 전체 메뉴, F2 ~ F8 은 각 메뉴입니다. 처음에는 꺼져 있고 `F2) 앱 동작 설정 > 전역 단축키` 로 켭니다. 다른 프로그램이 이미 쓰는 키는 등록되지 않으며 화면에 알려 줍니다. 설정 창처럼 답을 기다리는 창이 열려 있으면 메뉴 대신 소리만 납니다 |
 | ALT+F4, 창 X 버튼 | '프로그램 종료' 와 같은 확인창 |
@@ -1504,7 +1505,7 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 |---|---|
 | `[Timer]` | `MoveMs` (0 = 이동 안 함), `TimeScrollMs`, `DateScrollMs` |
 | `[Style]` | `BackColor`, `BackFollowDesktop`, `Opacity`, `TimeFont`, `TimeSize`, `TimeColor`, `DateFont`, `DateSize`, `DateColor` |
-| `[Option]` | `AlwaysOnTop`, `GlobalKeys`(전역 단축키, 기본 0), `AllMonitors`, `AllDesktops`, `TimeFormat`(0~9), `DateFormat`(0~9), `ShowClock`, `ShowDate`, `ShowLunar`, `ClockMode`(0=타이틀 & 디지털, 1=디지털, 2=아날로그), `tray_start`(TRUE/FALSE), `companion_app1` ~ `companion_app5` |
+| `[Option]` | `AlwaysOnTop`, `GlobalKeys`(전역 단축키, 기본 0), `MenuEnglish`(메뉴와 창의 글자를 영어로, 기본 0), `AllMonitors`, `AllDesktops`, `TimeFormat`(0~9), `DateFormat`(0~9), `ShowClock`, `ShowDate`, `ShowLunar`, `ClockMode`(0=타이틀 & 디지털, 1=디지털, 2=아날로그), `tray_start`(TRUE/FALSE), `companion_app1` ~ `companion_app5` |
 | `[Analog]` | `Theme`(0~10), `Neon`, `Full`, `BgMode`(0~13), `BgColor`, `BgAlpha`(10~100), `HourColor`/`MinColor`/`SecColor`/`TickColor`/`BorderColor`, `Animate`(0~9), `Size`(60 ~ 모니터 높이, 기본 200), `SecondStep`(1000 / 500 / 200 / 100 / 50, 기본 1000. v1.0.0.86 부터. `HideSecond` 는 없어짐) |
 | `[Lunar]` | `ApiUrl`, `ApiKey` (음력 조회용 공공API 주소/인증키. 둘 다 있어야 '음력 보이기' 사용 가능) |
 | `[Global]` | `BaseCity`, `Cities` |
@@ -1765,6 +1766,7 @@ If you connected by IP instead of ID, FTP works the same way but is **not encryp
 | Mouse wheel on the analog clock | Resizes it |
 | **F1** | Opens the whole menu |
 | **F2** to **F8** | Opens each group directly |
+| **KOR** / **ENG** button, at the top right of the whole menu | Switches the menus and windows between Korean and English (from v1.0.1.1). A window that is already open changes when you reopen it. Telegram, email, KakaoTalk and SMS messages and the logs stay in Korean |
 | **Ctrl+Alt+F1** to **F8** | The same from any program. Off at first: turn it on with **F2 > 전역 단축키** (global hotkeys) |
 | **Alt+F4** or the X button | Asks whether to exit |
 
