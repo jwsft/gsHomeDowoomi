@@ -997,14 +997,14 @@ Telegram 모듈은 exe 폴더의 `log\Telegram.Log` 에 직접 기록합니다 (
   - **외부 송출**: [영상 외부 송출](#영상-외부-송출) 창을 엽니다.
 - **폰 탐색기**: 폰의 FTP 서버(CX파일 탐색기 등)에 탐색기로 접속합니다. 대화상자에 IP address / port / 사용자 이름 / 비밀번호를 입력하고 `실행` 을 누르면 `explorer.exe ftp://사용자 이름:비밀번호@IP:port` 를 실행합니다. 먼저 스마트폰에서 `CX파일 탐색기` 를 실행하고 [네트워크] → [네트워크 액세스] → [시작] 을 누르세요 (대화상자 상단 안내, Google Play 검색 링크 포함). IP address / port / 사용자 이름만 `[PhoneFtp]` 에 저장하며 **비밀번호는 저장하지도 로그에 남기지도 않습니다**.
 - **FTP 서버** (v1.0.0.132 부터, F5 메뉴 > `FTP 서버`): 폰 탐색기와 반대로, 이 PC 의 폴더 하나를 다른 PC 나 폰에 열어 줍니다. 표준 FTP 라서 Windows 파일 탐색기, CX파일 탐색기, FileZilla 같은 FTP 프로그램으로 접속할 수 있습니다.
-  - 켜기: `FTP 서버 켜기` 를 체크하고 폴더 / 사용자 이름 / 비밀번호(6자 이상)를 정한 뒤 `저장`. 창 아래쪽에 접속할 주소(`ftp://192.168...`)가 나옵니다. 켜 두면 프로그램을 시작할 때마다 함께 켜지고, 메뉴에 체크가 붙습니다.
+  - 켜기: `FTP 서버 켜기` 를 체크하고 폴더를 정한 뒤 `저장`. 창 아래쪽에 접속할 주소(`ftp://192.168...`)가 나옵니다. 켜 두면 프로그램을 시작할 때마다 함께 켜지고, 메뉴에 체크가 붙습니다.
   - 폴더는 `찾기...` 로 바꿉니다. 처음 값은 받은 파일이 모이는 `up_down` 폴더이고, 고른 폴더 밖은 상대에게 보이지 않습니다.
   - 되는 것: 보기, 받기(이어받기 포함), 올리기, 새 폴더 만들기. **삭제 / 이름 변경 / 덮어쓰기는 안 됩니다.** 같은 이름을 올리면 `이름_1` 로 따로 저장하고, 올리다 끊긴 파일은 남기지 않습니다.
-  - PC 에서 접속: 파일 탐색기의 주소 칸에 창에 나온 주소를 그대로 넣고 사용자 이름과 비밀번호를 입력합니다. 폰에서 접속: CX파일 탐색기 > 네트워크 > 새 위치 > 원격 > FTP 에서 호스트(숫자 주소), 포트, 사용자 이름, 비밀번호를 넣습니다.
-  - 같은 공유기나 Tailscale 주소에서 온 접속만 받습니다. FTP 는 비밀번호와 파일을 암호화하지 않으므로 공유기의 포트를 열어 인터넷에 내놓지 말고, 다른 곳에서 쓰는 비밀번호는 넣지 마세요.
-  - 한 기기에서 비밀번호를 10번 틀리면 1분 동안 받지 않습니다. 동시에 10개까지 연결됩니다.
+  - **사용자 이름과 비밀번호를 확인하지 않습니다** (v1.0.0.133 부터. v1.0.0.132 에서 정한 비밀번호도 쓰지 않음). 같은 공유기나 Tailscale 에 있는 **누구나** 이 폴더를 보고, 받고, 올릴 수 있으니 믿을 수 있는 곳에서만 켜고, 남이 보면 안 되는 폴더는 고르지 마세요.
+  - PC 에서 접속: 파일 탐색기의 주소 칸에 창에 나온 주소(`ftp://192.168...`)를 그대로 넣습니다. 폰에서 접속: CX파일 탐색기 > 네트워크 > 새 위치 > 원격 > FTP 에서 호스트(숫자 주소)와 포트를 넣습니다. 이름을 꼭 넣어야 하는 프로그램에는 아무 이름이나 넣어도 됩니다.
+  - 같은 공유기나 Tailscale 주소에서 온 접속만 받고, 인터넷에서 온 접속은 받지 않습니다. 공유기의 포트를 열어 인터넷에 내놓지 마세요. 동시에 10개까지 연결됩니다.
   - 접속이 안 되면 Windows 방화벽 허용 창에서 **개인 네트워크** 를 허용했는지 확인하세요. `포트 21 을 열지 못했습니다` 가 나오면 포트를 2121 로 바꾸세요.
-  - 로그(`log\gsHomeDowoomi.log`)에는 로그인 성공 / 실패, 받아 간 파일, 올린 파일이 남고 비밀번호는 남지 않습니다.
+  - 로그(`log\gsHomeDowoomi.log`)에는 접속한 주소, 받아 간 파일, 올린 파일이 남습니다.
 - 로그: exe 폴더의 `log\ipcam.log` (첫 영상 창을 열 때 새로 작성하고, 창이 여러 개면 같은 파일에 이어서 기록하며 마지막 창이 닫힐 때 닫음. 웹캠 장치 이름/해상도 포함).
 - 제한: 소리/HTTP 인증은 지원하지 않으며, IP Cam 영상 경로는 `/video` 로 고정입니다. 웹캠은 장치 순서(WebCam1/2)로만 고르며 해상도/프레임 속도는 카메라 기본값입니다.
 
@@ -1372,7 +1372,7 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 | `[WiFiScan]` | `ScanBluetooth`, `ScanWifi`, `HomeBluetooth`, `HomeMac`, `HomeIp`, `WiFiScanWatchInterval`(0=15초, 최소 5), `NotHome`(0=300초), `NotHomeFails`(0=5회), `NotHomeRule`(내부 표식), `ScanUse`(기본 1), `ScanAlways`(기본 1, 단 `ScanOnTime` 이 이미 있으면 0), `ScanOnUse`/`ScanOnTime`/`ScanOnFile`/`ScanOnMemo`/`ScanOnClose`/`ScanOnCloseSec` 와 `ScanOff...` 같은 키 (scan 예약), `HomeBackProgOn`/`HomeBackProgFile`/`HomeBackProgMemo`, `NotHomeProgOn`/`NotHomeProgFile`/`NotHomeProgMemo`, `HomeBackUrlOn`/`HomeBackUrl`, `NotHomeUrlOn`/`NotHomeUrl`(판정 때 WebView 창으로 열 인터넷 주소) |
 | `[IPCam]` | `Host` (IP address), `Port` (기본 4747). 카메라 영상 창의 IP Cam 용 (WebCam1/2 는 설정 없음) |
 | `[PhoneFtp]` | `Host`, `Port`, `User` (폰 탐색기. 비밀번호는 저장하지 않음) |
-| `[FtpServer]` | `On`(0/1), `Folder`(열어 줄 폴더, 비우면 `up_down`), `User`(처음 값 `ftp`), `Pw`(암호화), `Port`(처음 값 21) |
+| `[FtpServer]` | `On`(0/1), `Folder`(열어 줄 폴더, 비우면 `up_down`), `Port`(처음 값 21) |
 | `[AddressBook]` | `Count`, `Ip1` / `Memo1` ... : 원격 접속과 CoupleLook 이 함께 쓰는 주소와 메모 (최근 순, 최대 30개) |
 | `[CoupleLook]` | `AutoReceive`(0/1), `Phones`(상대 PC / 폰의 주소, 쉼표로 구분, 최대 5대), `IdOn`(ID 방식으로 받기 0/1), `MyId` / `MyIdPw`(내 ID / 비밀번호, 암호화), `IdPeer1`~`5` / `IdPeerPw1`~`5` / `IdPeerMemo1`~`5`(ID 방식으로 보낼 상대, 비밀번호는 암호화), `Interval`(넘김 간격 초, 5), `Effect`(0 없음 / 1 서서히 / 2 밀기), `MirrorSound`(모니터 복제에 소리도 보냄, 1) (CoupleLook Player), `LastUrl`(인터넷 주소 보내기에서 마지막에 보낸 주소) |
 | `[RdpServer]` | IP 방식: `port`(7071), `password`(암호화), `allowed_ip`(`any`), `autostart`(0/1), `accept`(`once` / `auto` / `always`, 연결 요청 확인) / ID 방식: `relay_id`, `relay_password`(암호화), `relay_autostart`(0/1) / 공통: `osk`(0/1) (원격 접속(서버)) |
