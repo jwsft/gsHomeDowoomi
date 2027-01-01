@@ -366,7 +366,12 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 
 ### HomeBack / NotHome 탐지 시간 및 프로그램 설정
 
-WiFiScan 메뉴의 한 항목으로 열리는 하나의 대화상자입니다. 오른쪽 위 `내 폰 등록` 으로 내 폰 등록 창을 열 수 있고, 맨 아래에 HomeBack / NotHome 의 최종 실행 시각(요일 포함)이 나옵니다.
+**F4) 카메라 / 보안** 메뉴에서 엽니다. v1.0.1.4 부터 2단계로 나뉘어 있습니다.
+
+- **1단계 (처음 보이는 것)**: 탐지 사용, `내 폰 등록`, 항상 / 개시·종료 시각, NotHome 판정 기준
+- **2단계 (`더 보기 ▼`)**: 실행될 프로그램, 실행될 인터넷 주소, HomeBack / NotHome 의 최종 실행 시각(요일 포함). `간단히 ▲` 를 누르면 다시 접힙니다.
+
+1단계만 보고 `저장` 해도 2단계의 값은 그대로 남습니다. 2단계에 빠진 값이 있으면 저장할 때 2단계가 저절로 펼쳐집니다.
 
 - **HomeBack / NotHome 탐지 사용**: 끄면 시작할 때 scan 을 켜지 않고 개시/종료 시각도 무시합니다 (`ScanUse`, 기본 사용). 저장하면 바로 현재 상태에 맞게 scan 을 켜거나 끕니다.
 - **항상**: 켜면 프로그램을 시작할 때부터 계속 scan 합니다 (`ScanAlways`). 끄면 **개시 시각** 에 scan 을 켜고 **종료 시각** 에 끄며, 시작했을 때 이미 그 시간대 안이면 바로 켭니다. 종료가 개시보다 이르면 자정을 넘깁니다. 시각은 `[WiFiScan]` 의 `ScanOnTime` / `ScanOffTime` 에 저장되며 매일 반복됩니다.
@@ -381,7 +386,7 @@ WiFiScan 메뉴의 한 항목으로 열리는 하나의 대화상자입니다. �
   - PC 에 설치된 **Microsoft Edge WebView2 런타임**을 씁니다 (Windows 10/11 에 보통 설치되어 있음, 따로 받을 파일 없음). 런타임이 없거나 창을 만들지 못하면 시스템 기본 브라우저로 대신 엽니다.
   - 쿠키 / 로그인 정보 / 캐시는 exe 폴더의 `webview` 폴더에 남습니다. 한 번 로그인한 사이트는 다음에도 로그인된 상태로 열립니다. 지우려면 앱을 끈 뒤 이 폴더를 지우면 됩니다.
   - 연 결과는 `log\gsHomeDowoomi.log` 에 `WebView 창: 열기 성공 (… ms) 주소` / `WebView 창 닫힘` 으로 남습니다.
-- **NotHome 판정 기준**: 대화상자 맨 아래의 목록(1, 2, 3, 5, 10, 15, 30분)에서 선택합니다. 이 시간 동안 사용자 폰이 응답하지 않으면 NotHome 으로 판정합니다. `저장` 시 ini `[WiFiScan]` 의 `NotHome`(초)에 기록되고 실행 중인 감시에 바로 반영됩니다. 시간이 짧은 경우(예: 1분)에는 연속 실패 횟수(`NotHomeFails`)가 그 시간 안에 들어가는 확인 주기 수를 넘지 않도록 자동 조정됩니다. ini 에 목록에 없는 초 값이 있으면 가장 가까운 칸이 표시되며, 이 항목을 바꾸지 않고 저장하면 원래 값이 보존됩니다.
+- **NotHome 판정 기준**: 1단계 아래쪽의 목록(1, 2, 3, 5, 10, 15, 30분)에서 선택합니다. 이 시간 동안 사용자 폰이 응답하지 않으면 NotHome 으로 판정합니다. `저장` 시 ini `[WiFiScan]` 의 `NotHome`(초)에 기록되고 실행 중인 감시에 바로 반영됩니다. 시간이 짧은 경우(예: 1분)에는 연속 실패 횟수(`NotHomeFails`)가 그 시간 안에 들어가는 확인 주기 수를 넘지 않도록 자동 조정됩니다. ini 에 목록에 없는 초 값이 있으면 가장 가까운 칸이 표시되며, 이 항목을 바꾸지 않고 저장하면 원래 값이 보존됩니다.
 - ini 키: `[WiFiScan]` 의 `ScanUse`, `ScanAlways`, `ScanOnTime`, `ScanOffTime`, `HomeBackProgOn/File/Memo`, `NotHomeProgOn/File/Memo`, `HomeBackUrlOn`, `HomeBackUrl`, `NotHomeUrlOn`, `NotHomeUrl`.
 
 ### 상태줄과 명령 전달 팝업
@@ -1139,17 +1144,21 @@ Telegram 모듈은 exe 폴더의 `log\Telegram.Log` 에 직접 기록합니다 (
 - **주소록**: `서버 IP address` 는 콤보 상자입니다. 원격 접속(서버)의 허용 IP, CoupleLook설정 (인터넷 주소 방식) 과 **같은 주소와 메모**를 쓰며, `주소   메모` 로 보여 줍니다(최대 30개). 한 창에서 저장한 주소와 메모는 다른 창의 목록에도 나옵니다. **연결에 성공한** 서버는 port / 비밀번호도 최근 10개까지 기억해, 목록에서 고르면 함께 채워집니다(비밀번호는 다른 창과 함께 쓰지 않음). `[목록에서 삭제]` 는 입력 칸의 주소를 주소록과 접속 기록에서 지웁니다. CoupleLook 이나 서버의 허용 IP 에서 쓰는 주소는 그 창에서 먼저 지워야 합니다
 - **연결**을 누르면 대화상자 안에 진행 막대와 남은 시간이 표시됩니다 (서버 접속 10초 → 서버 사용자의 승인 대기 60초). 이 동안 입력/연결/저장은 막히고 **닫기**가 **취소**로 바뀌며, 누르면 연결을 취소합니다 (창은 그대로). 서버가 없거나 응답이 없거나 비밀번호가 틀리거나 서버 사용자가 No 를 누르면 사유를 오류 창으로 알려 주고 대화상자는 그대로 열려 있어 다시 시도할 수 있습니다. 연결에 성공하면 원격 제어 창이 열리고 대화상자는 그대로 남아, 바로 다른 서버에 연결할 수도 있습니다.
 - 연결되면 서버 모니터마다 창 하나가 열립니다 (`원격 제어 [서버IP:port] - 모니터 N (WxH)`). 창 크기를 바꾸면 화면이 늘어나거나 줄어들고, 마우스 좌표는 창 크기에 비례해 전달됩니다. **연결마다 독립적으로 동작하며, 같은 연결의 창 하나를 닫거나 서버가 연결을 끊으면 그 연결의 원격 제어 창만 모두 닫힙니다.** **동시에 여러 서버에 연결할 수 있습니다**: 연결된 뒤 `원격 접속(클라이언트)` 를 다시 열어 다른 서버(또는 폰)에 연결하면 원격 제어 창이 하나 더 열리고, 창 제목의 `[IP:port]` 로 구분합니다 (연결을 시도하는 중에는 다음 연결을 시작할 수 없습니다). 서버 화면의 크기나 비율이 바뀌면(서버가 폰이고 가로 / 세로로 돌린 경우) 창 크기가 새 비율로 바뀝니다.
-- **파일 전송**: 각 원격 제어 창의 타이틀 바 바로 밑에 `파일 전송` 버튼이 있습니다. 누르면 파일 선택 대화상자가 열리고, 여러 파일을 골라 [열기] 를 누르면 서버 PC 로 차례대로 전송합니다. 전송은 별도 스레드에서 하므로 원격 제어 창은 멈추지 않으며, 전송 중에는 버튼 글자가 `취소 (2/5, 35%, 8.2 MB/s)` 로 바뀌고, **이 버튼을 누르면 전송을 취소**합니다 (진행 중인 파일은 서버가 지움). 파일/폴더를 원격 제어 창에 **끌어다 놓아도** 전송됩니다 (폴더는 안의 파일을 하위 폴더까지 모아 보내며 서버에서는 한 폴더에 저장, 최대 2000개). 서버가 파일 저장을 확인하면 파일마다 성공으로 치고, 모두 끝나면 성공 개수와 실패한 파일(사유 포함)을 알림창으로 보여 줍니다. 파일 1개당 크기 제한은 없고(64KB 조각으로 전송), 전송 중에 창을 닫으면 전송을 멈춥니다.
-- **다운로드** (v1.0.0.117 부터): 버튼 줄의 **맨 앞** 버튼입니다. 누르면 **서버 화면에** 파일 선택 창이 뜨고, 원격 화면에서 파일을 골라(여러 개 가능) [열기] 를 누르면 이 PC 로 받습니다. 받은 파일은 이 PC 의 `up_down\날짜` 폴더에 저장되고 주고받기 창에 나옵니다. 고르지 않은 채 연결이 끊기면 서버의 선택 창도 닫힙니다. 서버 PC 도 이 기능이 있는 버전이어야 하며, 옛 버전이면 6초 뒤 알려 줍니다.
-- **FTP 접속** (v1.0.0.135 부터, v1.0.0.135 에서는 이름이 `FTP 서버`): `종료` 바로 왼쪽 버튼입니다. 누르면 서버 PC 의 FTP 서버가 켜지고, 이 PC 의 파일 탐색기에 서버의 폴더가 바로 열립니다. 서버의 IP 주소를 몰라도 됩니다. 이 방식을 **ID FTP** 라고 부르며, 처음부터 따라 하는 방법과 원리는 [ID FTP](#id-ftp) 에 있습니다.
+- **위쪽 버튼 한 줄** (v1.0.1.4 부터): 타이틀 바 바로 밑에 특수키, `ESC/Tab ...`, `F...`, `....`, `전체 화면`, `종료` 가 한 줄로 있습니다. 창이 좁으면 모두 같은 비율로 줄어듭니다.
+  - **`ESC/Tab ...`**: 누르면 `Esc` / `Tab` / `Del` / `Ins` / `Home` / `End` 목록이 나옵니다. 메인 메뉴와 같은 모양입니다.
+  - **`F...`**: 누르면 `F1` ~ `F12` 목록이 나옵니다.
+  - **`....`**: 누르면 `다운로드` / `업로드` / `서버의 로그 파일 가져오기` / `서버 reboot` / `브라우저 닫기` / `재시작(동반앱 무시)` / `FTP 접속` 목록이 나옵니다. 메인 메뉴와 같은 모양(제목 줄, 색 아이콘, 입체감)입니다.
+- **업로드**: `....` > `업로드` 를 누르면 파일 선택 대화상자가 열리고, 여러 파일을 골라 [열기] 를 누르면 서버 PC 로 차례대로 전송합니다. 전송은 별도 스레드에서 하므로 원격 제어 창은 멈추지 않으며, 전송 중에는 창 제목에 `업로드 중 (2/5, 35%, 8.2 MB/s)` 가 나오고, `....` 목록의 **`업로드 취소` 를 누르면 전송을 취소**합니다 (진행 중인 파일은 서버가 지움). 파일/폴더를 원격 제어 창에 **끌어다 놓아도** 전송됩니다 (폴더는 안의 파일을 하위 폴더까지 모아 보내며 서버에서는 한 폴더에 저장, 최대 2000개). 서버가 파일 저장을 확인하면 파일마다 성공으로 치고, 모두 끝나면 성공 개수와 실패한 파일(사유 포함)을 알림창으로 보여 줍니다. 파일 1개당 크기 제한은 없고(64KB 조각으로 전송), 전송 중에 창을 닫으면 전송을 멈춥니다.
+- **다운로드** (v1.0.0.117 부터): `....` 목록에 있습니다. 누르면 **서버 화면에** 파일 선택 창이 뜨고, 원격 화면에서 파일을 골라(여러 개 가능) [열기] 를 누르면 이 PC 로 받습니다. 받은 파일은 이 PC 의 `up_down\날짜` 폴더에 저장되고 주고받기 창에 나옵니다. 고르지 않은 채 연결이 끊기면 서버의 선택 창도 닫힙니다. 서버 PC 도 이 기능이 있는 버전이어야 하며, 옛 버전이면 6초 뒤 알려 줍니다.
+- **FTP 접속** (v1.0.0.135 부터, v1.0.0.135 에서는 이름이 `FTP 서버`): `....` 목록에 있습니다. 누르면 서버 PC 의 FTP 서버가 켜지고, 이 PC 의 파일 탐색기에 서버의 폴더가 바로 열립니다. 서버의 IP 주소를 몰라도 됩니다. 이 방식을 **ID FTP** 라고 부르며, 처음부터 따라 하는 방법과 원리는 [ID FTP](#id-ftp) 에 있습니다.
   - **원격 접속 연결에 FTP 를 함께 실어** 엽니다 (`ftp://127.0.0.1:2121/`, v1.0.0.136 부터, 두 PC 모두). 서버가 멀리 있고 Tailscale 이 없어도 되고, 공유기 설정도 필요 없습니다. 원격 제어 창을 닫으면 FTP 도 끊깁니다. 화면과 마우스를 먼저 보내지만, 큰 파일을 옮기는 동안에는 원격 화면이 느려질 수 있습니다.
   - 서버의 **모든 드라이브**(C:, D: 등)가 `C`, `D` 폴더로 보입니다. 서버의 F5 > `FTP 서버` 창 설정과는 관계없습니다 (v1.0.1.3 부터, 서버 기준). 그 창에서 켜거나 끄거나 폴더를 바꿔도 `FTP 접속` 은 달라지지 않습니다.
   - 이 FTP 는 **이 원격 접속으로만** 들어올 수 있습니다. 서버와 같은 공유기나 Tailscale 의 다른 사람에게는 보이지 않으므로 따로 끄지 않아도 됩니다.
 - **종료** (v1.0.0.117 부터): 버튼 줄의 **맨 끝** 버튼입니다. 창의 X 와 같이 연결을 끊을지 물은 뒤 원격 제어 창을 닫습니다. 서버 PC 나 서버의 홈 도우미를 끄는 것이 아닙니다.
-- **서버의 로그 파일 가져오기 / 서버 reboot**: 각 원격 제어 창의 `파일 전송` 버튼 오른쪽에 있는 두 버튼입니다. `서버의 로그 파일 가져오기` 는 서버 exe 폴더의 `log\*.*` 를 모두 클라이언트로 보내 달라고 요청하며, 받은 파일은 서버 → 클라이언트 파일 수신과 같이 클라이언트의 `up_down\날짜(YYYY-MM-DD)\` 에 저장되고 **텔레그램/클라이언트 송수신 뷰어** 에 나타납니다 (서버 연결 로그 창에도 전송 경과가 남음). `서버 reboot` 는 Yes/No 확인 후 서버 PC 에서 `shutdown /f /r /t 0` 을 즉시 실행하므로 연결이 끊어지고 원격 제어 창이 모두 닫힙니다.
-- **브라우저 닫기**: 버튼 줄에서 `전체 화면` 오른쪽의 `브라우저 닫기` 를 누르면 **확인 없이** 서버 PC 의 브라우저(크롬, 엣지, 파이어폭스, 웨일, 오페라, 브레이브, 비발디, 인터넷 익스플로러)를 모두 **강제로** 끕니다. 브라우저가 "탭을 모두 닫을까요?" 를 묻지 않는 대신, 저장하지 않은 입력 내용은 사라질 수 있습니다. 결과는 서버 로그에 **실제로 닫은 개수**로 남습니다 (예: `브라우저 닫음: 크롬 12개, 엣지 5개 (프로세스 수)` - 크롬은 창 하나에도 프로세스가 여러 개라 숫자가 큼 / `브라우저를 닫지 못함: ...` - 관리자 권한으로 실행 중인 브라우저 등 / 하나도 없으면 `실행 중인 브라우저가 없음`). 서버 PC 도 v1.0.0.43 이상이어야 하며 (옛 서버는 무시), 닫은 개수가 정확히 남는 것은 v1.0.0.45 부터입니다.
-- **재시작(동반앱 무시)** (v1.0.0.83 부터): `브라우저 닫기` 오른쪽 버튼입니다. 누르면 한 번 더 묻고(기본은 No), Yes 면 서버의 홈도우미가 **확인창 없이** [프로그램 재시작(동반 앱 무시)](#기본-조작과-메뉴) 처럼 다시 시작합니다 (서버의 동반 실행 앱은 이번 한 번만 건너뜀). 다시 시작하는 동안 원격 연결은 끊기므로 서버가 다시 뜨면 다시 연결하세요. 서버 로그: `원격 서버: 클라이언트가 프로그램 재시작(동반 앱 무시)을 요청`. 서버 PC 도 v1.0.0.83 이상이어야 합니다 (옛 서버는 무시).
-- **특수키 버튼 (둘째 줄)**: 원격 제어 창 위쪽 버튼은 두 줄이고, 둘째 줄은 클라이언트 PC 에서 누르기 어렵거나 이 PC 가 가로채는 키를 서버로 보내는 버튼입니다: `Ctrl` `Alt` `Shift` `Win` / `Esc` `Tab` `Enter` `BkSp` `Del` `Ins` / `Home` `End` `PgUp` `PgDn` / `←` `↑` `→` `↓` / `F1` ~ `F12`. **`Ctrl` `Alt` `Shift` `Win` 은 켜 두는 버튼**입니다: 누르면 눌린 모양으로 남고, 그다음 누르는 특수키 버튼과 함께 보냅니다 (예: `Alt` 켜고 `F4` → Alt+F4, `Ctrl` `Shift` 켜고 `Esc` → Ctrl+Shift+Esc). 켜진 것을 한 번 더 누르면 그 키만 한 번 보냅니다 (예: `Win` 두 번 → 시작 메뉴). **켜 둔 상태에서 키보드로 키를 눌러도 함께** 보냅니다 (예: `Win` 켜고 키보드 `r` → Win+R 실행 창, `Ctrl` 켜고 `c` → Ctrl+C. v1.0.0.48 부터). 키보드의 Shift / Ctrl / Alt / Win 키 자체는 켜 둔 버튼과 상관없이 그대로 보냅니다. 보내고 나면 켜 둔 키는 모두 꺼집니다. Ctrl+Alt+Del 은 Windows 가 막으므로 동작하지 않을 수 있습니다. 누를 때마다 `gsHomeDowoomi.log` 에 남고, 전체 화면에서는 숨겨집니다. 클라이언트만 v1.0.0.44 이상이면 됩니다 (서버는 옛 버전도 됨).
+- **서버의 로그 파일 가져오기 / 서버 reboot**: `....` 목록에 있습니다. `서버의 로그 파일 가져오기` 는 서버 exe 폴더의 `log\*.*` 를 모두 클라이언트로 보내 달라고 요청하며, 받은 파일은 서버 → 클라이언트 파일 수신과 같이 클라이언트의 `up_down\날짜(YYYY-MM-DD)\` 에 저장되고 **텔레그램/클라이언트 송수신 뷰어** 에 나타납니다 (서버 연결 로그 창에도 전송 경과가 남음). `서버 reboot` 는 Yes/No 확인 후 서버 PC 에서 `shutdown /f /r /t 0` 을 즉시 실행하므로 연결이 끊어지고 원격 제어 창이 모두 닫힙니다.
+- **브라우저 닫기**: `....` 목록의 `브라우저 닫기` 를 누르면 **확인 없이** 서버 PC 의 브라우저(크롬, 엣지, 파이어폭스, 웨일, 오페라, 브레이브, 비발디, 인터넷 익스플로러)를 모두 **강제로** 끕니다. 브라우저가 "탭을 모두 닫을까요?" 를 묻지 않는 대신, 저장하지 않은 입력 내용은 사라질 수 있습니다. 결과는 서버 로그에 **실제로 닫은 개수**로 남습니다 (예: `브라우저 닫음: 크롬 12개, 엣지 5개 (프로세스 수)` - 크롬은 창 하나에도 프로세스가 여러 개라 숫자가 큼 / `브라우저를 닫지 못함: ...` - 관리자 권한으로 실행 중인 브라우저 등 / 하나도 없으면 `실행 중인 브라우저가 없음`). 서버 PC 도 v1.0.0.43 이상이어야 하며 (옛 서버는 무시), 닫은 개수가 정확히 남는 것은 v1.0.0.45 부터입니다.
+- **재시작(동반앱 무시)** (v1.0.0.83 부터): `....` 목록에 있습니다. 누르면 한 번 더 묻고(기본은 No), Yes 면 서버의 홈도우미가 **확인창 없이** [프로그램 재시작(동반 앱 무시)](#기본-조작과-메뉴) 처럼 다시 시작합니다 (서버의 동반 실행 앱은 이번 한 번만 건너뜀). 다시 시작하는 동안 원격 연결은 끊기므로 서버가 다시 뜨면 다시 연결하세요. 서버 로그: `원격 서버: 클라이언트가 프로그램 재시작(동반 앱 무시)을 요청`. 서버 PC 도 v1.0.0.83 이상이어야 합니다 (옛 서버는 무시).
+- **특수키 버튼**: 버튼 줄의 앞쪽은 클라이언트 PC 에서 누르기 어렵거나 이 PC 가 가로채는 키를 서버로 보내는 버튼입니다: `Ctrl` `Alt` `Shift` `Win` / `ESC/Tab ...` `Enter` `BkSp` `PgUp` `PgDn` / `←` `↑` `→` `↓`. `Esc` `Tab` `Del` `Ins` `Home` `End` 는 `ESC/Tab ...` 목록에, `F1` ~ `F12` 는 `F...` 목록에 있습니다. **`Ctrl` `Alt` `Shift` `Win` 은 켜 두는 버튼**입니다: 누르면 눌린 모양으로 남고, 그다음 누르는 특수키 버튼과 함께 보냅니다 (예: `Alt` 켜고 `F...` > `F4` → Alt+F4, `Ctrl` `Shift` 켜고 `ESC/Tab ...` > `Esc` → Ctrl+Shift+Esc). 켜진 것을 한 번 더 누르면 그 키만 한 번 보냅니다 (예: `Win` 두 번 → 시작 메뉴). **켜 둔 상태에서 키보드로 키를 눌러도 함께** 보냅니다 (예: `Win` 켜고 키보드 `r` → Win+R 실행 창, `Ctrl` 켜고 `c` → Ctrl+C. v1.0.0.48 부터). 키보드의 Shift / Ctrl / Alt / Win 키 자체는 켜 둔 버튼과 상관없이 그대로 보냅니다. 보내고 나면 켜 둔 키는 모두 꺼집니다. Ctrl+Alt+Del 은 Windows 가 막으므로 동작하지 않을 수 있습니다. 누를 때마다 `gsHomeDowoomi.log` 에 남고, 전체 화면에서는 숨겨집니다. 클라이언트만 v1.0.0.44 이상이면 됩니다 (서버는 옛 버전도 됨).
 - **파일 수신 (서버 → 클라이언트)**: 서버 송수신 뷰어의 `파일 다운로드 ( 서버 → 클라이언트 )` 버튼으로 보낸 파일은 클라이언트 PC 의 exe 폴더 `up_down\날짜(YYYY-MM-DD)\` 폴더에 저장됩니다 (같은 이름이 있으면 `이름_1.확장자`). 파일을 받기 시작할 때마다 화면 중앙에 `서버로부터 파일 수신중입니다` 팝업(1초)이 뜨고, 받기를 마치면 **텔레그램/클라이언트 송수신 뷰어** 가 자동으로 열려(이미 열려 있으면 목록에 추가) 그 파일을 보여 줍니다. 서버에는 저장 결과(성공/실패)를 응답합니다.
 - 화면은 버튼 줄 아래에 표시되며, 버튼 줄 위에서는 서버 마우스가 움직이지 않습니다.
 - **키보드 전달**: 원격 제어 창에 포커스가 있으면(창을 클릭하면 포커스를 가져옴) 누른 키를 그대로 서버 PC 에 넣습니다 (Ctrl/Shift/Alt 조합, 방향키, 기능키, Alt+F4 포함). 클라이언트 PC 의 IME 는 이 창에서 꺼지므로 **한/영 키로 서버 PC 의 IME 가 전환되고 한글 조합도 서버에서** 이루어집니다. 창이 포커스를 잃거나 연결이 끊기면 눌려 있던 키는 서버에서도 뗍니다(키가 눌린 채로 남지 않음). Windows 키, Ctrl+Alt+Del, Alt+Tab 처럼 Windows 가 먼저 가져가는 조합은 전달되지 않습니다. 비밀번호 입력이 새지 않도록 누른 키의 내용은 양쪽 로그에 남기지 않습니다.
@@ -1234,7 +1243,7 @@ FTP 는 따로 준비할 것이 없습니다. F5 연결 > `FTP 서버` 창은 �
 
 ### 3단계: FTP 접속
 
-1. 원격 제어 창 위쪽 버튼 줄에서 `종료` 바로 왼쪽의 **`FTP 접속`** 을 누릅니다.
+1. 원격 제어 창 위쪽 버튼 줄에서 **`....`** 을 누르고 **`FTP 접속`** 을 고릅니다.
 2. 클라이언트 PC 의 파일 탐색기에 `ftp://127.0.0.1:2121/` 이 열리고 서버 PC 의 폴더가 보입니다.
    - `127.0.0.1` 은 원래 "이 PC 자신" 을 뜻하지만, 여기서는 통로의 입구입니다. **보이는 폴더는 서버 PC 의 것입니다.**
    - 2121 을 다른 연결이 쓰고 있으면 다른 번호가 나옵니다.
@@ -1698,7 +1707,7 @@ Only remote access has to be on. Nothing to set up for FTP: since v1.0.1.3 **FTP
 **On the client PC**
 
 1. Connect by remote access.
-2. In the button row of the remote window, press **FTP 접속** (Connect FTP), just left of **종료** (Exit).
+2. In the button row of the remote window, press **....** and choose **FTP 접속** (Connect FTP).
 3. File Explorer opens `ftp://127.0.0.1:2121/`. That address is the entrance on your own PC, but **the folders you see are on the server PC**. The number differs if 2121 is in use.
 4. Copy and paste, or drag, to download and upload. You can also create folders.
 
@@ -1858,6 +1867,8 @@ The app checks whether **your phone** is at home over Bluetooth and Wi-Fi. When 
 - VPN networks such as Tailscale are not scanned.
 
 **Settings** (**F4 > HomeBack / NotHome 탐지 시간 및 프로그램 설정**)
+
+From v1.0.1.4 the window has two steps. It first shows detection, times and the NotHome limit. Press **더 보기** (More) for the programs and web addresses.
 
 - Detect always, or only between two times
 - A program (BAT, CMD or EXE) to run on HomeBack and on NotHome
@@ -2111,18 +2122,20 @@ Received files stay in `CoupleLook\<date_time>` until you delete them.
 
 **Buttons in the remote window**
 
+The buttons are in one row: keys, **ESC/Tab ...** (Esc, Tab, Del, Ins, Home, End), **F...** (F1 to F12), **....** (the commands marked * below), full screen and exit.
+
 | Button | Result |
 |---|---|
-| **다운로드** | Opens a file window on the server's screen, and downloads the files you choose there |
-| **파일 업로드** | Uploads files. You can also drop files or folders on the window. Press again to cancel |
-| **서버의 로그 파일 가져오기** | Downloads the server's log files |
-| **서버 reboot** | Restarts the server PC, after a confirmation. **Unsaved work there is lost** |
+| **다운로드** * | Opens a file window on the server's screen, and downloads the files you choose there |
+| **업로드** * | Uploads files. You can also drop files or folders on the window. The progress is in the window title, and **업로드 취소** in the same list cancels |
+| **서버의 로그 파일 가져오기** * | Downloads the server's log files |
+| **서버 reboot** * | Restarts the server PC, after a confirmation. **Unsaved work there is lost** |
 | **전체 화면** | Full screen. Move the mouse to the top edge to leave |
-| **브라우저 닫기** | Closes all browsers on the server **without asking** |
-| **재시작(동반앱 무시)** | Restarts the app on the server without its companion apps |
-| **FTP 접속** | Opens [ID FTP](#id-ftp-in-english) |
+| **브라우저 닫기** * | Closes all browsers on the server **without asking** |
+| **재시작(동반앱 무시)** * | Restarts the app on the server without its companion apps |
+| **FTP 접속** * | Opens [ID FTP](#id-ftp-in-english) |
 | **종료** | Ends the connection. It does not turn off the server PC |
-| Second row | Sends keys such as Ctrl, Alt, Win, Esc and F1 to F12. Ctrl, Alt, Shift and Win stay pressed until the next key |
+| Keys, **ESC/Tab ...**, **F...** | Send keys such as Ctrl, Alt, Win, Esc and F1 to F12. Ctrl, Alt, Shift and Win stay pressed until the next key |
 
 - Files are saved in `up_down\<date>` on the other PC. There is no size limit, and nothing is overwritten.
 - You can connect to several servers at the same time.
