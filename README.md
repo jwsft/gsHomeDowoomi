@@ -93,7 +93,7 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
    - 이름 바꾸기에 실패하면 원래대로 되돌리고 지금 버전으로 시작합니다. 서명이 맞지 않거나 버전이 높지 않은 파일은 지웁니다.
    - 알림, 텔레그램, 원격 서버가 시작하기 전이라 시작 / 종료 알림이 두 번 나가지 않습니다.
 - 새 버전을 받으면 ini `[Version]` 의 `RenameTime` (마지막으로 새 버전으로 바꾼 시각) 과 파일 이름의 날짜_시각을 견주어, 그보다 오래된 `.old.날짜_시각` 파일을 **모두 지웁니다**. 바로 전 버전 하나는 되돌릴 수 있게 남깁니다 (기록이 없으면 가장 새것 하나만 남김).
-- ini `[Version]` 에 지금 버전(`Current`), 새 버전을 받은 시각(`DownloadTime`), 새 버전으로 바꾼 시각(`RenameTime`)을 적고, **F8) 도움말 > About** 창에 보여 줍니다. 받아 둔 새 버전이 있으면 그 버전도 함께 보입니다.
+- ini `[Version]` 에 지금 버전(`Current`), 새 버전을 받은 시각(`DownloadTime`), 새 버전으로 바꾼 시각(`RenameTime`)을 적고, **F9) 도움말 > About** 창에 보여 줍니다. 받아 둔 새 버전이 있으면 그 버전도 함께 보입니다.
 - 모든 단계(주소, 결과, 크기, 걸린 시간, 버전 비교, 서명, 저장, 이름 바꾸기, 되돌림, 삭제)는 `log\gsHomeDowoomi.log` 에 `[버전업]` 을 붙여 남습니다.
 
 ### 감시 프로그램 (v1.0.0.50 부터)
@@ -125,8 +125,8 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 | 마우스 휠 (아날로그) | 시계 크기 확대/축소 (전체화면 제외) |
 | F1 | 팝업 메뉴 전체 표시 |
 | 전체 메뉴 맨 윗줄 오른쪽의 `KOR` / `ENG` 버튼 | 누를 때마다 메뉴와 창의 글자가 한글과 영어로 바뀝니다 (v1.0.1.1 부터). 처음에는 한글이고, 고른 언어는 저장됩니다. 이미 열려 있던 창은 닫았다가 다시 열면 바뀝니다. 텔레그램 / 이메일 / 카카오톡 / 문자로 보내는 글과 로그는 한글 그대로입니다 |
-| F2 ~ F8 | 최상위 메뉴를 순서대로 바로 열기 (메뉴 이름 앞의 `F2)` ~ `F8)` 표시. 이쁘게 사진 찍기가 F7) 뷰티 캠으로 나뉘어 7개). v1.0.0.126 부터 **메뉴가 떠 있을 때도** 됩니다: 최상위 메뉴에서 누르면 그 하위 메뉴가 옆에 열리고, 다른 하위 메뉴가 열려 있으면 그 메뉴로 바뀝니다 |
-| Ctrl+Alt+F1 ~ F8 | **전역 단축키** (v1.0.0.127 부터): 다른 프로그램을 쓰는 중에도 마우스가 있는 자리에 메뉴를 엽니다. F1 은 전체 메뉴, F2 ~ F8 은 각 메뉴입니다. 처음에는 꺼져 있고 `F2) 앱 동작 설정 > 전역 단축키` 로 켭니다. 다른 프로그램이 이미 쓰는 키는 등록되지 않으며 화면에 알려 줍니다. 설정 창처럼 답을 기다리는 창이 열려 있으면 메뉴 대신 소리만 납니다 |
+| F2 ~ F9 | 최상위 메뉴를 순서대로 바로 열기 (메뉴 이름 앞의 `F2)` ~ `F9)` 표시, 8개. v1.0.1.5 부터 F8 은 정보/뉴스, 도움말은 F9). v1.0.0.126 부터 **메뉴가 떠 있을 때도** 됩니다: 최상위 메뉴에서 누르면 그 하위 메뉴가 옆에 열리고, 다른 하위 메뉴가 열려 있으면 그 메뉴로 바뀝니다 |
+| Ctrl+Alt+F1 ~ F9 | **전역 단축키** (v1.0.0.127 부터): 다른 프로그램을 쓰는 중에도 마우스가 있는 자리에 메뉴를 엽니다. F1 은 전체 메뉴, F2 ~ F9 는 각 메뉴입니다. 처음에는 꺼져 있고 `F2) 앱 동작 설정 > 전역 단축키` 로 켭니다. 다른 프로그램이 이미 쓰는 키는 등록되지 않으며 화면에 알려 줍니다. 설정 창처럼 답을 기다리는 창이 열려 있으면 메뉴 대신 소리만 납니다 |
 | ALT+F4, 창 X 버튼 | '프로그램 종료' 와 같은 확인창 |
 
 고정 메뉴바는 없습니다. 창 높이가 메뉴바 때문에 변하지 않으며, [디지털] / [아날로그] 모양에서는 타이틀바도 없습니다.
@@ -141,11 +141,12 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 | F5 | 연결 | 폰 탐색기, FTP 서버(켜져 있으면 체크), 텔레그램 설정(F2 의 설정 초기화 - 텔레그램 과 같은 창), CoupleLook설정 (인터넷 주소 방식), CoupleLook설정 (ID 비밀번호 방식) (각 방식의 받기가 켜져 있으면 체크), 텔레그램 / CoupleLook 주고받기(받은 것과 보낼 것을 한 창에서), ─, 원격 접속(서버), 원격 접속(클라이언트) |
 | F6 | 시계 | 디지털 시계 / 아날로그 시계(고르면 그 모양으로 바뀜, 지금 모양에 ✓), ─, 디지털 시계 설정(창), 아날로그 시계 설정(창) (아래 참고), ─, 세계 시계 > 도시 선택(중복 선택 불가, 도시 창을 닫으면 그 도시 시계만 종료) (v1.0.0.86 부터. 예전 F3 디지털 시계 / F4 아날로그 시계 / F5 세계 시계를 합침) |
 | F7 | 뷰티 캠 | [이쁘게 사진 찍기](#이쁘게-사진-찍기), 텔레그램 / CoupleLook 주고받기 (F5 에 있는 것과 같은 창) |
-| F8 | 도움말 | 프로그램 정보(프로그램 이름과 버전 · 빌드 · 다운로드 · 교체 시각, "홈 도우미" 홈페이지, 캠 마스타 설치 주소, 개발자 정우소프트웨어 홈페이지 - 주소를 누르면 기본 브라우저로 열림), 사용 설명서 (ReadMe.MD)(기본 브라우저로 열기), 최신 버전 다운로드(아래 참고), 로그 보기(로그 보기 창에서 열기, 찾기와 오류만 보기), ─, `단축키: F1 전체 메뉴, F2 ~ F8 각 메뉴` 안내 줄(누를 수 없음). 개발자 인증서가 있는 개발자 PC 에서만 최신 버전 다운로드 아래에 구분선과 `음력 API 키값 등록 (개발자 전용)` 이 보임 |
+| F8 | 정보/뉴스 | [뉴스 설정](#뉴스-설정) (켜져 있으면 체크), [금융감독원 전자공시](#금융감독원-전자공시) (실시간 검색이 켜져 있으면 체크) |
+| F9 | 도움말 | 프로그램 정보(프로그램 이름과 버전 · 빌드 · 다운로드 · 교체 시각, "홈 도우미" 홈페이지, 캠 마스타 설치 주소, 개발자 정우소프트웨어 홈페이지 - 주소를 누르면 기본 브라우저로 열림), 사용 설명서 (ReadMe.MD)(기본 브라우저로 열기), 최신 버전 다운로드(아래 참고), 로그 보기(로그 보기 창에서 열기, 찾기와 오류만 보기), ─, `단축키: F1 전체 메뉴, F2 ~ F9 각 메뉴` 안내 줄(누를 수 없음). 개발자 인증서가 있는 개발자 PC 에서만 최신 버전 다운로드 아래에 구분선과 `음력 API 키값 등록 (개발자 전용)` 이 보임 |
 
 **메뉴 모양** (v1.0.0.76 부터)
 - 모든 메뉴 맨 위에 **제목 줄**이 있습니다 (진한 색 띠와 굵은 글자, 누를 수 없음). 최상위 메뉴와 트레이 메뉴는 '홈도우미' 이고, 하위 메뉴는 그 메뉴를 연 **상위 메뉴의 이름**(예: `F3) 작동 시간 및 알람 설정`, `침입 탐지 개시`)입니다 (이름은 v1.0.0.126 부터).
-- 메뉴마다 **묶음 색**이 있습니다: F2 파랑, F3 주황, F4 빨강, F5 초록, F6 보라, F7 분홍, F8 남보라. 하위 메뉴도 같은 색입니다. 최상위(F1) 메뉴와 트레이 메뉴의 제목 줄은 남색입니다.
+- 메뉴마다 **묶음 색**이 있습니다: F2 파랑, F3 주황, F4 빨강, F5 초록, F6 보라, F7 분홍, F8 청록, F9 남보라. 하위 메뉴도 같은 색입니다. 최상위(F1) 메뉴와 트레이 메뉴의 제목 줄은 남색입니다.
 - 항목마다 Windows 11 아이콘이 묶음 색으로 붙습니다. **켜진 항목은 아이콘과 메뉴 이름 사이에 ✓**, 하나를 고르는 목록(형식, 투명도, 도시, 테마 등)은 고른 항목에 **●** 가 나옵니다 (v1.0.0.81 부터. v1.0.0.76 ~ 80 은 체크 대신 아이콘을 색 칸 안에 넣어 표시했음).
 - 마우스를 올리거나 키보드로 고른 줄은 **입체감 있는 색 칸**(그라데이션, 그림자, 흰 글자)으로 보입니다.
 - 바로가기 글자(`(&S)` 등)는 전과 같이 동작합니다. 메뉴를 연 뒤 아래 화살표를 처음 누르면 제목 줄에 머물러 아무 줄도 강조되지 않으니, 한 번 더 누르세요.
@@ -198,7 +199,7 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 **설정 초기화 - 문자 (전화번호)**
 - **알림 전화번호**: 솔라피 API 키·시크릿·발신번호·전화번호를 넣고 `테스트` → 문자로 받은 인증번호 6자리를 넣고 `확인` 하면 등록됩니다 (아래 [알림 전화번호](#알림-전화번호))
 
-**F8) 도움말 > 최신 버전 다운로드** : "최신 버젼 설치하겠습니까? (Yes/No)" 를 묻고, Yes 면 "최신 버전을 확인하고 있습니다" 안내(10초)를 띄우고 **뒤에서 바로** GitHub 최신 릴리스를 확인합니다 (화면은 멈추지 않음). v1.0.0.52 부터.
+**F9) 도움말 > 최신 버전 다운로드** : "최신 버젼 설치하겠습니까? (Yes/No)" 를 묻고, Yes 면 "최신 버전을 확인하고 있습니다" 안내(10초)를 띄우고 **뒤에서 바로** GitHub 최신 릴리스를 확인합니다 (화면은 멈추지 않음). v1.0.0.52 부터.
 - 지금 실행 중인 버전이 최신이면 "지금 설치된 앱이 가장 최신 버젼입니다" 를 보여 주고, `OK` 를 누르거나 15초가 지나면 닫힙니다
 - 더 새 버전이 있으면 **그 자리에서 내려받아** 전자 서명을 확인하고 `gsHomeDowoomi.exe.new.날짜_시각` 으로 저장한 뒤 "새 버전 vX 을 내려받았습니다. 지금 재시작해서 바꿀까요? (Yes/No)" 를 묻습니다 (30초)
   - `Yes`: 프로그램을 끄고 다시 시작하면서 새 버전으로 바꿉니다 (지금 exe 는 `gsHomeDowoomi.exe.old.날짜_시각` 으로 남음)
@@ -1127,7 +1128,7 @@ Telegram 모듈은 exe 폴더의 `log\Telegram.Log` 에 직접 기록합니다 (
 - IP 로 접속한 클라이언트의 비밀번호가 맞으면 서버 PC 에 `원격 연결 요청: IP` Yes/No 창이 맨 위에 뜹니다 (IP 주소 방식의 `연결 요청 확인` 설정에 따름. 서버 ID 로 온 연결은 묻지 않음). Yes 이면 연결을 수락하고 화면 전송을 시작합니다. `처음 한 번만`(기본)이면 같은 클라이언트 IP 는 서버를 다시 시작할 때까지 다시 묻지 않습니다.
 - 비밀번호가 틀리면 1초 뒤에 거부합니다 (대입 공격 지연). 접속만 하고 인증 메시지를 보내지 않는 상대는 5초 뒤에 끊습니다. 한 번에 클라이언트 한 명만 연결됩니다. 누가 연결되어 있는 동안(허용 여부를 묻는 중 포함) 다른 사람이 IP 나 서버 ID 로 연결하면, 비밀번호가 맞을 때 기다리게 하지 않고 바로 **"서버 PC 에 다른 사람이 연결되어 있습니다 (연결 중: 상대)"** 라고 알리고 끊습니다 (두 PC 모두 v1.0.0.37 이상. 비밀번호가 틀리면 평소처럼 거부).
 - 비밀번호는 `gsHomeDowoomi.ini` 에 암호화해서 저장됩니다 (로그에는 남기지 않음). 비밀번호 앞뒤 공백과 양끝 따옴표는 ini 에서 사라지므로 사용할 수 없고, 최대 60자입니다.
-- **연결 로그 창**: `[시작]`(재시작) 을 누르거나, 클라이언트 연결이 수락되는 순간(프로그램 시작 때 서버를 자동으로 시작한 경우 포함) **F8) 도움말 > 로그 보기** 와 같은 [로그 보기 창](#로그)이 자동으로 열립니다(이미 열려 있으면 맨 앞으로. 쓰던 창의 포커스는 뺏지 않음). `log\gsHomeDowoomi.log` 에서 `원격 서버` 가 들어 있는 줄만 골라 서버-클라이언트 연결 상황(시작/중지, 접속 시도, 허용 IP 거부, 비밀번호 오류, 허용/거부, 연결/종료, 파일 수신)을 보여 주며, `찾은 줄만 보기` 를 풀면 모든 줄이 보입니다. 메뉴로 연 로그 보기 창과는 따로 뜨고, 클라이언트 연결이 끝나면 저절로 닫힙니다. 클라이언트가 연결되어 있을 때 이 창을 닫으면 **"이 창을 닫으면 클라이언트와의 연결이 끊어집니다. 닫으시겠습니까?(Yes/No)"** 확인창이 먼저 뜹니다. `Yes` 이면 클라이언트 연결을 끊고(서버는 다음 접속을 계속 기다림) 창을 닫고, `No` 이면 창을 그대로 둡니다. 연결된 클라이언트가 없으면 확인 없이 바로 닫힙니다.
+- **연결 로그 창**: `[시작]`(재시작) 을 누르거나, 클라이언트 연결이 수락되는 순간(프로그램 시작 때 서버를 자동으로 시작한 경우 포함) **F9) 도움말 > 로그 보기** 와 같은 [로그 보기 창](#로그)이 자동으로 열립니다(이미 열려 있으면 맨 앞으로. 쓰던 창의 포커스는 뺏지 않음). `log\gsHomeDowoomi.log` 에서 `원격 서버` 가 들어 있는 줄만 골라 서버-클라이언트 연결 상황(시작/중지, 접속 시도, 허용 IP 거부, 비밀번호 오류, 허용/거부, 연결/종료, 파일 수신)을 보여 주며, `찾은 줄만 보기` 를 풀면 모든 줄이 보입니다. 메뉴로 연 로그 보기 창과는 따로 뜨고, 클라이언트 연결이 끝나면 저절로 닫힙니다. 클라이언트가 연결되어 있을 때 이 창을 닫으면 **"이 창을 닫으면 클라이언트와의 연결이 끊어집니다. 닫으시겠습니까?(Yes/No)"** 확인창이 먼저 뜹니다. `Yes` 이면 클라이언트 연결을 끊고(서버는 다음 접속을 계속 기다림) 창을 닫고, `No` 이면 창을 그대로 둡니다. 연결된 클라이언트가 없으면 확인 없이 바로 닫힙니다.
 - **파일 다운로드 (서버 → 클라이언트)**: **텔레그램/클라이언트 송수신 뷰어**(메뉴 F5) 둘째 줄 맨 끝의 `파일 다운로드 ( 서버 → 클라이언트 )` 버튼입니다 (연결 로그 창에는 버튼이 없음, 목록이 비어 있어도 항상 활성). 누르면 파일 선택 대화상자(여러 개 선택 가능)가 열리고, 고른 뒤 전송 직전에 **"선택한 파일들을 클라이언트로 보내겠습니까?(Yes/No)"** 확인창이 뜨고, `Yes` 이면 연결된 클라이언트로 차례대로 전송합니다 (별도 스레드로 전송하므로 화면 전송은 멈추지 않음, 진행/결과는 이 로그 창에 표시). 연결된 클라이언트가 없으면 안내창만 뜹니다 (진행/결과는 연결 로그 창에 표시). 클라이언트 쪽에서는 파일을 받는 즉시 **텔레그램/클라이언트 송수신 뷰어** 가 자동으로 열려 받은 파일을 보여 줍니다.
 - **파일 수신**: 클라이언트가 보낸 파일은 exe 폴더의 `up_down\날짜(YYYY-MM-DD)\` 폴더에 저장됩니다 (같은 이름이 있으면 `이름_1.확장자` 로 저장하고 덮어쓰지 않음, 경로/금지 문자/예약어는 정리). 파일을 받기 시작할 때마다 화면 중앙에 `클라이언트로부터 파일 수신중입니다` 팝업(1초)이 뜹니다. 받기를 마치면 텔레그램으로 받은 파일과 같은 **텔레그램/클라이언트 송수신 뷰어** 창의 목록에 들어가고(이미지는 화면에, 그 밖의 파일은 이름/날짜/시각/크기 화면), 이전/다음/삭제/실행/텔레그램으로 보내기 등을 똑같이 쓸 수 있습니다. 연결이 끊겨 끝나지 않은 파일은 지웁니다.
 - port 가 이미 사용 중이면 시작할 때 경고창에 사유가 표시됩니다. Windows 방화벽이 막으면 해당 port 의 들어오는 연결을 허용해야 합니다.
@@ -1483,7 +1484,7 @@ PC 가 새기는 워터마크는 세 가지입니다 (v1.0.0.73 부터의 자리
 
 ### 참고
 
-- 로그: `log\RemoteSender.log` (중계 서버 연결, 시청자 연결/인증/종료, 카메라 상태. 2MB 를 넘으면 `.old` 로 넘김). F8 로그 보기 창의 위쪽 목록에서 고릅니다.
+- 로그: `log\RemoteSender.log` (중계 서버 연결, 시청자 연결/인증/종료, 카메라 상태. 2MB 를 넘으면 `.old` 로 넘김). F9 로그 보기 창의 위쪽 목록에서 고릅니다.
 - 알려진 제한: 인터넷 송신에 쓰는 라이브러리(libdatachannel 0.24)는 Windows 에서 중계 서버(wss)의 인증서를 검증하지 않습니다 (통신은 암호화됨). 신뢰할 수 없는 네트워크(공용 와이파이 등)에서는 인터넷 송신을 켜지 않는 것이 안전합니다.
 
 ## 설정 파일 (`gsHomeDowoomi.ini`)
@@ -1536,18 +1537,93 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 
 집 안팎 감시 키(`HomeMac`, `HomeIp`, `HomeBluetooth`, `WiFiScanWatchInterval`, `NotHome`)는 `[WiFiScan]` 섹션에만 둡니다.
 
+## 뉴스 설정
+
+메뉴 **F8) 정보/뉴스 > 뉴스 설정** (v1.0.1.5 부터). 등록한 RSS 주소들을 정한 시간마다 받아서 새 기사를 고른 곳(화면의 뉴스 창, 텔레그램, 카카오톡, 이메일, 문자)으로 보냅니다. 켜져 있으면 메뉴에 ✓ 가 붙습니다.
+
+**설정 창**
+
+- **사용**: 뉴스 받기를 켜고 끕니다. 처음에는 꺼져 있습니다
+- **프로그램 시작할 때 자동 실행**: 켜 두면 프로그램을 시작할 때 뉴스 받기가 이어집니다 (`사용` 이 켜진 채로 저장했을 때). 끄면 프로그램을 시작할 때마다 꺼진 채로 시작하고, 이 창에서 `사용` 을 켜고 저장해야 받습니다
+- **검색 시간 주기**: 몇 분마다 받을지 숫자로 입력합니다 (2 ~ 1440분, 처음에는 5분)
+- **검색어**: 이 말이 들어 있는 기사만 보냅니다. 왼쪽 목록에서 찾을 곳을 `제목` 또는 `제목+본문` 으로 고릅니다. 본문은 RSS 에 들어 있는 글(보통 요약이나 앞부분)이고 기사 전체는 아닙니다. **비워 두면 전부** 보냅니다. 대소문자는 가리지 않습니다
+  - 저장한 검색어는 기록에 남습니다. 칸 오른쪽의 ▼ 를 누르면 지난 검색어가 최근 것부터 20개까지 나오고, 고른 뒤 `저장` 을 누르면 그것으로 찾습니다
+  - 쉼표로 여러 개: `삼성, 날씨` = 둘 중 하나라도 있으면
+  - 빈칸으로 이어 쓰기: `삼성 반도체` = 둘 다 있으면
+- **보낼 곳**: 화면(뉴스 창)과, 등록해 둔 텔레그램 / 카카오톡 / 이메일(주소마다) / 문자 중에서 고릅니다. 처음에는 화면과 텔레그램입니다. 등록하지 않은 것은 나오지 않습니다
+- **전체 선택**: 주소가 있는 줄의 `사용` 을 한꺼번에 켜고 끕니다
+- **RSS 주소**: 최대 20개. 줄마다 `사용`(체크), 메모(뉴스 이름), 주소가 있습니다. 메모는 보내는 글과 뉴스 창에 뉴스 이름으로 나옵니다. 11 ~ 20번은 `더 보기 ▼` 를 누르면 나옵니다
+- `저장` 을 눌러야 적용됩니다. 저장해도 창은 닫히지 않습니다. 주소 앞에 `https://` 가 없으면 붙여 줍니다
+
+**처음에 들어 있는 주소** (연합뉴스와 구글 뉴스만 켜져 있음. 나머지는 체크하면 됩니다)
+
+| 번호 | 뉴스 | 번호 | 뉴스 |
+|---|---|---|---|
+| 1 | 연합뉴스 | 6 | 한국경제 |
+| 2 | 구글 뉴스 (한국 주요 뉴스) | 7 | 동아일보 |
+| 3 | SBS 뉴스 | 8 | 경향신문 |
+| 4 | 연합뉴스TV | 9 | 전자신문 |
+| 5 | 매일경제 | 10 | BBC 코리아 |
+
+메뉴를 **ENG** 로 바꾸면 영어 뉴스 목록으로 바뀝니다: BBC News, Google News(이 둘만 켜져 있음), New York Times, The Guardian, NPR, Al Jazeera, Sky News, CBS News, CNBC, Yonhap(영어판). 주소 목록은 **KOR / ENG 마다 따로** 저장되어, 메뉴를 되돌리면 고쳐 둔 한국 뉴스 목록이 그대로 나옵니다. 검색어와 나머지 설정은 함께 씁니다
+
+**보내는 방식**
+
+- **`지금 검색`** (오른쪽 위): 창에 있는 값 그대로 **바로 한 번** 찾아서 `보낼 곳` 으로 보내고, 결과를 창 아래 줄에 보여 줍니다. `사용` 이 꺼져 있어도 되고, 저장하지 않아도 됩니다. 검색어가 있으면 최근 하루치 기사에서 찾고, 없으면 가장 최근 기사부터 거슬러 한 주기(5분이면 5분)치를 보냅니다. 누를 때마다 보내므로 같은 기사가 다시 올 수 있습니다
+- `저장` 은 저장만 합니다. 검색은 다음 주기부터 합니다. 새로 켠 뉴스는 그때 최근 한 주기치를 보냅니다
+- 그다음부터는 새 기사만 보냅니다. 새 기사가 없으면 보내지 않습니다
+- **텔레그램**: 모든 뉴스의 새 기사를 **한 통으로 묶어** 뉴스별로 시각과 제목을 보냅니다. 제목을 누르면 기사가 열립니다. 한 통에 다 들어가지 않으면 최신 기사부터 적고 나머지는 `외 N건` 으로 적습니다
+- **이메일**: 한 통에 제목과 기사 주소를 모두 적습니다
+- **카카오톡**: 한 통이 200자까지라 들어가는 만큼의 제목과 `외 N건` 만 보냅니다 (기사 주소는 없음)
+- **문자**: 한 통에 건수와 가장 최근 제목 하나만 보냅니다. **건당 요금이 나갑니다.** 뉴스는 1시간 5통, 하루 15통까지만 보냅니다
+- 카카오톡과 이메일은 각각 1시간 40통, 하루 300통까지입니다. 한도를 넘은 기사는 모아 두었다가 나중에 한 통으로 보냅니다
+- **뉴스 창**: 새 기사가 오면 화면 오른쪽 아래에 뜹니다. 시각, 뉴스 이름, 제목이 표로 최신 기사부터 나옵니다. 기사를 누르면 `기사 요약` 창이 따로 뜹니다
+  - **기사 요약 창**: 제목과 RSS 에 들어 있는 요약을 보여 줍니다. 요약의 앞과 뒤에 있는 링크를 누르면 기사 전문이 **이 프로그램의 웹 창**에서 열립니다 (창 하나를 계속 쓰므로 다른 기사를 열면 그 창의 내용이 바뀝니다. PC 에 WebView2 가 없으면 기본 브라우저로 엽니다). 요약의 길이는 언론사마다 다르고, 요약이 없는 곳도 있습니다
+  - **키보드**: ↑ ↓ 로 기사를 옮기고 Enter 로 요약을 엽니다. 요약 창이 열려 있으면 옮길 때마다 요약도 바뀝니다. Esc 는 요약 창, 뉴스 창 순서로 닫습니다
+  - 쓰고 있던 창의 키보드 입력은 빼앗지 않습니다. 이미 떠 있으면 목록에만 더하고 앞으로 나오지 않습니다
+  - `닫기` 나 Esc 로 닫으면 다음 새 기사가 올 때 다시 뜹니다. 옮긴 자리와 크기를 기억합니다
+  - 전체 화면으로 영상이나 게임, 발표를 하고 있으면 가리지 않고 작업 표시줄에만 나옵니다
+  - 앱을 켜 둔 동안 받은 기사를 300건까지 보여 줍니다. `clear` 를 누르면 목록을 비웁니다 (창은 그대로 있고, 새 기사가 오면 다시 채워집니다)
+- 앱이 꺼져 있던 동안의 기사는 RSS 에 남아 있는 것만 다시 켰을 때 한 통으로 보냅니다
+- 인터넷이 끊겨 보내지 못한 기사는 다음 번에 함께 보냅니다. 텔레그램 등록이 잘못된 경우처럼 다시 해도 안 되는 오류면 그 채널만 멈추고 로그에 적습니다
+- 받지 못하는 주소가 있어도 다른 뉴스는 계속 옵니다. 받지 못한 까닭은 `log\gsHomeDowoomi.log` 에 `뉴스:` 로 남습니다
+- 앱을 여러 PC 에서 쓰면 한 PC 에서만 켜세요. 둘 다 켜면 텔레그램에 같은 기사가 두 번 옵니다
+- 기사의 저작권은 각 언론사에 있습니다. 혼자 보는 용도로만 쓰고 다른 곳에 옮겨 싣지 마세요
+- ini: `[News]` 의 `Use`, `Minutes`, `Word`(검색어), `WordIn`(0 = 제목, 1 = 제목+본문), `History01` ~ `History20`(지난 검색어), `Auto`(프로그램 시작할 때 자동 실행), `To`(보낼 곳), `Feed01On` / `Feed01Memo` / `Feed01Url` ~ `Feed20…`, `Feed01Last`(마지막으로 보낸 기사의 시각), `FeedEn01…`(메뉴가 ENG 일 때의 목록), `Window2`(뉴스 창의 자리와 크기), `SummaryWindow`(기사 요약 창)
+
+## 금융감독원 전자공시
+
+메뉴 **F8) 정보/뉴스 > 금융감독원 전자공시** (v1.0.1.5 부터). 누르면 `금융감독원 전자공시` 창이 열립니다 (메뉴의 체크는 실시간 검색이 켜져 있다는 뜻). 금융감독원 전자공시 시스템(DART)의 공시를 찾아 보여 주고, **10초마다** 새 공시를 확인합니다.
+
+- 창을 처음 열 때와 자동 실행으로 시작할 때 **최근 공시 300건**을 먼저 보여 줍니다 (검색어가 있으면 검색기간 안에서 맞는 것)
+- **검색어**: 목록에 보이는 모든 칸(시각, 시장, 회사, 정정, 보고서, 세부 내용, 제출인, 접수일자, 비고)에서 찾습니다. 단어의 일부만 넣어도 되고, 대소문자, 가운뎃점, 괄호, `(주)` 는 달라도 찾습니다. 쉼표는 "하나라도", 빈칸은 "모두 들어 있는 것", 비우면 전부입니다. 예: `삼성, 유상증자`, `코스피 공정위`. 공시 본문 속 글은 찾지 않습니다. Enter 로도 검색합니다
+- **검색기간**: `1일` ~ `30일` 가운데 고르거나, 날짜 칸을 고쳐 **언제부터 언제까지** 정합니다 (1년까지). 기간이 길면 시간이 걸리며 (DART 가 접속을 막지 않도록 처음 30쪽 뒤로는 1초에 2쪽씩 받음), 그동안 `검색` 버튼이 `중지` 로 바뀝니다
+- 검색어 없이 이틀 이상을 찾으면 300건을 먼저 보여 줍니다. **`다음 300건`** 을 누르면 더 오래된 공시를 300건씩 아래에 더합니다. 목록에는 10,000건까지 담습니다
+- 창 맨 아래의 검은 줄에 진행 상황과 결과가 나옵니다 (2초마다 1.6초 보이고 0.4초 사라짐)
+- **`최근1일 검색`**: 검색기간을 1일로 바꾸고 바로 검색합니다
+- **`VPN 켜기` / `VPN 끄기`**: DART 로 가는 접속만 Tailscale 에 연결된 **다른 PC 를 거치게** 합니다. 이 PC 의 나머지 인터넷은 그대로입니다. 먼저 경유할 PC 에서 `tailscale set --advertise-routes=61.73.60.200/32` 를 한 번 실행하고, Tailscale 관리 화면의 그 PC 에서 `Edit route settings` 로 승인하세요. 그 PC 가 꺼져 있으면 공시를 받지 못하니 VPN 을 끄세요. 이 버튼은 Tailscale 의 `accept-routes` 설정을 바꿉니다
+- **실시간 검색**: 10초마다 새 공시를 확인해 검색어에 맞는 것을 목록 위에 더합니다 (검색기간과는 관계없음)
+- **결과 통보**: 실시간 검색에서 찾은 새 공시를 `텔레그램`, `이메일`(등록한 주소 모두)로 보냅니다. 한 번 확인할 때마다 한 통으로 묶습니다. 이메일은 1시간 40통, 하루 300통까지이고 넘으면 모아 두었다가 보냅니다. 보내지 못하면 텔레그램은 30초, 이메일은 2분 뒤에 다시 보냅니다. `검색` 버튼으로 찾은 것과 켜기 전에 있던 공시는 보내지 않습니다
+- **`테스트`**: 목록에서 고른 공시 하나를 체크한 곳(텔레그램, 이메일)으로 지금 바로 보냅니다
+- **프로그램 시작하면 자동 실행**: 켜면 프로그램을 시작할 때 창이 뜨고 실시간 검색도 이어집니다. 끄면 메뉴에서 창을 열 때 시작합니다
+- 칸: 번호(위에서부터), 시각, 시장(유가, 코스닥 등), 회사, 정정(기재정정 등), 보고서, 세부 내용(보고서 이름 뒤 괄호 안의 글), 제출인, 접수일자, 비고(거래소, 공정위 소관 등)
+- 누르면 (또는 ↑ ↓ 로 고르고 Enter) 공시 본문이 **이 프로그램의 웹 창**에서 열립니다. 웹 창은 목록 바로 뒤에 뜨고, 그대로 ↑ ↓ 를 누르면 본문도 따라 바뀝니다. 이 창은 뉴스 기사와 함께 씁니다
+- 창은 [뉴스 창](#뉴스-설정)과 같은 방식입니다: 키보드 입력을 빼앗지 않고, 닫으면 다음 새 공시가 올 때 다시 뜹니다. `clear` 는 목록을 비웁니다
+- 인증키나 가입은 필요 없습니다. 주말과 공휴일에는 공시가 없을 수 있습니다
+- ini: `[News]` 의 `Dart`(실시간 검색), `DartAuto`, `DartWord`, `DartDays`(0 = 날짜 지정), `DartFrom`, `DartTo`, `DartTelegram`, `DartMail`, `DartWindow3`
+
 ## 로그
 
 - 모든 로그 파일은 exe 폴더 아래의 `log\` 폴더에 생깁니다 (없으면 자동으로 만듦).
 - `gsHomeDowoomi.log`: `log\` 폴더에 UTF-8 로그를 남깁니다. 한 줄에 한 동작이며 `[YYYY-MM-DD HH:MM:SS.mmm] 내용` 형식입니다.
-  - 기록 대상: 원격 제어(서버 시작/중지, 연결 요청과 허용/거부, 클라이언트 연결 시도/종료. 비밀번호 제외), 앱 시작/종료와 설정 로드, 중복 실행 차단, 메뉴(`메뉴 열기` - 시계 클릭 / F1 ~ F8 키 / 트레이, `메뉴 이동` - 하위 메뉴가 열릴 때, `메뉴 클릭` - 전체 경로, `메뉴 닫음` - 고르지 않고 닫았을 때와 마지막 위치), 창 닫기·최소화 버튼, 시계 모양 변경, 아날로그 전체화면/크기 변경, 알람 시각 도달/파일 실행/플레이어 자동 닫기, 프로그램 실행, 시스템 재시작 확인창과 결과, 종료 확인창과 결과, 메모 표시, 창 그룹 이동, 시계 보이기/숨기기와 트레이, 도시 창 추가/닫힘, 글꼴/바탕색 변경, 폰 탐색기 실행(비밀번호 제외), Windows 종료/로그오프 요청, 텔레그램 `/stop` `/restart` 에 의한 종료/재시작, 새 버전 받기와 교체(`[버전업]`), 감시 프로그램(`[감시]`), 원격 ID 연결 진단(`원격 중계: ... 진단:`), 알림 이메일·전화번호 등록·지우기와 메일·문자 전송 결과(비밀번호·시크릿·인증번호 제외)
+  - 기록 대상: 원격 제어(서버 시작/중지, 연결 요청과 허용/거부, 클라이언트 연결 시도/종료. 비밀번호 제외), 앱 시작/종료와 설정 로드, 중복 실행 차단, 메뉴(`메뉴 열기` - 시계 클릭 / F1 ~ F9 키 / 트레이, `메뉴 이동` - 하위 메뉴가 열릴 때, `메뉴 클릭` - 전체 경로, `메뉴 닫음` - 고르지 않고 닫았을 때와 마지막 위치), 창 닫기·최소화 버튼, 시계 모양 변경, 아날로그 전체화면/크기 변경, 알람 시각 도달/파일 실행/플레이어 자동 닫기, 프로그램 실행, 시스템 재시작 확인창과 결과, 종료 확인창과 결과, 메모 표시, 창 그룹 이동, 시계 보이기/숨기기와 트레이, 도시 창 추가/닫힘, 글꼴/바탕색 변경, 폰 탐색기 실행(비밀번호 제외), Windows 종료/로그오프 요청, 텔레그램 `/stop` `/restart` 에 의한 종료/재시작, 새 버전 받기와 교체(`[버전업]`), 감시 프로그램(`[감시]`), 원격 ID 연결 진단(`원격 중계: ... 진단:`), 알림 이메일·전화번호 등록·지우기와 메일·문자 전송 결과(비밀번호·시크릿·인증번호 제외)
   - 기록할 때만 파일을 열고 바로 닫으므로 상주 메모리/핸들이 없습니다.
   - 1MB 를 넘으면 `log\gsHomeDowoomi.log.old` 로 넘기고 새로 시작합니다.
 - `Telegram.Log` (`Telegram.Log.old`): Telegram 모듈의 로그 (위 텔레그램 참고)
 - `WiFiScan_watch.log`: WiFiScan 감시 로그. `/HomeBack`, `/NotHome` 판정마다 `[사유]` 줄 포함 (위 WiFiScan > 판정 사유 기록 참고)
 - `ipcam.log`: 카메라 영상 창 로그 (IP Cam / 웹캠)
 - `RemoteSender.log` (`RemoteSender.log.old`): 영상 외부 송출 로그 (위 영상 외부 송출 참고)
-- 각 로그 파일은 메뉴 **F8) 도움말 > 로그 보기** 의 하위 메뉴(`gsHomeDowoomi.log` / `Telegram.Log` / `WiFiScan_watch.log` / `ipcam.log` / `RemoteRelay_detail.log` / `RemoteSender.log`)로 **로그 보기 창**에서 열립니다. 파일이 아직 없으면 창에 안내가 나오고, 기록이 생기면 바로 나타납니다.
+- 각 로그 파일은 메뉴 **F9) 도움말 > 로그 보기** 의 하위 메뉴(`gsHomeDowoomi.log` / `Telegram.Log` / `WiFiScan_watch.log` / `ipcam.log` / `RemoteRelay_detail.log` / `RemoteSender.log`)로 **로그 보기 창**에서 열립니다. 파일이 아직 없으면 창에 안내가 나오고, 기록이 생기면 바로 나타납니다.
 - **로그 보기 창**: 큰 파일도 바로 열립니다(1GB 가 넘으면 뒤쪽 1GB 만). 읽기만 하고 고치지 않습니다
   - 위쪽 목록에서 다른 로그(`RemoteSender.log`, 그 전의 기록 `.old` 포함)로 바꾸고, `[다른 파일...]` 이나 파일 끌어다 놓기로 아무 글 파일이나 엽니다. `[메모장으로 열기]` 도 있습니다
   - **탐색기에서 바로 열기** (v1.0.0.82 부터): 텍스트 파일을 오른쪽 클릭 > (Windows 11 은 `추가 옵션 표시`) > **홈도우미 로그 보기로 열기**. 보내기 > **홈도우미 로그 보기**, 또는 `연결 프로그램` 으로 `gsHomeDowoomi.exe` 를 골라도 됩니다
@@ -1618,7 +1694,7 @@ Copyright (C) 2026 JungWoo Software. 이 프로그램은 기업이나 단체가 
 ### Install
 
 1. Download `gsHomeDowoomi.exe` from the [latest release](https://github.com/jwsft/gsHomeDowoomi/releases/latest) and put it in an empty folder, such as `C:\tools\gsHomeDowoomi`.
-2. Run it. Press **F1** to open the main menu. **F2** to **F8** open each group.
+2. Run it. Press **F1** to open the main menu. **F2** to **F9** open each group.
 3. To exit completely, end **both** `gsHomeDowoomi` processes in Task Manager. The second one is a watchdog that restarts the app, even after you exit from the menu.
 
 **If Windows warns you**: the app is not widely known yet, so Windows may say it does not recognize it. Only if you downloaded it from the release page above, choose **More info → Run anyway**. If your antivirus names a specific virus, do not run it. If Smart App Control is on, Windows may block the app with no way to continue.
@@ -1637,7 +1713,7 @@ Copyright (C) 2026 JungWoo Software. 이 프로그램은 기업이나 단체가 
 
 The previous version is kept so that you can go back. Older ones are deleted. Every step is logged with the tag `[버전업]`.
 
-To update right away, choose **F8 도움말 (Help) > 최신 버전 다운로드** (download latest version). The app asks before it restarts.
+To update right away, choose **F9 도움말 (Help) > 최신 버전 다운로드** (download latest version). The app asks before it restarts.
 
 **Watchdog**: a second, windowless copy of the app restarts the main one, so Task Manager shows **two** `gsHomeDowoomi` processes.
 
@@ -1768,9 +1844,9 @@ If you connected by IP instead of ID, FTP works the same way but is **not encryp
 | Drag | Moves the window |
 | Mouse wheel on the analog clock | Resizes it |
 | **F1** | Opens the whole menu |
-| **F2** to **F8** | Opens each group directly |
+| **F2** to **F9** | Opens each group directly |
 | **KOR** / **ENG** button, at the top right of the whole menu | Switches the menus and windows between Korean and English (from v1.0.1.1). A window that is already open changes when you reopen it. Telegram, email, KakaoTalk and SMS messages and the logs stay in Korean |
-| **Ctrl+Alt+F1** to **F8** | The same from any program. Off at first: turn it on with **F2 > 전역 단축키** (global hotkeys) |
+| **Ctrl+Alt+F1** to **F9** | The same from any program. Off at first: turn it on with **F2 > 전역 단축키** (global hotkeys) |
 | **Alt+F4** or the X button | Asks whether to exit |
 
 | Key | Menu | What it contains |
@@ -1781,7 +1857,8 @@ If you connected by IP instead of ID, FTP works the same way but is **not encryp
 | F5 | **연결** (Connect) | Phone explorer, FTP server, Telegram settings, CoupleLook settings (address or ID), send and receive window, remote access server and client |
 | F6 | **시계** (Clock) | Digital or analog clock, their settings, world clocks |
 | F7 | **뷰티 캠** (Beauty cam) | Photo studio, send and receive window |
-| F8 | **도움말** (Help) | About, manual, download latest version, log viewer |
+| F8 | **정보/뉴스** (Info / News) | News settings: RSS news to Telegram and the screen. Korean corporate filings (DART): search by keyword and period, and check for new ones every 10 seconds, with optional Telegram and email alerts (from v1.0.1.5) |
+| F9 | **도움말** (Help) | About, manual, download latest version, log viewer |
 
 A ✓ marks an item that is on. A ● marks the selected item in a list. Buttons that cannot be used now are gray.
 
@@ -2220,9 +2297,28 @@ Up to 4 people can watch at a time. Five wrong passwords block further tries for
 
 The [Korean table](#설정-파일-gshomedowoomiini) lists every key.
 
+### News
+
+**F8 > 뉴스 설정** (News settings, from v1.0.1.5) checks your RSS addresses at a set interval and sends new articles to the places you choose.
+
+- **Use** turns it on. It is off at first
+- **Check every** is the interval in minutes, 2 to 1440. The default is 5
+- **Start with the app**: if off, news stays off each time the app starts, until you turn on Use and save
+- **Select all** turns every address on or off
+- The arrow in the keyword box lists your last 20 saved keywords
+- **Keyword** sends only articles that contain it. The list on its left chooses the title only, or the title and the text in the RSS feed (usually a summary). Leave it empty to get everything. `a, b` means either one, and `a b` means both
+- **Send to**: the news window on the screen, and any registered Telegram, KakaoTalk, email or SMS. The screen and Telegram are checked at first. KakaoTalk gets titles only, up to 200 characters. SMS gets the count and the latest title, **costs money per message**, and is limited to 5 an hour and 15 a day
+- Up to 20 RSS addresses, each with its own check box and name. Press **더 보기** (More) for 11 to 20. With the menu in English, ten English news sites are already there, with BBC News and Google News checked. The English and Korean menus keep separate address lists. RSS and Atom both work, so you can add news in any language
+- Press **저장** (Save) to apply. The window stays open. Saving does not search; the next check is at the set interval
+- **Search now** (top right) searches once with the values in the window and sends the result, even without saving. With a keyword it looks through the last day, otherwise it sends the latest articles
+- In Telegram, all new articles come in one message. Tap a title to open the article.
+- The news window appears at the bottom right when there are new articles, without taking the keyboard. Click a title, or use the arrow keys and Enter, to see its summary in a separate window with links to the full article, which opens inside the app. **clear** empties the list. If you close it, it comes back with the next new article. During a full-screen video, game or presentation it stays on the taskbar
+- If you use the app on several PCs, turn it on for only one of them, or Telegram gets each article twice
+- The articles belong to their publishers. Use this only for your own reading
+
 ### Logs
 
-All logs are in the `log\` folder. Open them with **F8 > 로그 보기** (log viewer).
+All logs are in the `log\` folder. Open them with **F9 > 로그 보기** (log viewer).
 
 | File | Contents |
 |---|---|
