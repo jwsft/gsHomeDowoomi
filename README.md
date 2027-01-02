@@ -33,7 +33,7 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 - 카메라 영상: 한 창에서 WebCam1 / WebCam2(PC 웹캠) / IP Cam(안드로이드 폰 카메라 앱 DroidCam, IP Webcam 등의 MJPEG 영상)을 골라 실시간 표시, 사진 저장/동영상 촬영, 폰 탐색기(FTP)로 폰 파일 열기
 - **원격 접속**: 같은 내부망(IP)이나 인터넷 너머(서버 ID, Tailscale 필요 없음)의 다른 PC 화면을 보면서 마우스로 조작(클라이언트), 또는 이 PC 를 다른 PC 가 조작하게 허용(서버). IP 로 연결 요청이 오면 Yes/No 확인창을 띄움, 서버 ID 로 오면 비밀번호만 맞으면 바로 연결 (아래 원격 접속 참고)
 - **ID FTP**: 원격 접속으로 이어진 PC 의 폴더를 IP 주소, 공유기 설정, Tailscale 없이 파일 탐색기로 열어 파일을 받고 올림 ([ID FTP](#id-ftp) 참고)
-- **알림 이메일**: 등록한 메일 최대 5개(네이트, Gmail, 네이버, 다음, 카카오)로 프로그램 시작·종료 때 날짜·시각, 기기 명칭, 사용자 ID, IP 주소, 프로그램 버전을 알림 (아래 알림 이메일 참고)
+- **알림 이메일**: 등록한 메일 최대 5개(네이트, Gmail, 네이버, 다음, 카카오, 야후)로 프로그램 시작·종료 때 날짜·시각, 기기 명칭, 사용자 ID, IP 주소, 프로그램 버전을 알림 (아래 알림 이메일 참고)
 - **Telegram**: 모니터/웹캠 화면을 주기적으로 텔레그램으로 전송, 봇 명령으로 PC 제어(`/shot`, `/download` 등), 카메라 침입 탐지, 폰 → PC 파일 수신 (아래 텔레그램 참고). 전용 스레드로 동작하므로 시계/WiFiScan 과 독립적이며, 토큰이 없으면 이 기능만 꺼집니다.
 
 ## 설치와 실행
@@ -291,7 +291,7 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 - **다른 앱 호출**: 서브메뉴 없이 누르면 하나의 대화상자가 열립니다(사용 / 시각 / BAT·CMD·EXE 파일 / 메모 / 알람 지우기 / 알람 테스트, `저장` 으로 반영). 시각이 되면 선택한 파일을 실행하고, 메모가 있으면 모니터 중앙에 30초 표시합니다.
 - **침입 탐지 설정** (**F4) 카메라 / 보안** 메뉴, 예전 이름 '침입 탐지 시간'): 한 창에서 **감시 시간**, **가족 얼굴 확인**, **침입 알림**, **화면 경고문과 저장**, **사이렌** 을 정하고 `저장` 을 누릅니다. 처음에는 감시 시간과 가족 얼굴 확인만 나오고, `더 보기 ▼` 를 누르면 나머지가 펼쳐집니다 (`간단히 ▲` 로 다시 접음. v1.0.0.129 부터). 감시 시간은 바로 아래, 나머지는 [침입이 탐지된 뒤의 동작](#침입이-탐지된-뒤의-동작-침입-탐지-설정)을 보세요.
 
-  **감시 시간**: `침입 탐지 사용`, `항상 (프로그램을 시작하면 바로 감시)`, `매일 (시각) 부터 (시각) 까지 감시`, `외출(NotHome)할 때만 감시 작동` 을 정합니다(사용 중이면 메뉴 앞에 체크). `침입 탐지 사용` 은 실수로 바뀌지 않도록 켤 때도 끌 때도 예 / 아니요를 묻고, 바꿔서 `저장` 하면 언제 어느 PC 에서 어떻게 바뀌었는지 **등록된 모든 채널**로 알립니다. 감시 시간을 바꾸지 않고 다른 항목만 저장하면 지금 켜짐 / 꺼짐은 그대로입니다. 탐지를 **자동으로** 켜고 끄는 규칙은 아래와 같습니다 (v1.0.0.95 부터).
+  **감시 시간**: `침입 탐지 사용`, `프로그램 시작하면 즉시 실행`(창 맨 위 왼쪽. 켜면 시각과 상관없이 늘 감시), `매일 (시각) 부터 (시각) 까지 감시`, `외출(NotHome)할 때만 감시 작동` 을 정합니다(사용 중이면 메뉴 앞에 체크). `침입 탐지 사용` 은 실수로 바뀌지 않도록 켤 때도 끌 때도 예 / 아니요를 묻고, 바꿔서 `저장` 하면 언제 어느 PC 에서 어떻게 바뀌었는지 **등록된 모든 채널**로 알립니다. 감시 시간을 바꾸지 않고 다른 항목만 저장하면 지금 켜짐 / 꺼짐은 그대로입니다. 탐지를 **자동으로** 켜고 끄는 규칙은 아래와 같습니다 (v1.0.0.95 부터).
 
   | 설정 | [저장]을 누르면 | 프로그램을 시작하면 | 외출(`/NotHome`) 판정 때 |
   |---|---|---|---|
@@ -375,7 +375,7 @@ gsHomeDowoomi 는 Windows 11 용 홈 도우미입니다. 바탕화면 시계와 
 1단계만 보고 `저장` 해도 2단계의 값은 그대로 남습니다. 2단계에 빠진 값이 있으면 저장할 때 2단계가 저절로 펼쳐집니다.
 
 - **HomeBack / NotHome 탐지 사용**: 끄면 시작할 때 scan 을 켜지 않고 개시/종료 시각도 무시합니다 (`ScanUse`, 기본 사용). 저장하면 바로 현재 상태에 맞게 scan 을 켜거나 끕니다.
-- **항상**: 켜면 프로그램을 시작할 때부터 계속 scan 합니다 (`ScanAlways`). 끄면 **개시 시각** 에 scan 을 켜고 **종료 시각** 에 끄며, 시작했을 때 이미 그 시간대 안이면 바로 켭니다. 종료가 개시보다 이르면 자정을 넘깁니다. 시각은 `[WiFiScan]` 의 `ScanOnTime` / `ScanOffTime` 에 저장되며 매일 반복됩니다.
+- **프로그램 시작하면 즉시 실행** (창 맨 위 왼쪽, 예전 이름 `항상`): 켜면 프로그램을 시작할 때부터 계속 scan 합니다 (`ScanAlways`). 끄면 **개시 시각** 에 scan 을 켜고 **종료 시각** 에 끄며, 시작했을 때 이미 그 시간대 안이면 바로 켭니다. 종료가 개시보다 이르면 자정을 넘깁니다. 시각은 `[WiFiScan]` 의 `ScanOnTime` / `ScanOffTime` 에 저장되며 매일 반복됩니다.
 - **실행될 프로그램 지정**: HomeBack / NotHome 줄마다 `사용`(체크), 파일(`...` 로 BAT / CMD / EXE 선택), `테스트`(현재 입력값으로 1회 실행, 저장하지 않음), `삭제`(사용·파일·메모를 비움) 가 있고, `저장` 을 눌러야 반영됩니다. `/HomeBack` 또는 `/NotHome` 판정이 날 때마다 해당 프로그램을 실행합니다. 앱이 시작될 때의 첫 판정은 마지막으로 저장된 상태(`home.state`)와 다를 때만 전달·실행합니다 (아래 WiFiScan > 판정 조건 참고). 메모(`...ProgMemo`)가 ini 에 있으면 모니터 중앙에 30초 표시합니다 (이 대화상자에서는 바꾸지 않고 그대로 보존).
 - **실행될 인터넷 주소** (v1.0.0.59 부터, WebView 창은 v1.0.0.60 부터): HomeBack / NotHome 줄마다 `사용`(체크), 주소 입력 칸, `테스트`(입력한 주소를 저장하지 않고 1회 열기), `삭제`(사용·주소를 비움) 가 있고, `저장` 을 눌러야 반영됩니다. `/HomeBack` 또는 `/NotHome` 판정이 나면 그 주소를 **이 프로그램 안의 WebView 창**으로 엽니다 (프로그램 실행과 따로 켜고 끔. 침입 탐지 직후 집에 있다고 확인되어 `/HomeBack` 을 처리할 때도 엶).
   - `http://` 또는 `https://` 주소만 엽니다. 앞에 없으면 `https://` 를 붙입니다 (예: `naver.com` → `https://naver.com`). 다른 형식은 열지 않으므로 이 칸으로 파일이나 프로그램이 실행되지 않습니다.
@@ -475,7 +475,7 @@ v1.0.0.124 부터 일정표 알림과 기념일 알림도 밖으로 보낼 수 �
 
 | 채널 | 시작 | 종료 |
 |---|---|---|
-| 이메일 (등록한 주소 전부) | 공통 문구 + 화면 캡처 (첨부) | 공통 문구 + 화면 캡처 (첨부) |
+| 이메일 (등록한 주소 중 그 알림을 켠 곳) | 공통 문구 + 화면 캡처 (첨부) | 공통 문구 + 화면 캡처 (첨부) |
 | 카카오톡 (나와의 채팅) | 요약 1통 + "자세한 내용은 이메일과 텔레그램…" + 화면 캡처 (한 장씩) | 같음 |
 | 텔레그램 | 공통 문구 + 화면 캡처 (사진) | 같음 |
 | 문자 (등록한 전화번호) | 공통 문구만 (LMS 장문, 이모지 제외, 이미지 없음) | 같음 |
@@ -489,7 +489,10 @@ v1.0.0.124 부터 일정표 알림과 기념일 알림도 밖으로 보낼 수 �
 - **종료**: 메뉴의 프로그램 종료·재시작, 텔레그램 `/stop`·`/restart`, 텔레그램 설정 변경 후 자동 재시작, 새로 실행한 같은 앱에 밀려 끝날 때(이전 앱이 알림을 다 보낼 때까지 최대 15초 기다림) 모두 보냅니다. 알림이 다 나갈 때까지 최대 20초 기다린 뒤 끝납니다
 - **Windows 종료·다시 시작·로그오프**: Windows 가 끝내기 전에 종료 알림을 보내고(구분: "Windows 종료/다시 시작으로 프로그램 종료" 등) 최대 10초 기다립니다. 그동안 Windows 화면에 "gsHomeDowoomi 종료 알림을 보내는 중입니다" 가 보일 수 있습니다
 - 보내지 못하는 경우: 작업 관리자 등으로 강제 종료하거나, 프로그램이 오류로 멈춘 경우, 전원이 갑자기 꺼진 경우
-- `TELEGRAM_GREETING=FALSE` 이면 텔레그램 시작 인사말과 종료 알림을 보내지 않습니다
+- **받을 곳 고르기** (v1.0.1.7 부터): F2 > 설정 초기화의 이메일(탭마다)·카카오톡·텔레그램 창 왼쪽 위에 `프로그램 시작 알림` 과 `프로그램 종료 알림` 체크가 있습니다. 누르면 바로 저장되고, 알림을 보내기 직전에 이 값을 확인해 켠 곳으로만 보냅니다. 처음에는 모두 켜져 있습니다
+  - 등록되어 있을 때만 누를 수 있습니다. 등록을 지우면 처음처럼 돌아갑니다. 침입 탐지 같은 다른 알림에는 영향이 없습니다. 문자에는 이 체크가 없어, 등록되어 있으면 보냅니다
+  - ini: `[Email]` 의 `Start1` ~ `Start5` / `Exit1` ~ `Exit5`, `[Kakao]` 의 `Start` / `Exit`, `[Telegram]` 의 `NOTICE_START` / `NOTICE_EXIT` (1 = 켬, 0 = 끔)
+  - 텔레그램 창에서 체크를 바꾼 적이 없으면 예전처럼 ini 의 `TELEGRAM_GREETING` 을 따릅니다 (`FALSE` 이면 둘 다 꺼짐)
 - 결과는 `log\gsHomeDowoomi.log` 에 `시작 알림: 이메일 N곳, 카카오톡 보냄, 문자 보냄 ...`, `종료 알림(...): ...` 과 채널별 `전송 완료 / 실패` 로 남습니다
 
 ## 알림 이메일
@@ -500,16 +503,16 @@ v1.0.0.124 부터 일정표 알림과 기념일 알림도 밖으로 보낼 수 �
 
 대화상자의 탭 `이메일1` ~ `이메일5` 가 각각 메일 하나입니다. 등록된 탭은 이름 뒤에 `*` 가 붙습니다. 탭마다 아래 순서로 따로 등록합니다.
 
-1. **종류** 목록에서 메일 주소의 `@` 뒷부분을 고릅니다: `@nate.com`(네이트), `@gmail.com`(Gmail), `@naver.com`(네이버), `@daum.net`(다음), `@kakao.com`(카카오)
+1. **종류** 목록에서 메일 주소의 `@` 뒷부분을 고릅니다: `@nate.com`(네이트), `@gmail.com`(Gmail), `@naver.com`(네이버), `@daum.net`(다음), `@kakao.com`(카카오), `@yahoo.com`(야후, v1.0.1.7 부터)
 2. **이메일 ID** 에는 `@` 앞부분만 입력합니다 (예: 주소가 `myid@nate.com` 이면 `myid`). `myid@nate.com` 처럼 전체 주소를 넣으면 목록에서 `@nate.com` 을 고르고 ID 칸에는 `myid` 만 남깁니다 (목록에 없는 도메인이면 안내만 하고 보내지 않음)
 3. **비밀번호**를 입력합니다 (아래 표 참고. 메일 종류에 따라 로그인 비밀번호 또는 앱 비밀번호)
-4. `테스트` 를 누르면 그 메일의 웹 메일(네이트 `https://mail3.nate.com`, Gmail `https://myaccount.google.com/apppasswords`(앱 비밀번호 만들기 화면), 네이버 `https://nid.naver.com/user2/help/2StepVerif`(2단계 인증 설정 화면), 다음 `https://member.daum.net/auth/verification/verify`(본인 확인 화면), 카카오 `https://mail.kakao.com/setting/POP3IMAP`(IMAP/SMTP 설정 화면))을 기본 브라우저로 열고, 앱이 6자리 인증번호를 그 메일로 보내고 "이메일로 인증번호 6자리를 보냈습니다. 확인하고 아래 빈칸에 입력하세요" 를 띄웁니다 (받은편지함에 없으면 스팸함도 확인)
+4. `테스트` 를 누르면 그 메일의 웹 메일(네이트 `https://mail3.nate.com`, Gmail `https://myaccount.google.com/apppasswords`(앱 비밀번호 만들기 화면), 네이버 `https://nid.naver.com/user2/help/2StepVerif`(2단계 인증 설정 화면), 다음 `https://member.daum.net/auth/verification/verify`(본인 확인 화면), 카카오 `https://mail.kakao.com/setting/POP3IMAP`(IMAP/SMTP 설정 화면), 야후 `https://login.yahoo.com/myaccount/security/app-password`(앱 비밀번호 만들기 화면))을 기본 브라우저로 열고, 앱이 6자리 인증번호를 그 메일로 보내고 "이메일로 인증번호 6자리를 보냈습니다. 확인하고 아래 빈칸에 입력하세요" 를 띄웁니다 (받은편지함에 없으면 스팸함도 확인)
 5. 받은 번호를 **인증번호** 칸에 넣고 `확인` 을 누르면, 번호가 맞을 때 바로 등록됩니다. 탭 아래에 `이메일N 등록: 주소` 가 표시됩니다
 
 - 인증번호는 **10분** 동안 유효하고, **5번** 틀리면 무효가 됩니다 (`테스트` 를 다시 누르세요)
 - 등록이 끝나면 그 주소로 **인증 성공 축하 메일**(날짜·시각, 등록 ID, 기기, 사용자, IP, 프로그램 버전)을 한 번 더 보냅니다
 - 등록되는 값은 `테스트` 를 누를 때 입력했던 종류·주소·비밀번호입니다
-- **탭마다 모든 종류(`@nate.com` ~ `@kakao.com`)를 고를 수 있습니다.** 같은 도메인을 여러 탭에 써도 되지만, 같은 주소를 두 탭에 등록할 수는 없습니다
+- **탭마다 모든 종류(`@nate.com` ~ `@yahoo.com`)를 고를 수 있습니다.** 같은 도메인을 여러 탭에 써도 되지만, 같은 주소를 두 탭에 등록할 수는 없습니다
 - 탭을 바꿔도 입력 중인 값과 받은 인증번호는 탭마다 유지됩니다 (대화상자를 닫으면 사라짐). 한 탭에서 인증번호 메일을 보내는 동안 다른 탭을 등록해도 되고, 전송 결과가 오면 그 탭으로 바뀌어 안내합니다
 - 이메일 칸에서 Enter 를 누르면 `테스트`(인증번호 칸이면 `확인`)가 눌립니다
 - 다른 주소로 바꾸려면 그 탭에서 같은 방법으로 다시 등록하면 됩니다. `등록 지우기` 를 누르면(Yes/No 확인) 지금 탭의 등록만 지우고 그 주소로는 알림 메일을 더 보내지 않습니다
@@ -522,9 +525,11 @@ v1.0.0.124 부터 일정표 알림과 기념일 알림도 밖으로 보낼 수 �
 | 네이버 메일 | `smtp.naver.com:465` (SSL) | 네이버 메일 환경설정 > POP3/IMAP 설정에서 SMTP 사용. 2단계 인증이면 애플리케이션 비밀번호 |
 | 다음 메일 | `smtp.daum.net:465` (SSL) | 다음 메일 환경설정에서 IMAP/SMTP 사용. 2단계 인증이면 앱 비밀번호 |
 | 카카오 메일 | `smtp.kakao.com:465` (SSL) | 카카오 메일 환경설정에서 IMAP/SMTP 사용. 카카오 계정 앱 비밀번호 |
+| 야후 메일 | `smtp.mail.yahoo.com:465` (SSL) | 야후 계정 > 보안에서 **앱 비밀번호**를 만들어 입력. 야후 로그인 비밀번호로는 보낼 수 없음 |
 
 ### 알림 메일 내용
 
+- 이메일마다 시작 알림과 종료 알림을 따로 켜고 끌 수 있습니다 (탭 맨 위의 체크. 위 [시작·종료 알림 상세](#시작종료-알림-상세))
 - 제목: `[gsHomeDowoomi] 프로그램 시작 - 기기명` / `[gsHomeDowoomi] 프로그램 종료 - 기기명`
 - 본문: 인사말과 함께 구분(시작/종료), 날짜·시각(요일 포함), 기기 명칭(컴퓨터 이름), 사용자 ID(Windows 사용자 이름), IP 주소(연결된 어댑터의 IPv4와 어댑터 이름), 프로그램 이름과 버전
 - 재시작(메뉴, 텔레그램 `/restart`, 설정 변경 후 자동 재시작)도 종료 메일과 시작 메일이 한 통씩 갑니다
@@ -560,7 +565,7 @@ v1.0.0.124 부터 일정표 알림과 기념일 알림도 밖으로 보낼 수 �
 - **반복 폭주 방지**: 명령은 1시간에 20건, 답장 메일은 하루 60건까지. 답장 제목에는 `gsdw` 가 없어 다시 명령으로 읽히지 않습니다. 앱이 켜지기 전(또는 기능을 켜기 전)에 와 있던 명령 메일은 실행하지 않고 읽음 표시만 합니다
 - 받은편지함과 함께 **'내게쓴메일함'** 도 확인합니다 (네이트·카카오 등은 나에게 보낸 메일을 받은편지함이 아닌 이 폴더에 둠)
 - 확인한 명령 메일은 '읽음' 으로 표시됩니다
-- 메일 설정에서 **IMAP 사용**을 켜 두어야 합니다 (Gmail 은 기본으로 켜져 있음, 네이트·네이버·다음·카카오는 환경설정의 IMAP/SMTP 사용). 메일함 확인에 실패하면 로그에 1시간에 한 번 남깁니다
+- 메일 설정에서 **IMAP 사용**을 켜 두어야 합니다 (Gmail 과 야후는 따로 켤 것이 없음, 네이트·네이버·다음·카카오는 환경설정의 IMAP/SMTP 사용). 메일함 확인에 실패하면 로그에 1시간에 한 번 남깁니다
 - 켜기·끄기·새 코드는 변경 알림으로 등록된 채널 전부에 알립니다
 - 대화상자의 `명령 안내` 는 사용법을 보여 줍니다
 
@@ -864,7 +869,7 @@ v1.0.0.124 부터 일정표 알림과 기념일 알림도 밖으로 보낼 수 �
 | `MAX_LOOP` | 캡처/전송 횟수 후 중단 (0 = 무제한) |
 | `TELEGRAM_COMMANDS` | 텔레그램 명령 수신 (TRUE) |
 | `TELEGRAM_MENU` | 시작할 때 텔레그램 명령 메뉴 등록 (TRUE) |
-| `TELEGRAM_GREETING` | 시작 인사말 / 종료 알림 전송 (TRUE) |
+| `TELEGRAM_GREETING` | 시작 인사말 / 종료 알림 전송 (TRUE). 텔레그램 설정 창의 체크를 바꾸면 그 값(`NOTICE_START` / `NOTICE_EXIT`)이 우선 |
 | `KEEP_DAYS` | N일 지난 이미지 삭제 (새 ini 는 7. 키가 없거나 0 이면 삭제 안 함) |
 | `KEEP_MAX_FILES` | 이미지 최대 개수 (새 ini 는 5000. 키가 없거나 0 이면 제한 없음) |
 | `PREVIOUS_SESSION_CLEAR` | 시작할 때 `Telegram.Log` 와 `image` 폴더 파일 전부 삭제 (FALSE) |
@@ -1007,7 +1012,7 @@ Telegram 모듈은 exe 폴더의 `log\Telegram.Log` 에 직접 기록합니다 (
   - **외부 송출**: [영상 외부 송출](#영상-외부-송출) 창을 엽니다.
 - **폰 탐색기**: 폰의 FTP 서버(CX파일 탐색기 등)에 탐색기로 접속합니다. 대화상자에 IP address / port / 사용자 이름 / 비밀번호를 입력하고 `실행` 을 누르면 `explorer.exe ftp://사용자 이름:비밀번호@IP:port` 를 실행합니다. 먼저 스마트폰에서 `CX파일 탐색기` 를 실행하고 [네트워크] → [네트워크 액세스] → [시작] 을 누르세요 (대화상자 상단 안내, Google Play 검색 링크 포함). IP address / port / 사용자 이름만 `[PhoneFtp]` 에 저장하며 **비밀번호는 저장하지도 로그에 남기지도 않습니다**.
 - **FTP 서버** (v1.0.0.132 부터, F5 메뉴 > `FTP 서버`): 폰 탐색기와 반대로, 이 PC 의 폴더 하나를 다른 PC 나 폰에 열어 줍니다. 표준 FTP 라서 Windows 파일 탐색기, CX파일 탐색기, FileZilla 같은 FTP 프로그램으로 접속할 수 있습니다.
-  - 켜기: `FTP 서버 켜기` 를 체크하고 폴더를 정한 뒤 `저장`. 창 아래쪽에 접속할 주소(`ftp://192.168...`)가 나옵니다. 켜 두면 프로그램을 시작할 때마다 함께 켜지고, 메뉴에 체크가 붙습니다.
+  - 켜기: `FTP 서버 켜기` 를 체크하고 폴더를 정한 뒤 `저장`. 창 아래쪽에 접속할 주소(`ftp://192.168...`)가 나옵니다. 켜 두면 메뉴에 체크가 붙습니다. 창 맨 위 왼쪽의 `프로그램 시작하면 즉시 실행`(기본 켜짐)을 켜 두면 프로그램을 시작할 때마다 함께 켜지고, 끄면 꺼진 채로 시작합니다 (ini `[FtpServer]` 의 `Auto`).
   - 폴더는 `찾기...` 로 바꿉니다. 처음 값은 받은 파일이 모이는 `up_down` 폴더이고, 고른 폴더 밖은 상대에게 보이지 않습니다.
   - **모든 폴더 열기** (v1.0.0.134 부터): 체크하면 폴더 하나 대신 이 PC 의 모든 드라이브(C:, D: 등)가 `C`, `D` 폴더로 보입니다. 비밀번호를 확인하지 않으므로 같은 공유기나 Tailscale 의 누구나 개인 파일까지 받아 갈 수 있고 아무 폴더에나 파일을 올릴 수 있습니다. 필요할 때만 켜세요. 숨김 / 시스템 파일과 네트워크 드라이브는 보이지 않고, Windows 가 막는 폴더는 열리지 않습니다.
   - 되는 것: 보기, 받기(이어받기 포함), 올리기, 새 폴더 만들기. **삭제 / 이름 변경 / 덮어쓰기는 안 됩니다.** 같은 이름을 올리면 `이름_1` 로 따로 저장하고, 올리다 끊긴 파일은 남기지 않습니다.
@@ -1120,8 +1125,8 @@ Telegram 모듈은 exe 폴더의 `log\Telegram.Log` 에 직접 기록합니다 (
 
 - 대화상자 위쪽에 **현재 상태**(중지됨 / 대기 중 / 연결 요청 확인 중 / 연결됨 + 보낸 화면 수)가 0.5초마다 갱신되어 표시됩니다.
 - 가운데에 탭이 두 개 있습니다. **두 방식은 따로 켜고 끄며, 비밀번호와 자동 시작도 따로**입니다. 둘 다 켜 둘 수 있습니다 (그래도 연결은 한 번에 한 명).
-  - **IP 주소 방식** 탭: `상태`(켜짐 - port 에서 기다림 / 꺼짐), `내 IP 주소`(이 PC 의 IPv4 전부. 클라이언트에 입력할 IP 주소는 여기서 확인), `port 번호`, `비밀번호`(보이기 체크로 확인), `허용 IP`(`any` = 제한 없음, 아니면 그 IP 에서 오는 접속만 허용. ▼ 를 누르면 주소록에서 고를 수 있고 옆에 메모가 나옴), `연결 요청 확인`(클라이언트마다 처음 한 번만 묻기 / 묻지 않고 자동 수락 / 접속할 때마다 묻기), `프로그램을 시작할 때 IP 방식 서버를 자동으로 시작`, `[시작]`(이미 켜져 있으면 `[재시작]`) / `[종료]`. 암호화가 없으므로 같은 공유기 / Tailscale 에서만 쓰세요.
-  - **ID 방식 (인터넷)** 탭: `상태`(켜짐 - ID 로 연결을 기다립니다 / 등록하는 중 / 이미 다른 곳에서 쓰는 ID / 꺼짐), `서버 ID`, `[중복 확인]`, `비밀번호`, `프로그램을 시작할 때 ID 방식 서버를 자동으로 시작`, `[시작]` / `[종료]`. 연결 요청 확인 항목은 없습니다 (비밀번호만 맞으면 바로 연결). 아래 **ID 방식** 참고.
+  - **IP 주소 방식** 탭: `상태`(켜짐 - port 에서 기다림 / 꺼짐), `내 IP 주소`(이 PC 의 IPv4 전부. 클라이언트에 입력할 IP 주소는 여기서 확인), `port 번호`, `비밀번호`(보이기 체크로 확인), `허용 IP`(`any` = 제한 없음, 아니면 그 IP 에서 오는 접속만 허용. ▼ 를 누르면 주소록에서 고를 수 있고 옆에 메모가 나옴), `연결 요청 확인`(클라이언트마다 처음 한 번만 묻기 / 묻지 않고 자동 수락 / 접속할 때마다 묻기), `프로그램 시작하면 즉시 실행` (창 맨 위 왼쪽, 고른 탭의 방식에 적용), `[시작]`(이미 켜져 있으면 `[재시작]`) / `[종료]`. 암호화가 없으므로 같은 공유기 / Tailscale 에서만 쓰세요.
+  - **ID 방식 (인터넷)** 탭: `상태`(켜짐 - ID 로 연결을 기다립니다 / 등록하는 중 / 이미 다른 곳에서 쓰는 ID / 꺼짐), `서버 ID`, `[중복 확인]`, `비밀번호`, `프로그램 시작하면 즉시 실행`, `[시작]` / `[종료]`. 연결 요청 확인 항목은 없습니다 (비밀번호만 맞으면 바로 연결). 아래 **ID 방식** 참고.
 - 아래쪽은 두 방식에 함께 쓰입니다: `연결되면 화상 키보드(OSK) 실행`(클라이언트 연결이 수락된 직후 `C:\Windows\System32\osk.exe` 를 실행).
 - `[저장]` 은 실행 중인 서버에도 바로 반영됩니다(비밀번호, 허용 IP, 서버 ID, 연결 요청 확인, 화상 키보드 - 다음 접속부터). `port 번호` 변경만 IP 방식 `[재시작]` 이 필요합니다. 켜져 있거나 자동 시작을 고른 방식만 입력을 검사하므로, 쓰지 않는 방식의 비밀번호는 비워 둬도 됩니다. 화상 키보드 실행 결과는 `gsHomeDowoomi.log` 에 남습니다.
 - 버튼: **저장**(ini 에 저장하고 닫음), 탭마다 **시작**(저장 후 그 방식만 시작) / **종료**(그 방식만 멈춤. 그 방식으로 연결된 클라이언트는 끊김), **닫기**(저장 안 함). 서버는 전용 스레드로 동작하므로 대화상자를 닫아도 계속 동작하고, 프로그램을 종료하면 함께 중지됩니다.
@@ -1227,7 +1232,7 @@ F2 의 **부팅 때 자동 실행** 은 로그온한 뒤 **그 사용자 권한(
 2. **F5 연결 > 원격 접속(서버)** 를 열고 `ID 방식 (인터넷)` 탭을 고릅니다.
 3. `서버 ID` 를 정합니다. 영문 소문자 / 숫자 / `-` 로 4~20자이고 영문이 하나 이상 있어야 합니다. `중복 확인` 을 눌러 쓸 수 있는지 봅니다.
 4. `비밀번호` 를 정합니다. **인터넷 어디서든 ID 와 이 비밀번호만 알면 들어올 수 있으므로** 길고 짐작하기 어렵게 하세요.
-5. `프로그램을 시작할 때 ID 방식 서버를 자동으로 시작` 을 체크하고 `시작` 을 누릅니다. 상태가 `켜짐 - ID 로 연결을 기다립니다` 로 바뀌면 됩니다.
+5. `프로그램 시작하면 즉시 실행` 을 체크하고 `시작` 을 누릅니다. 상태가 `켜짐 - ID 로 연결을 기다립니다` 로 바뀌면 됩니다.
 
 FTP 는 따로 준비할 것이 없습니다. F5 연결 > `FTP 서버` 창은 같은 공유기나 Tailscale 의 다른 PC 와 폰을 위한 것이며, ID FTP 와는 관계없습니다 (v1.0.1.3 부터).
 
@@ -1539,21 +1544,22 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 
 ## 뉴스 설정
 
-메뉴 **F8) 정보/뉴스 > 뉴스 설정** (v1.0.1.5 부터). 등록한 RSS 주소들을 정한 시간마다 받아서 새 기사를 고른 곳(화면의 뉴스 창, 텔레그램, 카카오톡, 이메일, 문자)으로 보냅니다. 켜져 있으면 메뉴에 ✓ 가 붙습니다.
+메뉴 **F8) 정보/뉴스 > 뉴스 설정** (v1.0.1.5 부터). 등록한 RSS 주소들을 정한 시간마다 받아서 새 기사를 뉴스 창에 보여 주고, 켜 두었으면 텔레그램과 이메일로도 보냅니다. 켜져 있으면 메뉴에 ✓ 가 붙습니다.
 
 **설정 창**
 
-- **사용**: 뉴스 받기를 켜고 끕니다. 처음에는 꺼져 있습니다
-- **프로그램 시작할 때 자동 실행**: 켜 두면 프로그램을 시작할 때 뉴스 받기가 이어집니다 (`사용` 이 켜진 채로 저장했을 때). 끄면 프로그램을 시작할 때마다 꺼진 채로 시작하고, 이 창에서 `사용` 을 켜고 저장해야 받습니다
+- **뉴스 창의 목록에 나오는 기사는 언제나 똑같이, 동시에 켠 채널(텔레그램, 이메일)로도 갑니다** (v1.0.1.7 부터). 정한 시간마다 찾은 것도, `지금 검색` 으로 찾은 것도 같습니다
+- **사용**: 정한 시간마다 찾는 것을 켜고 끕니다. 처음에는 꺼져 있습니다
+- **프로그램 시작하면 즉시 실행**: 켜 두면 프로그램을 시작할 때 뉴스 받기가 이어집니다 (`사용` 이 켜진 채로 저장했을 때). 끄면 프로그램을 시작할 때마다 꺼진 채로 시작하고, 이 창에서 `사용` 을 켜고 저장해야 받습니다
 - **검색 시간 주기**: 몇 분마다 받을지 숫자로 입력합니다 (2 ~ 1440분, 처음에는 5분)
-- **검색어**: 이 말이 들어 있는 기사만 보냅니다. 왼쪽 목록에서 찾을 곳을 `제목` 또는 `제목+본문` 으로 고릅니다. 본문은 RSS 에 들어 있는 글(보통 요약이나 앞부분)이고 기사 전체는 아닙니다. **비워 두면 전부** 보냅니다. 대소문자는 가리지 않습니다
+- **검색어**: 이 말이 들어 있는 기사만 찾습니다. 왼쪽 목록에서 찾을 곳을 `제목` 또는 `제목+본문` 으로 고릅니다. 본문은 RSS 에 들어 있는 글(보통 요약이나 앞부분)이고 기사 전체는 아닙니다. **비워 두면 전부**입니다. 대소문자는 가리지 않습니다
   - 저장한 검색어는 기록에 남습니다. 칸 오른쪽의 ▼ 를 누르면 지난 검색어가 최근 것부터 20개까지 나오고, 고른 뒤 `저장` 을 누르면 그것으로 찾습니다
   - 쉼표로 여러 개: `삼성, 날씨` = 둘 중 하나라도 있으면
   - 빈칸으로 이어 쓰기: `삼성 반도체` = 둘 다 있으면
-- **보낼 곳**: 화면(뉴스 창)과, 등록해 둔 텔레그램 / 카카오톡 / 이메일(주소마다) / 문자 중에서 고릅니다. 처음에는 화면과 텔레그램입니다. 등록하지 않은 것은 나오지 않습니다
+- **텔레그램 / 이메일** (예전의 `보낼 곳`): 목록과 함께 보낼 채널입니다. 등록한 이메일이 여러 개이면 `N개 중 N개 선택 ▼` 을 눌러 목록에서 보낼 주소를 고릅니다 (목록 밖을 누르면 닫힘). 뉴스는 카카오톡과 문자로는 더 보내지 않습니다. `자동발송 최종시각` 은 채널로 보내는 데 마지막으로 성공한 시각입니다 (`테스트` 와 `지금 전송` 은 넣지 않음)
 - **전체 선택**: 주소가 있는 줄의 `사용` 을 한꺼번에 켜고 끕니다
 - **RSS 주소**: 최대 20개. 줄마다 `사용`(체크), 메모(뉴스 이름), 주소가 있습니다. 메모는 보내는 글과 뉴스 창에 뉴스 이름으로 나옵니다. 11 ~ 20번은 `더 보기 ▼` 를 누르면 나옵니다
-- `저장` 을 눌러야 적용됩니다. 저장해도 창은 닫히지 않습니다. 주소 앞에 `https://` 가 없으면 붙여 줍니다
+- `저장` 이나 `지금 검색` 을 눌러야 적용됩니다. 그 전에는 `바꾼 값이 아직 저장되지 않음` 이 창 아래에 빨간 글자로 보이고, 그대로 닫으면 저장할지 묻습니다 (v1.0.1.7 부터). 저장해도 창은 닫히지 않습니다. 주소 앞에 `https://` 가 없으면 붙여 줍니다
 
 **처음에 들어 있는 주소** (연합뉴스와 구글 뉴스만 켜져 있음. 나머지는 체크하면 됩니다)
 
@@ -1569,27 +1575,30 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 
 **보내는 방식**
 
-- **`지금 검색`** (오른쪽 위): 창에 있는 값 그대로 **바로 한 번** 찾아서 `보낼 곳` 으로 보내고, 결과를 창 아래 줄에 보여 줍니다. `사용` 이 꺼져 있어도 되고, 저장하지 않아도 됩니다. 검색어가 있으면 최근 하루치 기사에서 찾고, 없으면 가장 최근 기사부터 거슬러 한 주기(5분이면 5분)치를 보냅니다. 누를 때마다 보내므로 같은 기사가 다시 올 수 있습니다
+- **`지금 검색`**: 창에 보이는 값을 모두 저장하고 바로 한 번 찾아서, 뉴스 창의 목록을 그 결과로 바꾸고 **같은 기사를 켠 채널로도 보냅니다**. 켠 RSS 에 들어 있는 기사 전부에서 찾습니다. 누를 때마다 보냅니다. 단, 채널에는 **한 번에 최신 100건까지만** 보냅니다. 정한 시간마다 찾은 새 기사가 100건을 넘으면 나머지는 다음 번에 이어서 보냅니다
+- **`주의사항`** (창 왼쪽 아래, v1.0.1.7 부터): RSS 방식의 간단한 소개와 한계, 이 프로그램의 한도를 별도 창으로 보여 줍니다
+- **기사마다 체크** (v1.0.1.7 부터): 뉴스 창에서 기사 앞의 네모를 누르거나 스페이스를 눌러 켜고 끕니다. 네모를 누를 때는 요약이 열리지 않습니다. 새 기사가 와도 체크는 그 기사에 남고, `clear` 를 누르거나 프로그램을 끄면 지워집니다
+- **`지금 전송`** (뉴스 창 아래, v1.0.1.7 부터): 체크한 기사 전부를 뉴스 설정에서 켠 곳으로 지금 바로 한꺼번에 보냅니다 (뉴스 설정 창이 열려 있으면 저장하지 않은 체크도 그대로 따름). 켠 곳이 없으면 등록한 텔레그램과 이메일이 목록으로 나오고, 고른 곳으로 보냅니다. 텔레그램은 한 통에 다 들어가지 않으면 여러 통으로 나누고, 이메일은 한 통에 모두 적습니다. 결과는 뉴스 창 아래 줄에 나옵니다
+- **`테스트`** (뉴스 설정 창, v1.0.1.7 부터): 뉴스 창 목록의 **맨 위 기사 하나**를 켠 채널으로 지금 바로 보냅니다. 저장하지 않아도 됩니다
 - `저장` 은 저장만 합니다. 검색은 다음 주기부터 합니다. 새로 켠 뉴스는 그때 최근 한 주기치를 보냅니다
 - 그다음부터는 새 기사만 보냅니다. 새 기사가 없으면 보내지 않습니다
-- **텔레그램**: 모든 뉴스의 새 기사를 **한 통으로 묶어** 뉴스별로 시각과 제목을 보냅니다. 제목을 누르면 기사가 열립니다. 한 통에 다 들어가지 않으면 최신 기사부터 적고 나머지는 `외 N건` 으로 적습니다
+- **텔레그램**: 모든 뉴스의 새 기사를 **한 통으로 묶어** 뉴스별로 시각과 제목을 보냅니다. 제목을 누르면 기사가 열립니다. 한 통에 다 들어가지 않으면 여러 통으로 나누어 하나도 빠지지 않습니다
 - **이메일**: 한 통에 제목과 기사 주소를 모두 적습니다
-- **카카오톡**: 한 통이 200자까지라 들어가는 만큼의 제목과 `외 N건` 만 보냅니다 (기사 주소는 없음)
-- **문자**: 한 통에 건수와 가장 최근 제목 하나만 보냅니다. **건당 요금이 나갑니다.** 뉴스는 1시간 5통, 하루 15통까지만 보냅니다
-- 카카오톡과 이메일은 각각 1시간 40통, 하루 300통까지입니다. 한도를 넘은 기사는 모아 두었다가 나중에 한 통으로 보냅니다
-- **뉴스 창**: 새 기사가 오면 화면 오른쪽 아래에 뜹니다. 시각, 뉴스 이름, 제목이 표로 최신 기사부터 나옵니다. 기사를 누르면 `기사 요약` 창이 따로 뜹니다
+- 이메일은 주소마다 1시간 40통, 하루 300통까지입니다. 한도를 넘은 기사는 모아 두었다가 나중에 한 통으로 보냅니다
+- **뉴스 창**: 새 기사가 오면 화면 오른쪽 아래에 뜹니다. 시각, 뉴스 이름, 제목이 표로 나옵니다. v1.0.1.7 부터 **방금 들어온 기사가 맨 위**에 놓입니다 (언론사가 늦게 올린 기사는 `시각` 이 더 이를 수 있음). 채널로 보내지 못하면 창 아래 줄에 나오고, 다음 번에 다시 보냅니다. 기사를 누르면 `기사 요약` 창이 따로 뜹니다
   - **기사 요약 창**: 제목과 RSS 에 들어 있는 요약을 보여 줍니다. 요약의 앞과 뒤에 있는 링크를 누르면 기사 전문이 **이 프로그램의 웹 창**에서 열립니다 (창 하나를 계속 쓰므로 다른 기사를 열면 그 창의 내용이 바뀝니다. PC 에 WebView2 가 없으면 기본 브라우저로 엽니다). 요약의 길이는 언론사마다 다르고, 요약이 없는 곳도 있습니다
   - **키보드**: ↑ ↓ 로 기사를 옮기고 Enter 로 요약을 엽니다. 요약 창이 열려 있으면 옮길 때마다 요약도 바뀝니다. Esc 는 요약 창, 뉴스 창 순서로 닫습니다
   - 쓰고 있던 창의 키보드 입력은 빼앗지 않습니다. 이미 떠 있으면 목록에만 더하고 앞으로 나오지 않습니다
   - `닫기` 나 Esc 로 닫으면 다음 새 기사가 올 때 다시 뜹니다. 옮긴 자리와 크기를 기억합니다
   - 전체 화면으로 영상이나 게임, 발표를 하고 있으면 가리지 않고 작업 표시줄에만 나옵니다
-  - 앱을 켜 둔 동안 받은 기사를 300건까지 보여 줍니다. `clear` 를 누르면 목록을 비웁니다 (창은 그대로 있고, 새 기사가 오면 다시 채워집니다)
+  - 창 제목에 지금 쓰는 검색어가 나옵니다 (비어 있으면 `전체 기사`). 검색어를 바꾸면 목록을 비우고 새 검색어의 기사만 보여 줍니다
+  - 앱을 켜 둔 동안 받은 기사를 1,000건까지 보여 줍니다. `clear` 를 누르면 목록을 비웁니다 (창은 그대로 있고, 새 기사가 오면 다시 채워집니다)
 - 앱이 꺼져 있던 동안의 기사는 RSS 에 남아 있는 것만 다시 켰을 때 한 통으로 보냅니다
 - 인터넷이 끊겨 보내지 못한 기사는 다음 번에 함께 보냅니다. 텔레그램 등록이 잘못된 경우처럼 다시 해도 안 되는 오류면 그 채널만 멈추고 로그에 적습니다
 - 받지 못하는 주소가 있어도 다른 뉴스는 계속 옵니다. 받지 못한 까닭은 `log\gsHomeDowoomi.log` 에 `뉴스:` 로 남습니다
 - 앱을 여러 PC 에서 쓰면 한 PC 에서만 켜세요. 둘 다 켜면 텔레그램에 같은 기사가 두 번 옵니다
 - 기사의 저작권은 각 언론사에 있습니다. 혼자 보는 용도로만 쓰고 다른 곳에 옮겨 싣지 마세요
-- ini: `[News]` 의 `Use`, `Minutes`, `Word`(검색어), `WordIn`(0 = 제목, 1 = 제목+본문), `History01` ~ `History20`(지난 검색어), `Auto`(프로그램 시작할 때 자동 실행), `To`(보낼 곳), `Feed01On` / `Feed01Memo` / `Feed01Url` ~ `Feed20…`, `Feed01Last`(마지막으로 보낸 기사의 시각), `FeedEn01…`(메뉴가 ENG 일 때의 목록), `Window2`(뉴스 창의 자리와 크기), `SummaryWindow`(기사 요약 창)
+- ini: `[News]` 의 `Use`, `Minutes`, `Word`(검색어), `WordIn`(0 = 제목, 1 = 제목+본문), `History01` ~ `History20`(지난 검색어), `Auto`(프로그램 시작하면 즉시 실행), `To`(자동 발송할 곳), `MailPick`(목록에서 고른 이메일), `LastSent`(자동발송 최종시각, UTC 초), `Feed01On` / `Feed01Memo` / `Feed01Url` ~ `Feed20…`, `Feed01Last`(마지막으로 찾은 기사의 시각), `FeedEn01…`(메뉴가 ENG 일 때의 목록), `Window2`(뉴스 창의 자리와 크기), `SummaryWindow`(기사 요약 창)
 
 ## 금융감독원 전자공시
 
@@ -1603,14 +1612,27 @@ exe 와 같은 폴더에 있으며, 없으면 설명 주석이 포함된 기본 
 - **`최근1일 검색`**: 검색기간을 1일로 바꾸고 바로 검색합니다
 - **`VPN 켜기` / `VPN 끄기`**: DART 로 가는 접속만 Tailscale 에 연결된 **다른 PC 를 거치게** 합니다. 이 PC 의 나머지 인터넷은 그대로입니다. 먼저 경유할 PC 에서 `tailscale set --advertise-routes=61.73.60.200/32` 를 한 번 실행하고, Tailscale 관리 화면의 그 PC 에서 `Edit route settings` 로 승인하세요. 그 PC 가 꺼져 있으면 공시를 받지 못하니 VPN 을 끄세요. 이 버튼은 Tailscale 의 `accept-routes` 설정을 바꿉니다
 - **실시간 검색**: 10초마다 새 공시를 확인해 검색어에 맞는 것을 목록 위에 더합니다 (검색기간과는 관계없음)
-- **결과 통보**: 실시간 검색에서 찾은 새 공시를 `텔레그램`, `이메일`(등록한 주소 모두)로 보냅니다. 한 번 확인할 때마다 한 통으로 묶습니다. 이메일은 1시간 40통, 하루 300통까지이고 넘으면 모아 두었다가 보냅니다. 보내지 못하면 텔레그램은 30초, 이메일은 2분 뒤에 다시 보냅니다. `검색` 버튼으로 찾은 것과 켜기 전에 있던 공시는 보내지 않습니다
-- **`테스트`**: 목록에서 고른 공시 하나를 체크한 곳(텔레그램, 이메일)으로 지금 바로 보냅니다
-- **프로그램 시작하면 자동 실행**: 켜면 프로그램을 시작할 때 창이 뜨고 실시간 검색도 이어집니다. 끄면 메뉴에서 창을 열 때 시작합니다
-- 칸: 번호(위에서부터), 시각, 시장(유가, 코스닥 등), 회사, 정정(기재정정 등), 보고서, 세부 내용(보고서 이름 뒤 괄호 안의 글), 제출인, 접수일자, 비고(거래소, 공정위 소관 등)
+- **결과 통보**: 켠 `텔레그램`, `이메일`(등록한 주소 모두)로 **목록에 나온 공시를 똑같이** 보냅니다 (v1.0.1.7 부터). 시작할 때의 최근 공시, `검색`, `최근1일 검색`, `다음 300건`, 실시간 검색이 모두 같습니다. 단, 채널에는 **한 번에 최신 100건까지만** 보냅니다. 실시간으로 온 새 공시가 100건을 넘으면 나머지는 다음 확인 때 이어서 보내므로 빠지지 않습니다. 프로그램을 다시 시작할 때는 전에 보낸 공시(최근 300건까지 기억)를 또 보내지 않습니다. 텔레그램은 한 통에 다 들어가지 않으면 여러 통으로 나눕니다. 이메일은 1시간 40통, 하루 300통까지입니다. 실시간 공시를 보내지 못하면 창 아래의 검은 줄에 나오고, 텔레그램은 30초, 이메일은 2분 뒤에 다시 보냅니다
+- **줄마다 체크** (v1.0.1.7 부터): 번호 칸의 네모를 누르거나 스페이스를 눌러 공시마다 켜고 끕니다. 네모를 누를 때는 공시가 열리지 않습니다. 새 공시가 와서 줄이 밀려도 체크는 그 공시를 따라가고, `clear` 를 누르거나 프로그램을 끄면 지워집니다
+- **`지금 발송`**: 체크한 공시 전부를 `결과 통보` 에서 켠 곳(텔레그램, 이메일)으로 지금 바로 한꺼번에 보냅니다 (한 번에 100건까지). 이메일은 한 통이고, 텔레그램은 한 통에 다 들어가지 않으면 여러 통으로 나눕니다. 실시간 검색의 통보는 체크와 관계없이 새 공시를 모두 보냅니다
+- **`주가 차트`** (v1.0.1.7 부터): 켜 두면 공시를 누르거나 ↑ ↓ 로 옮길 때, 그리고 실시간 검색으로 새 공시가 올 때 그 회사의 차트가 작은 창으로 뜹니다. 당일 / 일봉 / 주봉 / 월봉을 고르고, 마지막 거래일의 종가와 전날 대비를 함께 보여 줍니다. `네이버 금융` 을 누르면 그 종목의 페이지가 열립니다. 상장회사가 아니면 뜨지 않습니다. 차트와 가격은 네이버 금융의 것이며 실제보다 늦을 수 있습니다
+  - 텔레그램과 이메일로 가는 상장회사 공시에는 **네이버 차트 / 다음 차트** 링크가 붙습니다. 누르면 그 회사의 차트 페이지가 열립니다 (`주가 차트` 를 꺼도 붙음)
+  - `주가 차트` 와 `텔레그램` 을 둘 다 켜 두면, **실시간 검색으로 온 새 공시**와 **`지금 발송` 으로 보낸 공시**의 차트 그림도 텔레그램으로 갑니다. 차트 창과 같은 모양이고, 창에서 고른 종류(당일 ~ 월봉)대로입니다
+  - 공시 글이 먼저 가고 차트가 뒤따릅니다. 한 번에 회사 10곳까지 한 묶음(앨범)으로 보냅니다. `검색` 결과와 처음 받은 목록에는 차트를 붙이지 않습니다
+  - 공시가 몰려 텔레그램이 바쁘면 차트는 건너뛰고 공시 글만 보냅니다. 상장회사가 아니면 차트가 없습니다. `지금 발송` 을 누르면 창 아래에 보낸 차트 수와 차트가 없는 회사 수가 나옵니다
+- **종목코드**: 공시를 받을 때 공식 API 의 종목코드를 쓰고, 인증키가 없으면 한국거래소의 상장회사 목록(하루에 한 번 받음)에서 회사 이름과 시장으로 찾아 목록과 채널에 함께 적습니다. 검색어로도 쓸 수 있습니다. 상장회사가 아니거나 목록의 이름과 다르면 비어 있습니다
+- **`인증키 등록`** (v1.0.1.7 부터, 권장): [OpenDART](https://opendart.fss.or.kr) 에서 무료로 받은 인증키(40자)를 넣으면 DART 홈페이지 대신 **금융감독원 공식 API** 로 검색하고 실시간 확인을 합니다. 홈페이지는 짧은 시간에 많이 물으면 그 인터넷 주소를 한동안 막습니다. 저장할 때 쓸 수 있는 키인지 확인하며, 키는 Windows 자격 증명에만 보관합니다 (ini 와 로그에 남기지 않음)
+  - 여러 쪽을 한꺼번에 받아 홈페이지 방식보다 검색이 빠릅니다
+  - 하루 약 20,000번까지 쓸 수 있습니다. 10초마다 확인하면 하루 8,640번입니다
+  - 공식 API 는 접수 시각을 주지 않습니다. 지난 공시는 날짜만 나오고, 실시간으로 찾은 공시는 찾아낸 시각이 나옵니다. 그래서 `1일` 은 어제와 오늘의 공시 전부입니다
+  - 공시 본문은 인증키가 있어도 DART 홈페이지에서 열립니다
+  - 키가 없으면 예전처럼 홈페이지에서 받습니다. 받지 못하면 30초, 1분, 2분, 5분, 10분, 30분으로 쉬는 시간을 늘려 가며 다시 합니다
+- **프로그램 시작하면 즉시 실행**: 켜면 프로그램을 시작할 때 창이 뜨고 실시간 검색도 이어집니다. 끄면 메뉴에서 창을 열 때 시작합니다
+- 칸: 번호(위에서부터), 시각, 시장(유가, 코스닥 등), 회사, 종목코드, 정정(기재정정 등), 보고서, 세부 내용(보고서 이름 뒤 괄호 안의 글), 제출인, 접수일자, 비고(거래소, 공정위 소관 등)
 - 누르면 (또는 ↑ ↓ 로 고르고 Enter) 공시 본문이 **이 프로그램의 웹 창**에서 열립니다. 웹 창은 목록 바로 뒤에 뜨고, 그대로 ↑ ↓ 를 누르면 본문도 따라 바뀝니다. 이 창은 뉴스 기사와 함께 씁니다
 - 창은 [뉴스 창](#뉴스-설정)과 같은 방식입니다: 키보드 입력을 빼앗지 않고, 닫으면 다음 새 공시가 올 때 다시 뜹니다. `clear` 는 목록을 비웁니다
-- 인증키나 가입은 필요 없습니다. 주말과 공휴일에는 공시가 없을 수 있습니다
-- ini: `[News]` 의 `Dart`(실시간 검색), `DartAuto`, `DartWord`, `DartDays`(0 = 날짜 지정), `DartFrom`, `DartTo`, `DartTelegram`, `DartMail`, `DartWindow3`
+- 인증키 없이도 쓸 수 있지만, 자주 쓰면 `인증키 등록` 을 권합니다. 주말과 공휴일에는 공시가 없을 수 있습니다
+- ini: `[News]` 의 `Dart`(실시간 검색), `DartAuto`, `DartWord`, `DartDays`(0 = 날짜 지정), `DartFrom`, `DartTo`, `DartTelegram`, `DartMail`, `DartChart`(주가 차트), `DartChartKind`(0 당일 ~ 3 월봉), `DartChartWindow`, `DartSent`(보낸 공시의 접수 번호), `DartWindow3`
 
 ## 로그
 
@@ -1758,7 +1780,7 @@ The **server PC** is the one being controlled. The **client PC** is the one you 
 1. Open **F5 연결 (Connect) > 원격 접속(서버) (Remote access, server)** and choose the **ID 방식 (인터넷)** (ID method, internet) tab.
 2. Enter a **서버 ID** (server ID): 4 to 20 lowercase letters, digits or `-`, with at least one letter. Press **중복 확인** to check that it is free.
 3. Enter a **비밀번호** (password). **Anyone on the internet who knows the ID and password can control this PC**, without any confirmation on its screen, so make the password long and hard to guess.
-4. Tick **프로그램을 시작할 때 ID 방식 서버를 자동으로 시작** (start automatically with the app) if you want it always ready.
+4. Tick **프로그램 시작하면 즉시 실행** (start automatically with the app) if you want it always ready.
 5. Press **시작** (Start). The status changes to **켜짐** (on).
 
 The server PC must be on, awake and signed in to Windows. The Windows lock screen cannot be seen or unlocked remotely.
@@ -1973,13 +1995,13 @@ The reason for every decision is written to `WiFiScan_watch.log`.
 - Calendar and anniversary alerts go only to the channels you tick. If you use the app on several PCs, tick them on one PC only.
 - An exit notification cannot be sent if the app is ended in Task Manager, crashes, or the power fails.
 
-**Email** (**F2 > 설정 초기화 - 이메일**): up to 5 addresses at nate.com, gmail.com, naver.com, daum.net or kakao.com. Each account sends the mail to itself.
+**Email** (**F2 > 설정 초기화 - 이메일**): up to 5 addresses at nate.com, gmail.com, naver.com, daum.net, kakao.com or yahoo.com (from v1.0.1.7). Each account sends the mail to itself.
 
 1. Choose the domain, then enter the ID and password.
 2. Press **테스트** (Test). A 6-digit code arrives by email.
 3. Enter the code and press **확인** (OK). It is valid for 10 minutes and for 5 tries.
 
-Gmail needs two-step verification and a 16-character **app password**. The others need IMAP/SMTP turned on in their mail settings, and an app password if you use two-step verification. Kakao always needs an app password.
+Gmail needs two-step verification and a 16-character **app password**. The others need IMAP/SMTP turned on in their mail settings, and an app password if you use two-step verification. Kakao and Yahoo always need an app password. From v1.0.1.7 each address has its own check boxes for the start and close notices, and so do the KakaoTalk and Telegram settings windows.
 
 **Commands by email**: tick **이메일로 명령 받기** (accept commands by email) to get a 6-digit command code. Then send a mail between your registered addresses with a subject such as `gsdw 123456 /shot`. The app checks every 30 seconds.
 
@@ -2053,7 +2075,7 @@ To change a registered bot, you must press Yes in the old chat and then in the n
 | `MAX_LOOP` | Stop after this many captures. 0 means no limit (0) |
 | `TELEGRAM_COMMANDS` | Accept commands (TRUE) |
 | `TELEGRAM_MENU` | Register the command menu in Telegram (TRUE) |
-| `TELEGRAM_GREETING` | Send start and exit messages (TRUE) |
+| `TELEGRAM_GREETING` | Send start and exit messages (TRUE). Once changed, the check boxes in the Telegram settings window take priority |
 | `KEEP_DAYS`, `KEEP_MAX_FILES` | Delete older or extra images (7 and 5000 in a new file; 0 means never) |
 | `PREVIOUS_SESSION_CLEAR` | At every start, delete `Telegram.Log` and **all files in `image`** (FALSE) |
 | `UPLOAD_DIR` | Folder for received files (`up_down`) |
@@ -2076,11 +2098,11 @@ The app watches each camera for movement: the PC's webcams and every registered 
 | Setting | Meaning |
 |---|---|
 | **침입 탐지 사용** | Use automatic detection. Off at first |
-| **항상** | Watch from the moment the app starts |
+| **프로그램 시작하면 즉시 실행** (top left) | Watch from the moment the app starts |
 | **매일 ... 부터 ... 까지** | Watch only between two times each day |
 | **외출(NotHome)할 때만 감시 작동** | Within the choice above, watch only while you are out. You must register your phone |
 
-To have it start when you go out and stop when you come home, turn on **사용**, **항상** and **외출할 때만**. Changing whether detection is used asks for confirmation and notifies every channel.
+To have it start when you go out and stop when you come home, turn on **사용**, **프로그램 시작하면 즉시 실행** and **외출할 때만**. Changing whether detection is used asks for confirmation and notifies every channel.
 
 **What happens on an intrusion**
 
@@ -2299,20 +2321,24 @@ The [Korean table](#설정-파일-gshomedowoomiini) lists every key.
 
 ### News
 
-**F8 > 뉴스 설정** (News settings, from v1.0.1.5) checks your RSS addresses at a set interval and sends new articles to the places you choose.
+**F8 > 뉴스 설정** (News settings, from v1.0.1.5) checks your RSS addresses at a set interval and shows new articles in the news window. It can also send them to Telegram and email.
 
-- **Use** turns it on. It is off at first
+- From v1.0.1.7, whatever appears in the news window list is always sent to the channels you turned on at the same time, whether it came from the timer or from Search now
+- **Use** turns the timed search on. It is off at first
 - **Check every** is the interval in minutes, 2 to 1440. The default is 5
-- **Start with the app**: if off, news stays off each time the app starts, until you turn on Use and save
+- **Run as soon as the program starts**: if off, news stays off each time the app starts, until you turn on Use and save
 - **Select all** turns every address on or off
 - The arrow in the keyword box lists your last 20 saved keywords
-- **Keyword** sends only articles that contain it. The list on its left chooses the title only, or the title and the text in the RSS feed (usually a summary). Leave it empty to get everything. `a, b` means either one, and `a b` means both
-- **Send to**: the news window on the screen, and any registered Telegram, KakaoTalk, email or SMS. The screen and Telegram are checked at first. KakaoTalk gets titles only, up to 200 characters. SMS gets the count and the latest title, **costs money per message**, and is limited to 5 an hour and 15 a day
+- **Keyword** finds only articles that contain it. The list on its left chooses the title only, or the title and the text in the RSS feed (usually a summary). Leave it empty to get everything. `a, b` means either one, and `a b` means both
+- **Telegram** and **Email** are the channels that get the same articles as the list. With several email addresses, press the button next to Email and pick them from the list. News is no longer sent by KakaoTalk or SMS. The last send time does not count Test and Send now
 - Up to 20 RSS addresses, each with its own check box and name. Press **더 보기** (More) for 11 to 20. With the menu in English, ten English news sites are already there, with BBC News and Google News checked. The English and Korean menus keep separate address lists. RSS and Atom both work, so you can add news in any language
-- Press **저장** (Save) to apply. The window stays open. Saving does not search; the next check is at the set interval
-- **Search now** (top right) searches once with the values in the window and sends the result, even without saving. With a keyword it looks through the last day, otherwise it sends the latest articles
+- Press **저장** (Save) or **Search now** to apply. Until then a red note at the bottom says the changes are not saved, and closing asks whether to save. The window stays open. Saving does not search; the next check is at the set interval
+- **Test** (from v1.0.1.7) sends only the first article in the news window to the channels you turned on, even without saving
+- **Send now** (in the news window, from v1.0.1.7) sends every article whose box is checked to the channels you turned on, all at once. If none is checked, it lists your registered Telegram and email addresses to choose from. The boxes stay with their articles until you press clear or close the app. In the filings (DART) window, check the rows and press Send now (up to 100). The filings added to that list are also sent to the channels you turned on there, the latest 100 at a time. Each filing of a listed company shows its stock code, and with Chart turned on, clicking a filing or a new live filing opens the price chart from Naver Finance (filings of listed companies sent by Telegram and email also carry Naver and Daum chart links) (with Telegram also on, charts for new live filings and Send now go to Telegram too, up to 10 companies at a time). Add your free OpenDART key with Add API key to use the official API instead of the DART website, which blocks frequent requests
+- **Search now** saves everything in the window, searches all the RSS feeds you turned on, replaces the list with the result, and sends the same articles to your channels. It sends every time you press it; channels get at most the latest 100 articles at a time. The news window title shows the keyword in use
+- **Notes** (bottom left) opens a window with a short introduction to RSS and its limits
 - In Telegram, all new articles come in one message. Tap a title to open the article.
-- The news window appears at the bottom right when there are new articles, without taking the keyboard. Click a title, or use the arrow keys and Enter, to see its summary in a separate window with links to the full article, which opens inside the app. **clear** empties the list. If you close it, it comes back with the next new article. During a full-screen video, game or presentation it stays on the taskbar
+- The news window appears at the bottom right when there are new articles, without taking the keyboard. Click a title, or use the arrow keys and Enter, to see its summary in a separate window with links to the full article, which opens inside the app. The articles that just arrived are at the top. **clear** empties the list. If you close it, it comes back with the next new article. During a full-screen video, game or presentation it stays on the taskbar
 - If you use the app on several PCs, turn it on for only one of them, or Telegram gets each article twice
 - The articles belong to their publishers. Use this only for your own reading
 
